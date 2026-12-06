@@ -2,22 +2,59 @@
 from netbox.api.viewsets import NetBoxModelViewSet
 from .. import filtersets
 from ..models import (
-    Database, DatabaseGrant, DatabaseServer, DatabaseUser, GaleraCluster, GaleraNode,
-    MariaDBConfig, MariaDBReplication, MariaDBReplicationNode, MongoDBConfig, MosquittoConfig,
-    PostgresCluster, PostgresClusterNode,
-    PostgresConfig, RedisConfig,
+    Database,
+    DatabaseGrant,
+    DatabaseServer,
+    DatabaseUser,
+    GaleraCluster,
+    GaleraNode,
+    MariaDBConfig,
+    MariaDBReplication,
+    MariaDBReplicationNode,
+    MongoDBConfig,
+    MosquittoConfig,
+    PostgresCluster,
+    PostgresClusterNode,
+    PostgresConfig,
+    PostgresExtension,
+    PostgresPublication,
+    PostgresReplicationSlot,
+    PostgresSubscription,
+    PostgresTablespace,
+    RedisAclUser,
+    RedisConfig,
+    WsrepTuning,
 )
 from .serializers import (
-    DatabaseGrantSerializer, DatabaseSerializer, DatabaseServerSerializer, DatabaseUserSerializer,
-    GaleraClusterSerializer, GaleraNodeSerializer, MariaDBConfigSerializer,
-    MariaDBReplicationNodeSerializer, MariaDBReplicationSerializer, MongoDBConfigSerializer,
-    MosquittoConfigSerializer, PostgresClusterNodeSerializer, PostgresClusterSerializer,
-    PostgresConfigSerializer, RedisConfigSerializer,
+    DatabaseGrantSerializer,
+    DatabaseSerializer,
+    DatabaseServerSerializer,
+    DatabaseUserSerializer,
+    GaleraClusterSerializer,
+    GaleraNodeSerializer,
+    MariaDBConfigSerializer,
+    MariaDBReplicationNodeSerializer,
+    MariaDBReplicationSerializer,
+    MongoDBConfigSerializer,
+    MosquittoConfigSerializer,
+    PostgresClusterNodeSerializer,
+    PostgresClusterSerializer,
+    PostgresConfigSerializer,
+    PostgresExtensionSerializer,
+    PostgresPublicationSerializer,
+    PostgresReplicationSlotSerializer,
+    PostgresSubscriptionSerializer,
+    PostgresTablespaceSerializer,
+    RedisAclUserSerializer,
+    RedisConfigSerializer,
+    WsrepTuningSerializer,
 )
 
 
 class DatabaseServerViewSet(NetBoxModelViewSet):
-    queryset = DatabaseServer.objects.prefetch_related("device", "virtual_machine", "service_instance", "tags")
+    queryset = DatabaseServer.objects.prefetch_related(
+        "device", "virtual_machine", "service_instance", "tags"
+    )
     serializer_class = DatabaseServerSerializer
     filterset_class = filtersets.DatabaseServerFilterSet
 
@@ -70,6 +107,42 @@ class DatabaseGrantViewSet(NetBoxModelViewSet):
     filterset_class = filtersets.DatabaseGrantFilterSet
 
 
+class PostgresPublicationViewSet(NetBoxModelViewSet):
+    queryset = PostgresPublication.objects.prefetch_related("database", "tags")
+    serializer_class = PostgresPublicationSerializer
+    filterset_class = filtersets.PostgresPublicationFilterSet
+
+
+class PostgresSubscriptionViewSet(NetBoxModelViewSet):
+    queryset = PostgresSubscription.objects.prefetch_related("database", "tags")
+    serializer_class = PostgresSubscriptionSerializer
+    filterset_class = filtersets.PostgresSubscriptionFilterSet
+
+
+class PostgresTablespaceViewSet(NetBoxModelViewSet):
+    queryset = PostgresTablespace.objects.prefetch_related("server", "tags")
+    serializer_class = PostgresTablespaceSerializer
+    filterset_class = filtersets.PostgresTablespaceFilterSet
+
+
+class PostgresExtensionViewSet(NetBoxModelViewSet):
+    queryset = PostgresExtension.objects.prefetch_related("database", "tags")
+    serializer_class = PostgresExtensionSerializer
+    filterset_class = filtersets.PostgresExtensionFilterSet
+
+
+class PostgresReplicationSlotViewSet(NetBoxModelViewSet):
+    queryset = PostgresReplicationSlot.objects.prefetch_related("server", "tags")
+    serializer_class = PostgresReplicationSlotSerializer
+    filterset_class = filtersets.PostgresReplicationSlotFilterSet
+
+
+class RedisAclUserViewSet(NetBoxModelViewSet):
+    queryset = RedisAclUser.objects.prefetch_related("server", "tags")
+    serializer_class = RedisAclUserSerializer
+    filterset_class = filtersets.RedisAclUserFilterSet
+
+
 class GaleraClusterViewSet(NetBoxModelViewSet):
     queryset = GaleraCluster.objects.prefetch_related("tags")
     serializer_class = GaleraClusterSerializer
@@ -80,6 +153,12 @@ class GaleraNodeViewSet(NetBoxModelViewSet):
     queryset = GaleraNode.objects.prefetch_related("cluster", "server", "tags")
     serializer_class = GaleraNodeSerializer
     filterset_class = filtersets.GaleraNodeFilterSet
+
+
+class WsrepTuningViewSet(NetBoxModelViewSet):
+    queryset = WsrepTuning.objects.prefetch_related("node", "tags")
+    serializer_class = WsrepTuningSerializer
+    filterset_class = filtersets.WsrepTuningFilterSet
 
 
 class PostgresClusterViewSet(NetBoxModelViewSet):

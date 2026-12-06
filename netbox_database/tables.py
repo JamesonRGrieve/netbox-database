@@ -2,9 +2,28 @@
 import django_tables2 as tables
 from netbox.tables import NetBoxTable, columns
 from .models import (
-    Database, DatabaseGrant, DatabaseServer, DatabaseUser, GaleraCluster, GaleraNode,
-    MariaDBConfig, MariaDBReplication, MariaDBReplicationNode, MongoDBConfig, MosquittoConfig,
-    PostgresCluster, PostgresClusterNode, PostgresConfig, RedisConfig,
+    Database,
+    DatabaseGrant,
+    DatabaseServer,
+    DatabaseUser,
+    GaleraCluster,
+    GaleraNode,
+    MariaDBConfig,
+    MariaDBReplication,
+    MariaDBReplicationNode,
+    MongoDBConfig,
+    MosquittoConfig,
+    PostgresCluster,
+    PostgresClusterNode,
+    PostgresConfig,
+    PostgresExtension,
+    PostgresPublication,
+    PostgresReplicationSlot,
+    PostgresSubscription,
+    PostgresTablespace,
+    RedisAclUser,
+    RedisConfig,
+    WsrepTuning,
 )
 
 
@@ -19,8 +38,23 @@ class DatabaseServerTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = DatabaseServer
-        fields = ("pk", "id", "name", "engine", "version", "port", "listen_address", "data_dir",
-                  "on_zfs", "device", "virtual_machine", "service_instance", "tags", "created", "last_updated")
+        fields = (
+            "pk",
+            "id",
+            "name",
+            "engine",
+            "version",
+            "port",
+            "listen_address",
+            "data_dir",
+            "on_zfs",
+            "device",
+            "virtual_machine",
+            "service_instance",
+            "tags",
+            "created",
+            "last_updated",
+        )
         default_columns = ("name", "engine", "version", "port", "device", "virtual_machine")
 
 
@@ -31,9 +65,27 @@ class MariaDBConfigTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = MariaDBConfig
-        fields = ("pk", "id", "server", "innodb_buffer_pool_size", "max_connections", "character_set_server",
-                  "collation_server", "innodb_doublewrite", "innodb_flush_method", "bind_address", "tags", "created", "last_updated")
-        default_columns = ("server", "innodb_buffer_pool_size", "max_connections", "character_set_server")
+        fields = (
+            "pk",
+            "id",
+            "server",
+            "innodb_buffer_pool_size",
+            "max_connections",
+            "character_set_server",
+            "collation_server",
+            "innodb_doublewrite",
+            "innodb_flush_method",
+            "bind_address",
+            "tags",
+            "created",
+            "last_updated",
+        )
+        default_columns = (
+            "server",
+            "innodb_buffer_pool_size",
+            "max_connections",
+            "character_set_server",
+        )
 
 
 class PostgresConfigTable(NetBoxTable):
@@ -44,8 +96,23 @@ class PostgresConfigTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = PostgresConfig
-        fields = ("pk", "id", "server", "shared_buffers", "effective_cache_size", "work_mem", "maintenance_work_mem",
-                  "max_connections", "wal_init_zero", "wal_recycle", "password_encryption", "listen_addresses", "tags", "created", "last_updated")
+        fields = (
+            "pk",
+            "id",
+            "server",
+            "shared_buffers",
+            "effective_cache_size",
+            "work_mem",
+            "maintenance_work_mem",
+            "max_connections",
+            "wal_init_zero",
+            "wal_recycle",
+            "password_encryption",
+            "listen_addresses",
+            "tags",
+            "created",
+            "last_updated",
+        )
         default_columns = ("server", "shared_buffers", "effective_cache_size", "max_connections")
 
 
@@ -57,8 +124,19 @@ class MongoDBConfigTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = MongoDBConfig
-        fields = ("pk", "id", "server", "storage_engine", "cache_size_gb", "repl_set_name", "bind_ip",
-                  "auth_enabled", "tags", "created", "last_updated")
+        fields = (
+            "pk",
+            "id",
+            "server",
+            "storage_engine",
+            "cache_size_gb",
+            "repl_set_name",
+            "bind_ip",
+            "auth_enabled",
+            "tags",
+            "created",
+            "last_updated",
+        )
         default_columns = ("server", "storage_engine", "cache_size_gb", "repl_set_name")
 
 
@@ -70,8 +148,20 @@ class RedisConfigTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = RedisConfig
-        fields = ("pk", "id", "server", "maxmemory", "maxmemory_policy", "appendonly", "save_rule",
-                  "databases", "requirepass_ref", "tags", "created", "last_updated")
+        fields = (
+            "pk",
+            "id",
+            "server",
+            "maxmemory",
+            "maxmemory_policy",
+            "appendonly",
+            "save_rule",
+            "databases",
+            "requirepass_ref",
+            "tags",
+            "created",
+            "last_updated",
+        )
         default_columns = ("server", "maxmemory", "maxmemory_policy", "appendonly")
 
 
@@ -84,8 +174,19 @@ class MosquittoConfigTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = MosquittoConfig
-        fields = ("pk", "id", "server", "persistence", "allow_anonymous", "max_connections",
-                  "password_file_ref", "tls_enabled", "tags", "created", "last_updated")
+        fields = (
+            "pk",
+            "id",
+            "server",
+            "persistence",
+            "allow_anonymous",
+            "max_connections",
+            "password_file_ref",
+            "tls_enabled",
+            "tags",
+            "created",
+            "last_updated",
+        )
         default_columns = ("server", "persistence", "allow_anonymous", "tls_enabled")
 
 
@@ -96,7 +197,18 @@ class DatabaseTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = Database
-        fields = ("pk", "id", "server", "name", "owner", "charset", "collation", "tags", "created", "last_updated")
+        fields = (
+            "pk",
+            "id",
+            "server",
+            "name",
+            "owner",
+            "charset",
+            "collation",
+            "tags",
+            "created",
+            "last_updated",
+        )
         default_columns = ("server", "name", "owner", "charset")
 
 
@@ -107,7 +219,17 @@ class DatabaseUserTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = DatabaseUser
-        fields = ("pk", "id", "server", "username", "host_scope", "credential_ref", "tags", "created", "last_updated")
+        fields = (
+            "pk",
+            "id",
+            "server",
+            "username",
+            "host_scope",
+            "credential_ref",
+            "tags",
+            "created",
+            "last_updated",
+        )
         default_columns = ("server", "username", "host_scope", "credential_ref")
 
 
@@ -122,6 +244,148 @@ class DatabaseGrantTable(NetBoxTable):
         default_columns = ("user", "database", "privileges")
 
 
+class PostgresPublicationTable(NetBoxTable):
+    database = tables.Column(linkify=True)
+    name = tables.Column(linkify=True)
+    all_tables = columns.BooleanColumn()
+    tags = columns.TagColumn(url_name="plugins:netbox_database:postgrespublication_list")
+
+    class Meta(NetBoxTable.Meta):
+        model = PostgresPublication
+        fields = (
+            "pk",
+            "id",
+            "database",
+            "name",
+            "all_tables",
+            "tables",
+            "publish_insert",
+            "publish_update",
+            "publish_delete",
+            "publish_truncate",
+            "tags",
+            "created",
+            "last_updated",
+        )
+        default_columns = ("database", "name", "all_tables", "tables")
+
+
+class PostgresSubscriptionTable(NetBoxTable):
+    database = tables.Column(linkify=True)
+    name = tables.Column(linkify=True)
+    enabled = columns.BooleanColumn()
+    tags = columns.TagColumn(url_name="plugins:netbox_database:postgressubscription_list")
+
+    class Meta(NetBoxTable.Meta):
+        model = PostgresSubscription
+        fields = (
+            "pk",
+            "id",
+            "database",
+            "name",
+            "connection_ref",
+            "publications",
+            "slot_name",
+            "enabled",
+            "create_slot",
+            "tags",
+            "created",
+            "last_updated",
+        )
+        default_columns = ("database", "name", "publications", "slot_name", "enabled")
+
+
+class PostgresTablespaceTable(NetBoxTable):
+    server = tables.Column(linkify=True)
+    name = tables.Column(linkify=True)
+    tags = columns.TagColumn(url_name="plugins:netbox_database:postgrestablespace_list")
+
+    class Meta(NetBoxTable.Meta):
+        model = PostgresTablespace
+        fields = (
+            "pk",
+            "id",
+            "server",
+            "name",
+            "location",
+            "owner",
+            "tags",
+            "created",
+            "last_updated",
+        )
+        default_columns = ("server", "name", "location", "owner")
+
+
+class PostgresExtensionTable(NetBoxTable):
+    database = tables.Column(linkify=True)
+    name = tables.Column(linkify=True)
+    tags = columns.TagColumn(url_name="plugins:netbox_database:postgresextension_list")
+
+    class Meta(NetBoxTable.Meta):
+        model = PostgresExtension
+        fields = (
+            "pk",
+            "id",
+            "database",
+            "name",
+            "schema",
+            "version",
+            "tags",
+            "created",
+            "last_updated",
+        )
+        default_columns = ("database", "name", "schema", "version")
+
+
+class PostgresReplicationSlotTable(NetBoxTable):
+    server = tables.Column(linkify=True)
+    name = tables.Column(linkify=True)
+    slot_type = columns.ChoiceFieldColumn()
+    temporary = columns.BooleanColumn()
+    tags = columns.TagColumn(url_name="plugins:netbox_database:postgresreplicationslot_list")
+
+    class Meta(NetBoxTable.Meta):
+        model = PostgresReplicationSlot
+        fields = (
+            "pk",
+            "id",
+            "server",
+            "name",
+            "slot_type",
+            "plugin",
+            "temporary",
+            "tags",
+            "created",
+            "last_updated",
+        )
+        default_columns = ("server", "name", "slot_type", "plugin", "temporary")
+
+
+class RedisAclUserTable(NetBoxTable):
+    server = tables.Column(linkify=True)
+    username = tables.Column(linkify=True)
+    enabled = columns.BooleanColumn()
+    tags = columns.TagColumn(url_name="plugins:netbox_database:redisacluser_list")
+
+    class Meta(NetBoxTable.Meta):
+        model = RedisAclUser
+        fields = (
+            "pk",
+            "id",
+            "server",
+            "username",
+            "enabled",
+            "credential_ref",
+            "key_patterns",
+            "channel_patterns",
+            "commands",
+            "tags",
+            "created",
+            "last_updated",
+        )
+        default_columns = ("server", "username", "enabled", "key_patterns", "commands")
+
+
 class GaleraClusterTable(NetBoxTable):
     name = tables.Column(linkify=True)
     sst_method = columns.ChoiceFieldColumn()
@@ -129,7 +393,16 @@ class GaleraClusterTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = GaleraCluster
-        fields = ("pk", "id", "name", "sst_method", "cluster_address", "tags", "created", "last_updated")
+        fields = (
+            "pk",
+            "id",
+            "name",
+            "sst_method",
+            "cluster_address",
+            "tags",
+            "created",
+            "last_updated",
+        )
         default_columns = ("name", "sst_method", "cluster_address")
 
 
@@ -141,8 +414,46 @@ class GaleraNodeTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = GaleraNode
-        fields = ("pk", "id", "cluster", "server", "node_address", "is_bootstrap", "segment", "tags", "created", "last_updated")
+        fields = (
+            "pk",
+            "id",
+            "cluster",
+            "server",
+            "node_address",
+            "is_bootstrap",
+            "segment",
+            "tags",
+            "created",
+            "last_updated",
+        )
         default_columns = ("cluster", "server", "node_address", "is_bootstrap")
+
+
+class WsrepTuningTable(NetBoxTable):
+    node = tables.Column(linkify=True)
+    gcache_recover = columns.BooleanColumn()
+    tags = columns.TagColumn(url_name="plugins:netbox_database:wsreptuning_list")
+
+    class Meta(NetBoxTable.Meta):
+        model = WsrepTuning
+        fields = (
+            "pk",
+            "id",
+            "node",
+            "slave_threads",
+            "fc_limit",
+            "fc_factor",
+            "gcache_size",
+            "gcache_page_size",
+            "gcache_recover",
+            "evs_keepalive_period",
+            "evs_suspect_timeout",
+            "evs_inactive_timeout",
+            "tags",
+            "created",
+            "last_updated",
+        )
+        default_columns = ("node", "slave_threads", "fc_limit", "gcache_size", "gcache_recover")
 
 
 class PostgresClusterTable(NetBoxTable):
@@ -153,7 +464,17 @@ class PostgresClusterTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = PostgresCluster
-        fields = ("pk", "id", "name", "ha_mode", "dcs_reference", "synchronous", "tags", "created", "last_updated")
+        fields = (
+            "pk",
+            "id",
+            "name",
+            "ha_mode",
+            "dcs_reference",
+            "synchronous",
+            "tags",
+            "created",
+            "last_updated",
+        )
         default_columns = ("name", "ha_mode", "dcs_reference", "synchronous")
 
 
@@ -166,7 +487,18 @@ class PostgresClusterNodeTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = PostgresClusterNode
-        fields = ("pk", "id", "cluster", "server", "role", "replication_slot", "is_synchronous_standby", "tags", "created", "last_updated")
+        fields = (
+            "pk",
+            "id",
+            "cluster",
+            "server",
+            "role",
+            "replication_slot",
+            "is_synchronous_standby",
+            "tags",
+            "created",
+            "last_updated",
+        )
         default_columns = ("cluster", "server", "role", "is_synchronous_standby")
 
 
@@ -176,12 +508,30 @@ class MariaDBReplicationTable(NetBoxTable):
     sync_mode = columns.ChoiceFieldColumn()
     gtid = columns.BooleanColumn()
     ssl = columns.BooleanColumn()
+    seeded = columns.BooleanColumn()
+    fleet_managed = columns.BooleanColumn()
     tags = columns.TagColumn(url_name="plugins:netbox_database:mariadbreplication_list")
 
     class Meta(NetBoxTable.Meta):
         model = MariaDBReplication
-        fields = ("pk", "id", "name", "topology", "sync_mode", "gtid", "ssl", "tags", "created", "last_updated")
-        default_columns = ("name", "topology", "sync_mode", "gtid")
+        fields = (
+            "pk",
+            "id",
+            "name",
+            "topology",
+            "sync_mode",
+            "gtid",
+            "ssl",
+            "seeded",
+            "fleet_managed",
+            "pair_label",
+            "bind_address",
+            "binlog_expire_days",
+            "tags",
+            "created",
+            "last_updated",
+        )
+        default_columns = ("name", "topology", "sync_mode", "gtid", "seeded", "fleet_managed")
 
 
 class MariaDBReplicationNodeTable(NetBoxTable):
@@ -193,5 +543,16 @@ class MariaDBReplicationNodeTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = MariaDBReplicationNode
-        fields = ("pk", "id", "replication", "server", "mariadb_server_id", "role", "read_only", "tags", "created", "last_updated")
+        fields = (
+            "pk",
+            "id",
+            "replication",
+            "server",
+            "mariadb_server_id",
+            "role",
+            "read_only",
+            "tags",
+            "created",
+            "last_updated",
+        )
         default_columns = ("replication", "server", "mariadb_server_id", "role", "read_only")

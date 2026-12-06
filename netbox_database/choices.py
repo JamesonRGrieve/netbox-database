@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Choice sets for the database server + HA models. Values match the on-host tokens verbatim
 (engine package family, Galera SST method, Postgres HA orchestrator, Postgres replication role)."""
+
 from utilities.choices import ChoiceSet
 
 
@@ -9,6 +10,7 @@ class DatabaseEngineChoices(ChoiceSet):
     my.cnf surface (:class:`MariaDBConfig`); ``postgresql`` has its own (:class:`PostgresConfig`).
     The non-SQL engines each own a config surface too: ``mongodb`` (:class:`MongoDBConfig`),
     ``redis``/``valkey`` (:class:`RedisConfig`), ``mosquitto`` (:class:`MosquittoConfig`)."""
+
     MARIADB = "mariadb"
     MYSQL = "mysql"
     POSTGRESQL = "postgresql"
@@ -29,6 +31,7 @@ class DatabaseEngineChoices(ChoiceSet):
 
 class MongoStorageEngineChoices(ChoiceSet):
     """MongoDB storage engine — ``wiredTiger`` (default, on-disk) or ``inMemory``."""
+
     WIREDTIGER = "wiredTiger"
     INMEMORY = "inMemory"
     CHOICES = [
@@ -39,6 +42,7 @@ class MongoStorageEngineChoices(ChoiceSet):
 
 class RedisMaxmemoryPolicyChoices(ChoiceSet):
     """Redis/Valkey key-eviction policy applied when ``maxmemory`` is reached."""
+
     NOEVICTION = "noeviction"
     ALLKEYS_LRU = "allkeys-lru"
     ALLKEYS_LFU = "allkeys-lfu"
@@ -55,6 +59,7 @@ class RedisMaxmemoryPolicyChoices(ChoiceSet):
 
 class MosquittoPersistenceChoices(ChoiceSet):
     """Mosquitto message persistence backing — ``file`` (durable) or ``memory``."""
+
     FILE = "file"
     MEMORY = "memory"
     CHOICES = [
@@ -65,6 +70,7 @@ class MosquittoPersistenceChoices(ChoiceSet):
 
 class GaleraSSTMethodChoices(ChoiceSet):
     """State Snapshot Transfer method a Galera cluster uses to seed a joining node."""
+
     MARIABACKUP = "mariabackup"
     RSYNC = "rsync"
     MYSQLDUMP = "mysqldump"
@@ -77,6 +83,7 @@ class GaleraSSTMethodChoices(ChoiceSet):
 
 class PostgresHAModeChoices(ChoiceSet):
     """PostgreSQL high-availability orchestration mode a :class:`PostgresCluster` uses."""
+
     PATRONI = "patroni"
     REPMGR = "repmgr"
     STREAMING = "streaming"
@@ -89,6 +96,7 @@ class PostgresHAModeChoices(ChoiceSet):
 
 class PostgresRoleChoices(ChoiceSet):
     """Replication role a PostgreSQL node holds within its cluster."""
+
     PRIMARY = "primary"
     REPLICA = "replica"
     WITNESS = "witness"
@@ -99,10 +107,22 @@ class PostgresRoleChoices(ChoiceSet):
     ]
 
 
+class PostgresSlotTypeChoices(ChoiceSet):
+    """PostgreSQL replication slot persistence type."""
+
+    PHYSICAL = "physical"
+    LOGICAL = "logical"
+    CHOICES = [
+        (PHYSICAL, "Physical", "blue"),
+        (LOGICAL, "Logical", "purple"),
+    ]
+
+
 class MariaDBReplicationTopologyChoices(ChoiceSet):
     """MariaDB/MySQL binlog-replication topology a group runs — one-way ``master-slave`` or
     bidirectional ``master-master`` (each node a source for the other). This is the async/semi-sync
     binlog replication Galera (synchronous write-set) does not cover."""
+
     MASTER_SLAVE = "master-slave"
     MASTER_MASTER = "master-master"
     CHOICES = [
@@ -114,6 +134,7 @@ class MariaDBReplicationTopologyChoices(ChoiceSet):
 class MariaDBReplicationSyncChoices(ChoiceSet):
     """Durability of a MariaDB replication group — ``async`` (default binlog) or ``semi-sync``
     (the primary waits for a replica to ack the event via ``rpl_semi_sync``)."""
+
     ASYNC = "async"
     SEMI_SYNC = "semi-sync"
     CHOICES = [
@@ -124,7 +145,9 @@ class MariaDBReplicationSyncChoices(ChoiceSet):
 
 class MariaDBReplicationRoleChoices(ChoiceSet):
     """Role a server holds in a MariaDB replication group. ``co-primary`` is a writable node in a
-    master-master pair (source and replica at once); ``source``/``replica`` are the one-way roles."""
+    master-master pair (source and replica at once); ``source``/``replica`` are the one-way roles.
+    """
+
     SOURCE = "source"
     REPLICA = "replica"
     CO_PRIMARY = "co-primary"

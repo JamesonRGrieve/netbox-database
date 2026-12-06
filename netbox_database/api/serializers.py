@@ -5,15 +5,35 @@ from netbox_services.api.serializers import ServiceInstanceSerializer
 from rest_framework import serializers
 from virtualization.api.serializers import VirtualMachineSerializer
 from ..models import (
-    Database, DatabaseGrant, DatabaseServer, DatabaseUser, GaleraCluster, GaleraNode,
-    MariaDBConfig, MariaDBReplication, MariaDBReplicationNode, MongoDBConfig, MosquittoConfig,
-    PostgresCluster, PostgresClusterNode,
-    PostgresConfig, RedisConfig,
+    Database,
+    DatabaseGrant,
+    DatabaseServer,
+    DatabaseUser,
+    GaleraCluster,
+    GaleraNode,
+    MariaDBConfig,
+    MariaDBReplication,
+    MariaDBReplicationNode,
+    MongoDBConfig,
+    MosquittoConfig,
+    PostgresCluster,
+    PostgresClusterNode,
+    PostgresConfig,
+    PostgresExtension,
+    PostgresPublication,
+    PostgresReplicationSlot,
+    PostgresSubscription,
+    PostgresTablespace,
+    RedisAclUser,
+    RedisConfig,
+    WsrepTuning,
 )
 
 
 class DatabaseServerSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:databaseserver-detail")
+    url = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_database-api:databaseserver-detail"
+    )
     device = DeviceSerializer(nested=True, required=False, allow_null=True)
     virtual_machine = VirtualMachineSerializer(nested=True, required=False, allow_null=True)
     service_instance = ServiceInstanceSerializer(nested=True, required=False, allow_null=True)
@@ -21,193 +41,569 @@ class DatabaseServerSerializer(NetBoxModelSerializer):
     class Meta:
         model = DatabaseServer
         fields = [
-            "id", "url", "display", "name", "engine", "version", "port", "listen_address", "data_dir",
-            "on_zfs", "device", "virtual_machine", "service_instance",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "name",
+            "engine",
+            "version",
+            "port",
+            "listen_address",
+            "data_dir",
+            "on_zfs",
+            "device",
+            "virtual_machine",
+            "service_instance",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "name", "engine", "version"]
 
 
 class MariaDBConfigSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:mariadbconfig-detail")
+    url = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_database-api:mariadbconfig-detail"
+    )
     server = DatabaseServerSerializer(nested=True)
 
     class Meta:
         model = MariaDBConfig
         fields = [
-            "id", "url", "display", "server", "innodb_buffer_pool_size", "max_connections",
-            "character_set_server", "collation_server", "innodb_doublewrite", "innodb_flush_method",
-            "bind_address", "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "server",
+            "innodb_buffer_pool_size",
+            "max_connections",
+            "character_set_server",
+            "collation_server",
+            "innodb_doublewrite",
+            "innodb_flush_method",
+            "bind_address",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "server"]
 
 
 class PostgresConfigSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:postgresconfig-detail")
+    url = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_database-api:postgresconfig-detail"
+    )
     server = DatabaseServerSerializer(nested=True)
 
     class Meta:
         model = PostgresConfig
         fields = [
-            "id", "url", "display", "server", "shared_buffers", "effective_cache_size", "work_mem",
-            "maintenance_work_mem", "max_connections", "wal_init_zero", "wal_recycle",
-            "password_encryption", "listen_addresses", "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "server",
+            "shared_buffers",
+            "effective_cache_size",
+            "work_mem",
+            "maintenance_work_mem",
+            "max_connections",
+            "wal_init_zero",
+            "wal_recycle",
+            "password_encryption",
+            "listen_addresses",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "server"]
 
 
 class MongoDBConfigSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:mongodbconfig-detail")
+    url = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_database-api:mongodbconfig-detail"
+    )
     server = DatabaseServerSerializer(nested=True)
 
     class Meta:
         model = MongoDBConfig
         fields = [
-            "id", "url", "display", "server", "storage_engine", "cache_size_gb", "repl_set_name",
-            "bind_ip", "auth_enabled", "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "server",
+            "storage_engine",
+            "cache_size_gb",
+            "repl_set_name",
+            "bind_ip",
+            "auth_enabled",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "server"]
 
 
 class RedisConfigSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:redisconfig-detail")
+    url = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_database-api:redisconfig-detail"
+    )
     server = DatabaseServerSerializer(nested=True)
 
     class Meta:
         model = RedisConfig
         fields = [
-            "id", "url", "display", "server", "maxmemory", "maxmemory_policy", "appendonly",
-            "save_rule", "databases", "requirepass_ref", "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "server",
+            "maxmemory",
+            "maxmemory_policy",
+            "appendonly",
+            "save_rule",
+            "databases",
+            "requirepass_ref",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "server"]
 
 
 class MosquittoConfigSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:mosquittoconfig-detail")
+    url = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_database-api:mosquittoconfig-detail"
+    )
     server = DatabaseServerSerializer(nested=True)
 
     class Meta:
         model = MosquittoConfig
         fields = [
-            "id", "url", "display", "server", "persistence", "allow_anonymous", "max_connections",
-            "password_file_ref", "tls_enabled", "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "server",
+            "persistence",
+            "allow_anonymous",
+            "max_connections",
+            "password_file_ref",
+            "tls_enabled",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "server"]
 
 
 class DatabaseSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:database-detail")
+    url = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_database-api:database-detail"
+    )
     server = DatabaseServerSerializer(nested=True)
 
     class Meta:
         model = Database
         fields = [
-            "id", "url", "display", "server", "name", "owner", "charset", "collation",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "server",
+            "name",
+            "owner",
+            "charset",
+            "collation",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "server", "name"]
 
 
 class DatabaseUserSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:databaseuser-detail")
+    url = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_database-api:databaseuser-detail"
+    )
     server = DatabaseServerSerializer(nested=True)
 
     class Meta:
         model = DatabaseUser
         fields = [
-            "id", "url", "display", "server", "username", "host_scope", "credential_ref",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "server",
+            "username",
+            "host_scope",
+            "credential_ref",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "server", "username"]
 
 
 class DatabaseGrantSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:databasegrant-detail")
+    url = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_database-api:databasegrant-detail"
+    )
     user = DatabaseUserSerializer(nested=True)
     database = DatabaseSerializer(nested=True)
 
     class Meta:
         model = DatabaseGrant
         fields = [
-            "id", "url", "display", "user", "database", "privileges",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "user",
+            "database",
+            "privileges",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "user", "database"]
 
 
+class PostgresPublicationSerializer(NetBoxModelSerializer):
+    url = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_database-api:postgrespublication-detail"
+    )
+    database = DatabaseSerializer(nested=True)
+
+    class Meta:
+        model = PostgresPublication
+        fields = [
+            "id",
+            "url",
+            "display",
+            "database",
+            "name",
+            "all_tables",
+            "tables",
+            "publish_insert",
+            "publish_update",
+            "publish_delete",
+            "publish_truncate",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
+        ]
+        brief_fields = ["id", "url", "display", "database", "name", "all_tables"]
+
+
+class PostgresSubscriptionSerializer(NetBoxModelSerializer):
+    url = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_database-api:postgressubscription-detail"
+    )
+    database = DatabaseSerializer(nested=True)
+
+    class Meta:
+        model = PostgresSubscription
+        fields = [
+            "id",
+            "url",
+            "display",
+            "database",
+            "name",
+            "connection_ref",
+            "publications",
+            "slot_name",
+            "enabled",
+            "create_slot",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
+        ]
+        brief_fields = ["id", "url", "display", "database", "name", "enabled"]
+
+
+class PostgresTablespaceSerializer(NetBoxModelSerializer):
+    url = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_database-api:postgrestablespace-detail"
+    )
+    server = DatabaseServerSerializer(nested=True)
+
+    class Meta:
+        model = PostgresTablespace
+        fields = [
+            "id",
+            "url",
+            "display",
+            "server",
+            "name",
+            "location",
+            "owner",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
+        ]
+        brief_fields = ["id", "url", "display", "server", "name"]
+
+
+class PostgresExtensionSerializer(NetBoxModelSerializer):
+    url = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_database-api:postgresextension-detail"
+    )
+    database = DatabaseSerializer(nested=True)
+
+    class Meta:
+        model = PostgresExtension
+        fields = [
+            "id",
+            "url",
+            "display",
+            "database",
+            "name",
+            "schema",
+            "version",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
+        ]
+        brief_fields = ["id", "url", "display", "database", "name", "version"]
+
+
+class PostgresReplicationSlotSerializer(NetBoxModelSerializer):
+    url = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_database-api:postgresreplicationslot-detail"
+    )
+    server = DatabaseServerSerializer(nested=True)
+
+    class Meta:
+        model = PostgresReplicationSlot
+        fields = [
+            "id",
+            "url",
+            "display",
+            "server",
+            "name",
+            "slot_type",
+            "plugin",
+            "temporary",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
+        ]
+        brief_fields = ["id", "url", "display", "server", "name", "slot_type"]
+
+
+class RedisAclUserSerializer(NetBoxModelSerializer):
+    url = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_database-api:redisacluser-detail"
+    )
+    server = DatabaseServerSerializer(nested=True)
+
+    class Meta:
+        model = RedisAclUser
+        fields = [
+            "id",
+            "url",
+            "display",
+            "server",
+            "username",
+            "enabled",
+            "credential_ref",
+            "key_patterns",
+            "channel_patterns",
+            "commands",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
+        ]
+        brief_fields = ["id", "url", "display", "server", "username", "enabled"]
+
+
 class GaleraClusterSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:galeracluster-detail")
+    url = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_database-api:galeracluster-detail"
+    )
 
     class Meta:
         model = GaleraCluster
         fields = [
-            "id", "url", "display", "name", "sst_method", "cluster_address",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "name",
+            "sst_method",
+            "cluster_address",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "name", "sst_method"]
 
 
 class GaleraNodeSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:galeranode-detail")
+    url = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_database-api:galeranode-detail"
+    )
     cluster = GaleraClusterSerializer(nested=True)
     server = DatabaseServerSerializer(nested=True)
 
     class Meta:
         model = GaleraNode
         fields = [
-            "id", "url", "display", "cluster", "server", "node_address", "is_bootstrap", "segment",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "cluster",
+            "server",
+            "node_address",
+            "is_bootstrap",
+            "segment",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "cluster", "server"]
 
 
+class WsrepTuningSerializer(NetBoxModelSerializer):
+    url = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_database-api:wsreptuning-detail"
+    )
+    node = GaleraNodeSerializer(nested=True)
+
+    class Meta:
+        model = WsrepTuning
+        fields = [
+            "id",
+            "url",
+            "display",
+            "node",
+            "slave_threads",
+            "fc_limit",
+            "fc_factor",
+            "gcache_size",
+            "gcache_page_size",
+            "gcache_recover",
+            "evs_keepalive_period",
+            "evs_suspect_timeout",
+            "evs_inactive_timeout",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
+        ]
+        brief_fields = ["id", "url", "display", "node"]
+
+
 class PostgresClusterSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:postgrescluster-detail")
+    url = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_database-api:postgrescluster-detail"
+    )
 
     class Meta:
         model = PostgresCluster
         fields = [
-            "id", "url", "display", "name", "ha_mode", "dcs_reference", "synchronous",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "name",
+            "ha_mode",
+            "dcs_reference",
+            "synchronous",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "name", "ha_mode"]
 
 
 class PostgresClusterNodeSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:postgresclusternode-detail")
+    url = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_database-api:postgresclusternode-detail"
+    )
     cluster = PostgresClusterSerializer(nested=True)
     server = DatabaseServerSerializer(nested=True)
 
     class Meta:
         model = PostgresClusterNode
         fields = [
-            "id", "url", "display", "cluster", "server", "role", "replication_slot",
-            "is_synchronous_standby", "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "cluster",
+            "server",
+            "role",
+            "replication_slot",
+            "is_synchronous_standby",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "cluster", "server", "role"]
 
 
 class MariaDBReplicationSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:mariadbreplication-detail")
+    url = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_database-api:mariadbreplication-detail"
+    )
 
     class Meta:
         model = MariaDBReplication
         fields = [
-            "id", "url", "display", "name", "topology", "sync_mode", "gtid", "ssl",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "name",
+            "topology",
+            "sync_mode",
+            "gtid",
+            "ssl",
+            "seeded",
+            "fleet_managed",
+            "pair_label",
+            "bind_address",
+            "binlog_expire_days",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "name", "topology"]
 
 
 class MariaDBReplicationNodeSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:mariadbreplicationnode-detail")
+    url = serializers.HyperlinkedIdentityField(
+        view_name="plugins-api:netbox_database-api:mariadbreplicationnode-detail"
+    )
     replication = MariaDBReplicationSerializer(nested=True)
     server = DatabaseServerSerializer(nested=True)
 
     class Meta:
         model = MariaDBReplicationNode
         fields = [
-            "id", "url", "display", "replication", "server", "mariadb_server_id", "role", "read_only",
-            "tags", "custom_fields", "created", "last_updated",
+            "id",
+            "url",
+            "display",
+            "replication",
+            "server",
+            "mariadb_server_id",
+            "role",
+            "read_only",
+            "tags",
+            "custom_fields",
+            "created",
+            "last_updated",
         ]
         brief_fields = ["id", "url", "display", "replication", "server", "role"]

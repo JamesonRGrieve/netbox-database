@@ -7,6 +7,10 @@ binlog replication for MariaDB; Patroni/repmgr/streaming for PostgreSQL). It is 
 ``tofu-mariadb`` / ``tofu-postgres`` providers read to realize a server;
 it does **not** own table schema — apps own that via their own migrations.
 
+PostgreSQL publications, subscriptions, tablespaces, extensions, and standalone replication slots,
+Redis/Valkey ACL users, and Galera wsrep tuning are first-class typed child models. They are never
+encoded into ``netbox-services`` extension rows or a JSON blob.
+
 **It composes ``netbox-services``, it does not re-model it (the netbox-ai pattern):** a running
 database server is (optionally) a :class:`netbox_services.ServiceInstance`; ``DatabaseServer`` FKs
 it, so ``required_plugins = ["netbox_services"]`` and the migration depends on
@@ -15,19 +19,22 @@ in ``netbox_services.HAMirror`` and is **reused, never duplicated** — this plu
 *database-native* clustering (Galera write-set replication, MariaDB master-master/master-slave binlog
 replication, Postgres streaming replication) that ``HAMirror`` cannot express.
 
-**Secret policy (load-bearing):** a database password is **never** a field here. ``DatabaseUser``
-carries a ``credential_ref`` — an OpenBao path reference (the ``netbox-services``
+**Secret policy (load-bearing):** a database password is **never** a field here. ``DatabaseUser``,
+``RedisAclUser``, and ``PostgresSubscription`` carry OpenBao path references (the ``netbox-services``
 ``community_ref`` / ``credential_ref`` convention) — the secret value stays in OpenBao.
 """
+
 from netbox.plugins import PluginConfig
 
-__version__ = "0.0.2"
+__version__ = "0.0.3"
 
 
 class NetBoxDatabaseConfig(PluginConfig):
     name = "netbox_database"
     verbose_name = "NetBox Database"
-    description = "Native SoT for database server instances, config, and HA (MariaDB/MySQL/PostgreSQL)"
+    description = (
+        "Native SoT for database server instances, config, and HA (MariaDB/MySQL/PostgreSQL)"
+    )
     version = __version__
     author = "Jameson"
     base_url = "database"

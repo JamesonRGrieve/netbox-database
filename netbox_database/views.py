@@ -228,6 +228,156 @@ class DatabaseGrantBulkDeleteView(generic.BulkDeleteView):
     table = tables.DatabaseGrantTable
 
 
+class PostgresPublicationView(generic.ObjectView):
+    queryset = models.PostgresPublication.objects.all()
+
+
+class PostgresPublicationListView(generic.ObjectListView):
+    queryset = models.PostgresPublication.objects.all()
+    table = tables.PostgresPublicationTable
+    filterset = filtersets.PostgresPublicationFilterSet
+    filterset_form = forms.PostgresPublicationFilterForm
+
+
+class PostgresPublicationEditView(generic.ObjectEditView):
+    queryset = models.PostgresPublication.objects.all()
+    form = forms.PostgresPublicationForm
+
+
+class PostgresPublicationDeleteView(generic.ObjectDeleteView):
+    queryset = models.PostgresPublication.objects.all()
+
+
+class PostgresPublicationBulkDeleteView(generic.BulkDeleteView):
+    queryset = models.PostgresPublication.objects.all()
+    table = tables.PostgresPublicationTable
+
+
+class PostgresSubscriptionView(generic.ObjectView):
+    queryset = models.PostgresSubscription.objects.all()
+
+
+class PostgresSubscriptionListView(generic.ObjectListView):
+    queryset = models.PostgresSubscription.objects.all()
+    table = tables.PostgresSubscriptionTable
+    filterset = filtersets.PostgresSubscriptionFilterSet
+    filterset_form = forms.PostgresSubscriptionFilterForm
+
+
+class PostgresSubscriptionEditView(generic.ObjectEditView):
+    queryset = models.PostgresSubscription.objects.all()
+    form = forms.PostgresSubscriptionForm
+
+
+class PostgresSubscriptionDeleteView(generic.ObjectDeleteView):
+    queryset = models.PostgresSubscription.objects.all()
+
+
+class PostgresSubscriptionBulkDeleteView(generic.BulkDeleteView):
+    queryset = models.PostgresSubscription.objects.all()
+    table = tables.PostgresSubscriptionTable
+
+
+class PostgresTablespaceView(generic.ObjectView):
+    queryset = models.PostgresTablespace.objects.all()
+
+
+class PostgresTablespaceListView(generic.ObjectListView):
+    queryset = models.PostgresTablespace.objects.all()
+    table = tables.PostgresTablespaceTable
+    filterset = filtersets.PostgresTablespaceFilterSet
+    filterset_form = forms.PostgresTablespaceFilterForm
+
+
+class PostgresTablespaceEditView(generic.ObjectEditView):
+    queryset = models.PostgresTablespace.objects.all()
+    form = forms.PostgresTablespaceForm
+
+
+class PostgresTablespaceDeleteView(generic.ObjectDeleteView):
+    queryset = models.PostgresTablespace.objects.all()
+
+
+class PostgresTablespaceBulkDeleteView(generic.BulkDeleteView):
+    queryset = models.PostgresTablespace.objects.all()
+    table = tables.PostgresTablespaceTable
+
+
+class PostgresExtensionView(generic.ObjectView):
+    queryset = models.PostgresExtension.objects.all()
+
+
+class PostgresExtensionListView(generic.ObjectListView):
+    queryset = models.PostgresExtension.objects.all()
+    table = tables.PostgresExtensionTable
+    filterset = filtersets.PostgresExtensionFilterSet
+    filterset_form = forms.PostgresExtensionFilterForm
+
+
+class PostgresExtensionEditView(generic.ObjectEditView):
+    queryset = models.PostgresExtension.objects.all()
+    form = forms.PostgresExtensionForm
+
+
+class PostgresExtensionDeleteView(generic.ObjectDeleteView):
+    queryset = models.PostgresExtension.objects.all()
+
+
+class PostgresExtensionBulkDeleteView(generic.BulkDeleteView):
+    queryset = models.PostgresExtension.objects.all()
+    table = tables.PostgresExtensionTable
+
+
+class PostgresReplicationSlotView(generic.ObjectView):
+    queryset = models.PostgresReplicationSlot.objects.all()
+
+
+class PostgresReplicationSlotListView(generic.ObjectListView):
+    queryset = models.PostgresReplicationSlot.objects.all()
+    table = tables.PostgresReplicationSlotTable
+    filterset = filtersets.PostgresReplicationSlotFilterSet
+    filterset_form = forms.PostgresReplicationSlotFilterForm
+
+
+class PostgresReplicationSlotEditView(generic.ObjectEditView):
+    queryset = models.PostgresReplicationSlot.objects.all()
+    form = forms.PostgresReplicationSlotForm
+
+
+class PostgresReplicationSlotDeleteView(generic.ObjectDeleteView):
+    queryset = models.PostgresReplicationSlot.objects.all()
+
+
+class PostgresReplicationSlotBulkDeleteView(generic.BulkDeleteView):
+    queryset = models.PostgresReplicationSlot.objects.all()
+    table = tables.PostgresReplicationSlotTable
+
+
+class RedisAclUserView(generic.ObjectView):
+    queryset = models.RedisAclUser.objects.all()
+
+
+class RedisAclUserListView(generic.ObjectListView):
+    queryset = models.RedisAclUser.objects.all()
+    table = tables.RedisAclUserTable
+    filterset = filtersets.RedisAclUserFilterSet
+    filterset_form = forms.RedisAclUserFilterForm
+
+
+class RedisAclUserEditView(generic.ObjectEditView):
+    queryset = models.RedisAclUser.objects.all()
+    form = forms.RedisAclUserForm
+
+
+class RedisAclUserDeleteView(generic.ObjectDeleteView):
+    queryset = models.RedisAclUser.objects.all()
+
+
+class RedisAclUserBulkDeleteView(generic.BulkDeleteView):
+    queryset = models.RedisAclUser.objects.all()
+    table = tables.RedisAclUserTable
+
+
 class GaleraClusterView(generic.ObjectView):
     queryset = models.GaleraCluster.objects.all()
 
@@ -276,6 +426,31 @@ class GaleraNodeDeleteView(generic.ObjectDeleteView):
 class GaleraNodeBulkDeleteView(generic.BulkDeleteView):
     queryset = models.GaleraNode.objects.all()
     table = tables.GaleraNodeTable
+
+
+class WsrepTuningView(generic.ObjectView):
+    queryset = models.WsrepTuning.objects.all()
+
+
+class WsrepTuningListView(generic.ObjectListView):
+    queryset = models.WsrepTuning.objects.all()
+    table = tables.WsrepTuningTable
+    filterset = filtersets.WsrepTuningFilterSet
+    filterset_form = forms.WsrepTuningFilterForm
+
+
+class WsrepTuningEditView(generic.ObjectEditView):
+    queryset = models.WsrepTuning.objects.all()
+    form = forms.WsrepTuningForm
+
+
+class WsrepTuningDeleteView(generic.ObjectDeleteView):
+    queryset = models.WsrepTuning.objects.all()
+
+
+class WsrepTuningBulkDeleteView(generic.BulkDeleteView):
+    queryset = models.WsrepTuning.objects.all()
+    table = tables.WsrepTuningTable
 
 
 class PostgresClusterView(generic.ObjectView):

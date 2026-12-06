@@ -105,7 +105,10 @@ each knob back losslessly.
   lighter alternative to Galera (and the storage-tier mechanism a `mariadb_master_master`
   `HAMirror` names). A `MariaDBReplication` fixes the `topology` (`master-master` for a bidirectional
   writable pair, or `master-slave` for one-way), the `sync_mode` (`async`/`semi-sync`), and the
-  `gtid`/`ssl` toggles. Each member is a `MariaDBReplicationNode` (1:1 to a MySQL-family
+  `gtid`/`ssl` toggles. What the realizer needs per group is typed here too: `seeded` (every node
+  holds the primary's data, so replication may start), `fleet_managed`, `pair_label` (names the
+  replication account; empty derives it from the name), `bind_address` (NULL omits the line) and
+  `binlog_expire_days` (NULL is the realizer's default). Each member is a `MariaDBReplicationNode` (1:1 to a MySQL-family
   `DatabaseServer`) with its `mariadb_server_id` (unique within the group), a `role`
   (`source`/`replica`/`co-primary`), and a `read_only` flag. `clean()` rejects a non-MySQL-family
   server. This is what a client-HA mirror pair (house replica ⇄ primary) is modeled as.

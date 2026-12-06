@@ -40,16 +40,23 @@ FKs it, so `PluginConfig.required_plugins = ["netbox_services"]` and the migrati
 - **DatabaseUser** (FK server) — `username`, `host_scope`, `credential_ref` (**OpenBao path**).
   Unique per `(server, username, host_scope)`.
 - **DatabaseGrant** (FK user + database) — `privileges`. Unique per `(user, database)`.
+- **PostgresPublication / PostgresSubscription** — typed logical-replication objects; publisher
+  connection material is an OpenBao path reference.
+- **PostgresTablespace / PostgresExtension / PostgresReplicationSlot** — first-class server/database
+  objects, including physical and logical standalone slots.
+- **RedisAclUser** — multi-user Redis/Valkey ACL intent with typed key/channel/command lists and an
+  OpenBao credential reference.
 - **GaleraCluster** / **GaleraNode** — MariaDB/MySQL synchronous write-set clustering.
+  - **WsrepTuning** — typed flow-control, GCache, and EVS settings per Galera node.
 - **PostgresCluster** / **PostgresClusterNode** — PostgreSQL HA (Patroni / repmgr / streaming).
 
 All models inherit `NetBoxModel` (custom fields, tags, change logging, GraphQL, REST API).
 
 ## Secret policy
 
-A database password is **never** a field here. `DatabaseUser.credential_ref` is an **OpenBao path
-reference** (the `netbox-services` convention). NetBox holds the structure; OpenBao holds the
-secret.
+A database password or subscription conninfo is **never** a field here. `DatabaseUser`,
+`RedisAclUser`, and `PostgresSubscription` store only **OpenBao path references**. NetBox holds the
+structure; OpenBao holds the secret.
 
 ## Install
 

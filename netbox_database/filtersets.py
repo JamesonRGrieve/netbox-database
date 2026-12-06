@@ -5,15 +5,41 @@ from django.db.models import Q
 from netbox.filtersets import NetBoxModelFilterSet
 from virtualization.models import VirtualMachine
 from .choices import (
-    DatabaseEngineChoices, GaleraSSTMethodChoices, MariaDBReplicationRoleChoices,
-    MariaDBReplicationSyncChoices, MariaDBReplicationTopologyChoices, MongoStorageEngineChoices,
-    MosquittoPersistenceChoices, PostgresHAModeChoices, PostgresRoleChoices,
+    DatabaseEngineChoices,
+    GaleraSSTMethodChoices,
+    MariaDBReplicationRoleChoices,
+    MariaDBReplicationSyncChoices,
+    MariaDBReplicationTopologyChoices,
+    MongoStorageEngineChoices,
+    MosquittoPersistenceChoices,
+    PostgresHAModeChoices,
+    PostgresRoleChoices,
+    PostgresSlotTypeChoices,
     RedisMaxmemoryPolicyChoices,
 )
 from .models import (
-    Database, DatabaseGrant, DatabaseServer, DatabaseUser, GaleraCluster, GaleraNode,
-    MariaDBConfig, MariaDBReplication, MariaDBReplicationNode, MongoDBConfig, MosquittoConfig,
-    PostgresCluster, PostgresClusterNode, PostgresConfig, RedisConfig,
+    Database,
+    DatabaseGrant,
+    DatabaseServer,
+    DatabaseUser,
+    GaleraCluster,
+    GaleraNode,
+    MariaDBConfig,
+    MariaDBReplication,
+    MariaDBReplicationNode,
+    MongoDBConfig,
+    MosquittoConfig,
+    PostgresCluster,
+    PostgresClusterNode,
+    PostgresConfig,
+    PostgresExtension,
+    PostgresPublication,
+    PostgresReplicationSlot,
+    PostgresSubscription,
+    PostgresTablespace,
+    RedisAclUser,
+    RedisConfig,
+    WsrepTuning,
 )
 
 # Explicit FK filters: django-filter does NOT derive `<fk>_id` from a bare FK in Meta.fields, so
@@ -25,8 +51,19 @@ class _ServerFilterMixin(NetBoxModelFilterSet):
         field_name="server", queryset=DatabaseServer.objects.all(), label="Server (ID)"
     )
     server = django_filters.ModelMultipleChoiceFilter(
-        field_name="server__name", to_field_name="name", queryset=DatabaseServer.objects.all(),
+        field_name="server__name",
+        to_field_name="name",
+        queryset=DatabaseServer.objects.all(),
         label="Server (name)",
+    )
+
+    class Meta:
+        abstract = True
+
+
+class _DatabaseFilterMixin(NetBoxModelFilterSet):
+    database_id = django_filters.ModelMultipleChoiceFilter(
+        field_name="database", queryset=Database.objects.all(), label="Database (ID)"
     )
 
     class Meta:
@@ -44,20 +81,39 @@ class DatabaseServerFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = DatabaseServer
-        fields = ["id", "name", "version", "port", "listen_address", "data_dir", "on_zfs", "service_instance_id"]
+        fields = [
+            "id",
+            "name",
+            "version",
+            "port",
+            "listen_address",
+            "data_dir",
+            "on_zfs",
+            "service_instance_id",
+        ]
 
     def search(self, queryset, name, value):
         return queryset.filter(
-            Q(name__icontains=value) | Q(version__icontains=value)
-            | Q(listen_address__icontains=value) | Q(data_dir__icontains=value)
+            Q(name__icontains=value)
+            | Q(version__icontains=value)
+            | Q(listen_address__icontains=value)
+            | Q(data_dir__icontains=value)
         )
 
 
 class MariaDBConfigFilterSet(_ServerFilterMixin):
     class Meta:
         model = MariaDBConfig
-        fields = ["id", "innodb_buffer_pool_size", "max_connections", "character_set_server",
-                  "collation_server", "innodb_doublewrite", "innodb_flush_method", "bind_address"]
+        fields = [
+            "id",
+            "innodb_buffer_pool_size",
+            "max_connections",
+            "character_set_server",
+            "collation_server",
+            "innodb_doublewrite",
+            "innodb_flush_method",
+            "bind_address",
+        ]
 
     def search(self, queryset, name, value):
         return queryset.filter(Q(server__name__icontains=value))
@@ -66,8 +122,18 @@ class MariaDBConfigFilterSet(_ServerFilterMixin):
 class PostgresConfigFilterSet(_ServerFilterMixin):
     class Meta:
         model = PostgresConfig
-        fields = ["id", "shared_buffers", "effective_cache_size", "work_mem", "maintenance_work_mem",
-                  "max_connections", "wal_init_zero", "wal_recycle", "password_encryption", "listen_addresses"]
+        fields = [
+            "id",
+            "shared_buffers",
+            "effective_cache_size",
+            "work_mem",
+            "maintenance_work_mem",
+            "max_connections",
+            "wal_init_zero",
+            "wal_recycle",
+            "password_encryption",
+            "listen_addresses",
+        ]
 
     def search(self, queryset, name, value):
         return queryset.filter(Q(server__name__icontains=value))
@@ -124,7 +190,8 @@ class DatabaseUserFilterSet(_ServerFilterMixin):
 
     def search(self, queryset, name, value):
         return queryset.filter(
-            Q(username__icontains=value) | Q(host_scope__icontains=value)
+            Q(username__icontains=value)
+            | Q(host_scope__icontains=value)
             | Q(server__name__icontains=value)
         )
 
@@ -143,9 +210,72 @@ class DatabaseGrantFilterSet(NetBoxModelFilterSet):
 
     def search(self, queryset, name, value):
         return queryset.filter(
-            Q(privileges__icontains=value) | Q(user__username__icontains=value)
+            Q(privileges__icontains=value)
+            | Q(user__username__icontains=value)
             | Q(database__name__icontains=value)
         )
+
+
+class PostgresPublicationFilterSet(_DatabaseFilterMixin):
+    class Meta:
+        model = PostgresPublication
+        fields = ["id", "name", "all_tables"]
+
+    def search(self, queryset, name, value):
+        return queryset.filter(Q(name__icontains=value) | Q(database__name__icontains=value))
+
+
+class PostgresSubscriptionFilterSet(_DatabaseFilterMixin):
+    class Meta:
+        model = PostgresSubscription
+        fields = ["id", "name", "slot_name", "enabled", "create_slot"]
+
+    def search(self, queryset, name, value):
+        return queryset.filter(
+            Q(name__icontains=value)
+            | Q(slot_name__icontains=value)
+            | Q(database__name__icontains=value)
+        )
+
+
+class PostgresTablespaceFilterSet(_ServerFilterMixin):
+    class Meta:
+        model = PostgresTablespace
+        fields = ["id", "name", "location", "owner"]
+
+    def search(self, queryset, name, value):
+        return queryset.filter(
+            Q(name__icontains=value) | Q(location__icontains=value) | Q(owner__icontains=value)
+        )
+
+
+class PostgresExtensionFilterSet(_DatabaseFilterMixin):
+    class Meta:
+        model = PostgresExtension
+        fields = ["id", "name", "schema", "version"]
+
+    def search(self, queryset, name, value):
+        return queryset.filter(Q(name__icontains=value) | Q(database__name__icontains=value))
+
+
+class PostgresReplicationSlotFilterSet(_ServerFilterMixin):
+    slot_type = django_filters.MultipleChoiceFilter(choices=PostgresSlotTypeChoices)
+
+    class Meta:
+        model = PostgresReplicationSlot
+        fields = ["id", "name", "plugin", "temporary"]
+
+    def search(self, queryset, name, value):
+        return queryset.filter(Q(name__icontains=value) | Q(plugin__icontains=value))
+
+
+class RedisAclUserFilterSet(_ServerFilterMixin):
+    class Meta:
+        model = RedisAclUser
+        fields = ["id", "username", "enabled"]
+
+    def search(self, queryset, name, value):
+        return queryset.filter(Q(username__icontains=value) | Q(server__name__icontains=value))
 
 
 class GaleraClusterFilterSet(NetBoxModelFilterSet):
@@ -170,8 +300,24 @@ class GaleraNodeFilterSet(_ServerFilterMixin):
 
     def search(self, queryset, name, value):
         return queryset.filter(
-            Q(node_address__icontains=value) | Q(cluster__name__icontains=value)
+            Q(node_address__icontains=value)
+            | Q(cluster__name__icontains=value)
             | Q(server__name__icontains=value)
+        )
+
+
+class WsrepTuningFilterSet(NetBoxModelFilterSet):
+    node_id = django_filters.ModelMultipleChoiceFilter(
+        field_name="node", queryset=GaleraNode.objects.all(), label="Galera Node (ID)"
+    )
+
+    class Meta:
+        model = WsrepTuning
+        fields = ["id", "gcache_recover"]
+
+    def search(self, queryset, name, value):
+        return queryset.filter(
+            Q(node__server__name__icontains=value) | Q(node__cluster__name__icontains=value)
         )
 
 
@@ -198,7 +344,8 @@ class PostgresClusterNodeFilterSet(_ServerFilterMixin):
 
     def search(self, queryset, name, value):
         return queryset.filter(
-            Q(cluster__name__icontains=value) | Q(server__name__icontains=value)
+            Q(cluster__name__icontains=value)
+            | Q(server__name__icontains=value)
             | Q(replication_slot__icontains=value)
         )
 
@@ -209,7 +356,16 @@ class MariaDBReplicationFilterSet(NetBoxModelFilterSet):
 
     class Meta:
         model = MariaDBReplication
-        fields = ["id", "name", "gtid", "ssl"]
+        fields = [
+            "id",
+            "name",
+            "gtid",
+            "ssl",
+            "seeded",
+            "fleet_managed",
+            "pair_label",
+            "binlog_expire_days",
+        ]
 
     def search(self, queryset, name, value):
         return queryset.filter(Q(name__icontains=value))
@@ -217,7 +373,9 @@ class MariaDBReplicationFilterSet(NetBoxModelFilterSet):
 
 class MariaDBReplicationNodeFilterSet(_ServerFilterMixin):
     replication_id = django_filters.ModelMultipleChoiceFilter(
-        field_name="replication", queryset=MariaDBReplication.objects.all(), label="Replication (ID)"
+        field_name="replication",
+        queryset=MariaDBReplication.objects.all(),
+        label="Replication (ID)",
     )
     role = django_filters.MultipleChoiceFilter(choices=MariaDBReplicationRoleChoices)
 

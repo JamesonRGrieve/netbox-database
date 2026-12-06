@@ -15,7 +15,10 @@ _BASE = [
     ("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False)),
     ("created", models.DateTimeField(auto_now_add=True, blank=True, null=True)),
     ("last_updated", models.DateTimeField(auto_now=True, blank=True, null=True)),
-    ("custom_field_data", models.JSONField(blank=True, default=dict, encoder=utilities.json.CustomFieldJSONEncoder)),
+    (
+        "custom_field_data",
+        models.JSONField(blank=True, default=dict, encoder=utilities.json.CustomFieldJSONEncoder),
+    ),
 ]
 _TAGS = ("tags", taggit.managers.TaggableManager(through="extras.TaggedItem", to="extras.Tag"))
 
@@ -45,16 +48,34 @@ class Migration(migrations.Migration):
                 ("mariadb_server_id", models.PositiveIntegerField()),
                 ("role", models.CharField(max_length=16)),
                 ("read_only", models.BooleanField(default=False)),
-                ("replication", models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name="nodes", to="netbox_database.mariadbreplication")),
-                ("server", models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, related_name="mariadb_replication_node", to="netbox_database.databaseserver")),
+                (
+                    "replication",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="nodes",
+                        to="netbox_database.mariadbreplication",
+                    ),
+                ),
+                (
+                    "server",
+                    models.OneToOneField(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="mariadb_replication_node",
+                        to="netbox_database.databaseserver",
+                    ),
+                ),
                 _TAGS,
             ],
-            options={"verbose_name": "MariaDB Replication Node", "ordering": ["replication", "role", "server"]},
+            options={
+                "verbose_name": "MariaDB Replication Node",
+                "ordering": ["replication", "role", "server"],
+            },
         ),
         migrations.AddConstraint(
             model_name="mariadbreplicationnode",
             constraint=models.UniqueConstraint(
-                fields=["replication", "mariadb_server_id"], name="unique_replication_mariadb_server_id"
+                fields=["replication", "mariadb_server_id"],
+                name="unique_replication_mariadb_server_id",
             ),
         ),
     ]
