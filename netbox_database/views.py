@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 from netbox.views import generic
 from . import filtersets, forms, models, tables
+from .detail import GenericDetailView
 
 
-class DatabaseServerView(generic.ObjectView):
+class DatabaseServerView(GenericDetailView):
     queryset = models.DatabaseServer.objects.all()
 
 
@@ -28,7 +29,7 @@ class DatabaseServerBulkDeleteView(generic.BulkDeleteView):
     table = tables.DatabaseServerTable
 
 
-class MariaDBConfigView(generic.ObjectView):
+class MariaDBConfigView(GenericDetailView):
     queryset = models.MariaDBConfig.objects.all()
 
 
@@ -53,7 +54,7 @@ class MariaDBConfigBulkDeleteView(generic.BulkDeleteView):
     table = tables.MariaDBConfigTable
 
 
-class PostgresConfigView(generic.ObjectView):
+class PostgresConfigView(GenericDetailView):
     queryset = models.PostgresConfig.objects.all()
 
 
@@ -78,7 +79,7 @@ class PostgresConfigBulkDeleteView(generic.BulkDeleteView):
     table = tables.PostgresConfigTable
 
 
-class MongoDBConfigView(generic.ObjectView):
+class MongoDBConfigView(GenericDetailView):
     queryset = models.MongoDBConfig.objects.all()
 
 
@@ -103,7 +104,7 @@ class MongoDBConfigBulkDeleteView(generic.BulkDeleteView):
     table = tables.MongoDBConfigTable
 
 
-class RedisConfigView(generic.ObjectView):
+class RedisConfigView(GenericDetailView):
     queryset = models.RedisConfig.objects.all()
 
 
@@ -128,7 +129,7 @@ class RedisConfigBulkDeleteView(generic.BulkDeleteView):
     table = tables.RedisConfigTable
 
 
-class MosquittoConfigView(generic.ObjectView):
+class MosquittoConfigView(GenericDetailView):
     queryset = models.MosquittoConfig.objects.all()
 
 
@@ -153,7 +154,7 @@ class MosquittoConfigBulkDeleteView(generic.BulkDeleteView):
     table = tables.MosquittoConfigTable
 
 
-class DatabaseView(generic.ObjectView):
+class DatabaseView(GenericDetailView):
     queryset = models.Database.objects.all()
 
 
@@ -178,7 +179,7 @@ class DatabaseBulkDeleteView(generic.BulkDeleteView):
     table = tables.DatabaseTable
 
 
-class DatabaseUserView(generic.ObjectView):
+class DatabaseUserView(GenericDetailView):
     queryset = models.DatabaseUser.objects.all()
 
 
@@ -203,7 +204,7 @@ class DatabaseUserBulkDeleteView(generic.BulkDeleteView):
     table = tables.DatabaseUserTable
 
 
-class DatabaseGrantView(generic.ObjectView):
+class DatabaseGrantView(GenericDetailView):
     queryset = models.DatabaseGrant.objects.all()
 
 
@@ -228,7 +229,7 @@ class DatabaseGrantBulkDeleteView(generic.BulkDeleteView):
     table = tables.DatabaseGrantTable
 
 
-class PostgresPublicationView(generic.ObjectView):
+class PostgresPublicationView(GenericDetailView):
     queryset = models.PostgresPublication.objects.all()
 
 
@@ -253,7 +254,7 @@ class PostgresPublicationBulkDeleteView(generic.BulkDeleteView):
     table = tables.PostgresPublicationTable
 
 
-class PostgresSubscriptionView(generic.ObjectView):
+class PostgresSubscriptionView(GenericDetailView):
     queryset = models.PostgresSubscription.objects.all()
 
 
@@ -278,7 +279,7 @@ class PostgresSubscriptionBulkDeleteView(generic.BulkDeleteView):
     table = tables.PostgresSubscriptionTable
 
 
-class PostgresTablespaceView(generic.ObjectView):
+class PostgresTablespaceView(GenericDetailView):
     queryset = models.PostgresTablespace.objects.all()
 
 
@@ -303,7 +304,7 @@ class PostgresTablespaceBulkDeleteView(generic.BulkDeleteView):
     table = tables.PostgresTablespaceTable
 
 
-class PostgresExtensionView(generic.ObjectView):
+class PostgresExtensionView(GenericDetailView):
     queryset = models.PostgresExtension.objects.all()
 
 
@@ -328,7 +329,7 @@ class PostgresExtensionBulkDeleteView(generic.BulkDeleteView):
     table = tables.PostgresExtensionTable
 
 
-class PostgresReplicationSlotView(generic.ObjectView):
+class PostgresReplicationSlotView(GenericDetailView):
     queryset = models.PostgresReplicationSlot.objects.all()
 
 
@@ -353,7 +354,7 @@ class PostgresReplicationSlotBulkDeleteView(generic.BulkDeleteView):
     table = tables.PostgresReplicationSlotTable
 
 
-class RedisAclUserView(generic.ObjectView):
+class RedisAclUserView(GenericDetailView):
     queryset = models.RedisAclUser.objects.all()
 
 
@@ -378,7 +379,7 @@ class RedisAclUserBulkDeleteView(generic.BulkDeleteView):
     table = tables.RedisAclUserTable
 
 
-class GaleraClusterView(generic.ObjectView):
+class GaleraClusterView(GenericDetailView):
     queryset = models.GaleraCluster.objects.all()
 
 
@@ -403,7 +404,7 @@ class GaleraClusterBulkDeleteView(generic.BulkDeleteView):
     table = tables.GaleraClusterTable
 
 
-class GaleraNodeView(generic.ObjectView):
+class GaleraNodeView(GenericDetailView):
     queryset = models.GaleraNode.objects.all()
 
 
@@ -428,7 +429,7 @@ class GaleraNodeBulkDeleteView(generic.BulkDeleteView):
     table = tables.GaleraNodeTable
 
 
-class WsrepTuningView(generic.ObjectView):
+class WsrepTuningView(GenericDetailView):
     queryset = models.WsrepTuning.objects.all()
 
 
@@ -453,7 +454,7 @@ class WsrepTuningBulkDeleteView(generic.BulkDeleteView):
     table = tables.WsrepTuningTable
 
 
-class PostgresClusterView(generic.ObjectView):
+class PostgresClusterView(GenericDetailView):
     queryset = models.PostgresCluster.objects.all()
 
 
@@ -478,7 +479,7 @@ class PostgresClusterBulkDeleteView(generic.BulkDeleteView):
     table = tables.PostgresClusterTable
 
 
-class PostgresClusterNodeView(generic.ObjectView):
+class PostgresClusterNodeView(GenericDetailView):
     queryset = models.PostgresClusterNode.objects.all()
 
 
@@ -503,7 +504,7 @@ class PostgresClusterNodeBulkDeleteView(generic.BulkDeleteView):
     table = tables.PostgresClusterNodeTable
 
 
-class MariaDBReplicationView(generic.ObjectView):
+class MariaDBReplicationView(GenericDetailView):
     queryset = models.MariaDBReplication.objects.all()
 
 
@@ -528,7 +529,7 @@ class MariaDBReplicationBulkDeleteView(generic.BulkDeleteView):
     table = tables.MariaDBReplicationTable
 
 
-class MariaDBReplicationNodeView(generic.ObjectView):
+class MariaDBReplicationNodeView(GenericDetailView):
     queryset = models.MariaDBReplicationNode.objects.all()
 
 
