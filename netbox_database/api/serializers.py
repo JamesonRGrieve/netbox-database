@@ -31,9 +31,7 @@ from ..models import (
 
 
 class DatabaseServerSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
-        view_name="plugins-api:netbox_database-api:databaseserver-detail"
-    )
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:databaseserver-detail")
     device = DeviceSerializer(nested=True, required=False, allow_null=True)
     virtual_machine = VirtualMachineSerializer(nested=True, required=False, allow_null=True)
     service_instance = ServiceInstanceSerializer(nested=True, required=False, allow_null=True)
@@ -63,9 +61,7 @@ class DatabaseServerSerializer(NetBoxModelSerializer):
 
 
 class MariaDBConfigSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
-        view_name="plugins-api:netbox_database-api:mariadbconfig-detail"
-    )
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:mariadbconfig-detail")
     server = DatabaseServerSerializer(nested=True)
 
     class Meta:
@@ -91,9 +87,7 @@ class MariaDBConfigSerializer(NetBoxModelSerializer):
 
 
 class PostgresConfigSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
-        view_name="plugins-api:netbox_database-api:postgresconfig-detail"
-    )
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:postgresconfig-detail")
     server = DatabaseServerSerializer(nested=True)
 
     class Meta:
@@ -121,9 +115,7 @@ class PostgresConfigSerializer(NetBoxModelSerializer):
 
 
 class MongoDBConfigSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
-        view_name="plugins-api:netbox_database-api:mongodbconfig-detail"
-    )
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:mongodbconfig-detail")
     server = DatabaseServerSerializer(nested=True)
 
     class Meta:
@@ -147,9 +139,7 @@ class MongoDBConfigSerializer(NetBoxModelSerializer):
 
 
 class RedisConfigSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
-        view_name="plugins-api:netbox_database-api:redisconfig-detail"
-    )
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:redisconfig-detail")
     server = DatabaseServerSerializer(nested=True)
 
     class Meta:
@@ -174,9 +164,7 @@ class RedisConfigSerializer(NetBoxModelSerializer):
 
 
 class MosquittoConfigSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
-        view_name="plugins-api:netbox_database-api:mosquittoconfig-detail"
-    )
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:mosquittoconfig-detail")
     server = DatabaseServerSerializer(nested=True)
 
     class Meta:
@@ -200,9 +188,7 @@ class MosquittoConfigSerializer(NetBoxModelSerializer):
 
 
 class DatabaseSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
-        view_name="plugins-api:netbox_database-api:database-detail"
-    )
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:database-detail")
     server = DatabaseServerSerializer(nested=True)
 
     class Meta:
@@ -225,9 +211,7 @@ class DatabaseSerializer(NetBoxModelSerializer):
 
 
 class DatabaseUserSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
-        view_name="plugins-api:netbox_database-api:databaseuser-detail"
-    )
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:databaseuser-detail")
     server = DatabaseServerSerializer(nested=True)
 
     class Meta:
@@ -249,9 +233,7 @@ class DatabaseUserSerializer(NetBoxModelSerializer):
 
 
 class DatabaseGrantSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
-        view_name="plugins-api:netbox_database-api:databasegrant-detail"
-    )
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:databasegrant-detail")
     user = DatabaseUserSerializer(nested=True)
     database = DatabaseSerializer(nested=True)
 
@@ -273,9 +255,7 @@ class DatabaseGrantSerializer(NetBoxModelSerializer):
 
 
 class PostgresPublicationSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
-        view_name="plugins-api:netbox_database-api:postgrespublication-detail"
-    )
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:postgrespublication-detail")
     database = DatabaseSerializer(nested=True)
 
     class Meta:
@@ -301,9 +281,7 @@ class PostgresPublicationSerializer(NetBoxModelSerializer):
 
 
 class PostgresSubscriptionSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
-        view_name="plugins-api:netbox_database-api:postgressubscription-detail"
-    )
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:postgressubscription-detail")
     database = DatabaseSerializer(nested=True)
 
     class Meta:
@@ -328,9 +306,7 @@ class PostgresSubscriptionSerializer(NetBoxModelSerializer):
 
 
 class PostgresTablespaceSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
-        view_name="plugins-api:netbox_database-api:postgrestablespace-detail"
-    )
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:postgrestablespace-detail")
     server = DatabaseServerSerializer(nested=True)
 
     class Meta:
@@ -352,9 +328,7 @@ class PostgresTablespaceSerializer(NetBoxModelSerializer):
 
 
 class PostgresExtensionSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
-        view_name="plugins-api:netbox_database-api:postgresextension-detail"
-    )
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:postgresextension-detail")
     database = DatabaseSerializer(nested=True)
 
     class Meta:
@@ -401,9 +375,7 @@ class PostgresReplicationSlotSerializer(NetBoxModelSerializer):
 
 
 class RedisAclUserSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
-        view_name="plugins-api:netbox_database-api:redisacluser-detail"
-    )
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:redisacluser-detail")
     server = DatabaseServerSerializer(nested=True)
 
     class Meta:
@@ -428,9 +400,7 @@ class RedisAclUserSerializer(NetBoxModelSerializer):
 
 
 class GaleraClusterSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
-        view_name="plugins-api:netbox_database-api:galeracluster-detail"
-    )
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:galeracluster-detail")
 
     class Meta:
         model = GaleraCluster
@@ -450,9 +420,7 @@ class GaleraClusterSerializer(NetBoxModelSerializer):
 
 
 class GaleraNodeSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
-        view_name="plugins-api:netbox_database-api:galeranode-detail"
-    )
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:galeranode-detail")
     cluster = GaleraClusterSerializer(nested=True)
     server = DatabaseServerSerializer(nested=True)
 
@@ -476,9 +444,7 @@ class GaleraNodeSerializer(NetBoxModelSerializer):
 
 
 class WsrepTuningSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
-        view_name="plugins-api:netbox_database-api:wsreptuning-detail"
-    )
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:wsreptuning-detail")
     node = GaleraNodeSerializer(nested=True)
 
     class Meta:
@@ -506,9 +472,7 @@ class WsrepTuningSerializer(NetBoxModelSerializer):
 
 
 class PostgresClusterSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
-        view_name="plugins-api:netbox_database-api:postgrescluster-detail"
-    )
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:postgrescluster-detail")
 
     class Meta:
         model = PostgresCluster
@@ -529,9 +493,7 @@ class PostgresClusterSerializer(NetBoxModelSerializer):
 
 
 class PostgresClusterNodeSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
-        view_name="plugins-api:netbox_database-api:postgresclusternode-detail"
-    )
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:postgresclusternode-detail")
     cluster = PostgresClusterSerializer(nested=True)
     server = DatabaseServerSerializer(nested=True)
 
@@ -555,9 +517,7 @@ class PostgresClusterNodeSerializer(NetBoxModelSerializer):
 
 
 class MariaDBReplicationSerializer(NetBoxModelSerializer):
-    url = serializers.HyperlinkedIdentityField(
-        view_name="plugins-api:netbox_database-api:mariadbreplication-detail"
-    )
+    url = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:mariadbreplication-detail")
 
     class Meta:
         model = MariaDBReplication

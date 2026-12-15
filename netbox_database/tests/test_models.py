@@ -75,9 +75,7 @@ class DatabaseServerModelTest(TestCase):
             )
 
     def test_clean_requires_exactly_one_host_none(self):
-        s = DatabaseServer(
-            name="nohost", engine=DatabaseEngineChoices.MARIADB, version="10.11", port=3306
-        )
+        s = DatabaseServer(name="nohost", engine=DatabaseEngineChoices.MARIADB, version="10.11", port=3306)
         with self.assertRaises(ValidationError):
             s.clean()
 
@@ -171,9 +169,7 @@ class NonSqlConfigModelTest(TestCase):
         c.clean()  # no raise — valkey is redis-family
 
     def test_redis_config_rejects_non_redis_server(self):
-        s = make_server(
-            "redis-bad", engine=DatabaseEngineChoices.POSTGRESQL, version="16", port=5432
-        )
+        s = make_server("redis-bad", engine=DatabaseEngineChoices.POSTGRESQL, version="16", port=5432)
         c = RedisConfig(server=s)
         with self.assertRaises(ValidationError):
             c.clean()
@@ -254,9 +250,7 @@ class StructuredDatabaseObjectsModelTest(TestCase):
         cls.db = Database.objects.create(server=cls.pg, name="app")
 
     def test_postgres_objects_and_constraints(self):
-        publication = PostgresPublication.objects.create(
-            database=self.db, name="changes", tables=["public.orders"]
-        )
+        publication = PostgresPublication.objects.create(database=self.db, name="changes", tables=["public.orders"])
         subscription = PostgresSubscription.objects.create(
             database=self.db,
             name="upstream",
@@ -346,9 +340,7 @@ class GaleraModelTest(TestCase):
     def test_node_on_mysql_family_str_and_url(self):
         c = GaleraCluster.objects.create(name="galera-b")
         s = make_server("gnode", engine=DatabaseEngineChoices.MYSQL, version="8.0")
-        n = GaleraNode.objects.create(
-            cluster=c, server=s, node_address="10.0.0.1", is_bootstrap=True
-        )
+        n = GaleraNode.objects.create(cluster=c, server=s, node_address="10.0.0.1", is_bootstrap=True)
         n.clean()  # no raise — mysql family
         self.assertEqual(str(n), "galera-b: gnode")
         self.assertIn("/plugins/database/galera-nodes/", n.get_absolute_url())
@@ -399,9 +391,7 @@ class PostgresClusterModelTest(TestCase):
     def test_node_on_postgres_str_color_and_url(self):
         c = PostgresCluster.objects.create(name="pg-b", ha_mode=PostgresHAModeChoices.STREAMING)
         s = make_server("pgnode", engine=DatabaseEngineChoices.POSTGRESQL, version="16", port=5432)
-        n = PostgresClusterNode.objects.create(
-            cluster=c, server=s, role=PostgresRoleChoices.PRIMARY
-        )
+        n = PostgresClusterNode.objects.create(cluster=c, server=s, role=PostgresRoleChoices.PRIMARY)
         n.clean()  # no raise
         self.assertEqual(str(n), "pg-b: pgnode (primary)")
         self.assertEqual(n.get_role_color(), "green")
@@ -417,9 +407,7 @@ class PostgresClusterModelTest(TestCase):
 
 class MariaDBReplicationModelTest(TestCase):
     def test_group_defaults_str_colors_and_unique(self):
-        r = MariaDBReplication.objects.create(
-            name="repl-a", topology=MariaDBReplicationTopologyChoices.MASTER_MASTER
-        )
+        r = MariaDBReplication.objects.create(name="repl-a", topology=MariaDBReplicationTopologyChoices.MASTER_MASTER)
         self.assertEqual(r.sync_mode, MariaDBReplicationSyncChoices.ASYNC)
         self.assertTrue(r.gtid)
         self.assertFalse(r.ssl)
@@ -433,14 +421,10 @@ class MariaDBReplicationModelTest(TestCase):
         self.assertEqual(r.get_sync_mode_color(), "gray")
         self.assertIn("/plugins/database/mariadb-replications/", r.get_absolute_url())
         with self.assertRaises(IntegrityError), transaction.atomic():
-            MariaDBReplication.objects.create(
-                name="repl-a", topology=MariaDBReplicationTopologyChoices.MASTER_SLAVE
-            )
+            MariaDBReplication.objects.create(name="repl-a", topology=MariaDBReplicationTopologyChoices.MASTER_SLAVE)
 
     def test_node_on_mysql_family_str_color_and_url(self):
-        r = MariaDBReplication.objects.create(
-            name="repl-b", topology=MariaDBReplicationTopologyChoices.MASTER_MASTER
-        )
+        r = MariaDBReplication.objects.create(name="repl-b", topology=MariaDBReplicationTopologyChoices.MASTER_MASTER)
         s = make_server("rnode", engine=DatabaseEngineChoices.MYSQL, version="8.0")
         n = MariaDBReplicationNode.objects.create(
             replication=r,
@@ -455,9 +439,7 @@ class MariaDBReplicationModelTest(TestCase):
         self.assertIn("/plugins/database/mariadb-replication-nodes/", n.get_absolute_url())
 
     def test_node_rejects_postgres_server(self):
-        r = MariaDBReplication.objects.create(
-            name="repl-c", topology=MariaDBReplicationTopologyChoices.MASTER_SLAVE
-        )
+        r = MariaDBReplication.objects.create(name="repl-c", topology=MariaDBReplicationTopologyChoices.MASTER_SLAVE)
         s = make_server("rpg", engine=DatabaseEngineChoices.POSTGRESQL, version="16", port=5432)
         n = MariaDBReplicationNode(
             replication=r, server=s, mariadb_server_id=2, role=MariaDBReplicationRoleChoices.REPLICA
@@ -466,9 +448,7 @@ class MariaDBReplicationModelTest(TestCase):
             n.clean()
 
     def test_node_one_per_server(self):
-        r = MariaDBReplication.objects.create(
-            name="repl-d", topology=MariaDBReplicationTopologyChoices.MASTER_MASTER
-        )
+        r = MariaDBReplication.objects.create(name="repl-d", topology=MariaDBReplicationTopologyChoices.MASTER_MASTER)
         s = make_server("rone")
         MariaDBReplicationNode.objects.create(
             replication=r,
@@ -485,9 +465,7 @@ class MariaDBReplicationModelTest(TestCase):
             )
 
     def test_server_id_unique_within_group(self):
-        r = MariaDBReplication.objects.create(
-            name="repl-e", topology=MariaDBReplicationTopologyChoices.MASTER_MASTER
-        )
+        r = MariaDBReplication.objects.create(name="repl-e", topology=MariaDBReplicationTopologyChoices.MASTER_MASTER)
         s1, s2 = make_server("re1"), make_server("re2")
         MariaDBReplicationNode.objects.create(
             replication=r,

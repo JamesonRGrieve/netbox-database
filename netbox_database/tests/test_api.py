@@ -109,9 +109,7 @@ class MariaDBConfigAPITest(_CRUD):
 
     @classmethod
     def setUpTestData(cls):
-        MariaDBConfig.objects.bulk_create(
-            [MariaDBConfig(server=_server(f"mc-{i}")) for i in range(3)]
-        )
+        MariaDBConfig.objects.bulk_create([MariaDBConfig(server=_server(f"mc-{i}")) for i in range(3)])
         news = [_server(f"mc-new-{i}") for i in range(3)]
         cls.create_data = [
             {"server": news[0].pk, "innodb_buffer_pool_size": "256M", "max_connections": 151},
@@ -128,16 +126,9 @@ class PostgresConfigAPITest(_CRUD):
     @classmethod
     def setUpTestData(cls):
         PostgresConfig.objects.bulk_create(
-            [
-                PostgresConfig(
-                    server=_server(f"pc-{i}", DatabaseEngineChoices.POSTGRESQL, "16", 5432)
-                )
-                for i in range(3)
-            ]
+            [PostgresConfig(server=_server(f"pc-{i}", DatabaseEngineChoices.POSTGRESQL, "16", 5432)) for i in range(3)]
         )
-        news = [
-            _server(f"pc-new-{i}", DatabaseEngineChoices.POSTGRESQL, "16", 5432) for i in range(3)
-        ]
+        news = [_server(f"pc-new-{i}", DatabaseEngineChoices.POSTGRESQL, "16", 5432) for i in range(3)]
         cls.create_data = [
             {"server": news[0].pk, "shared_buffers": "512MB", "max_connections": 100},
             {"server": news[1].pk, "wal_init_zero": False, "wal_recycle": False},
@@ -153,16 +144,9 @@ class MongoDBConfigAPITest(_CRUD):
     @classmethod
     def setUpTestData(cls):
         MongoDBConfig.objects.bulk_create(
-            [
-                MongoDBConfig(
-                    server=_server(f"mo-{i}", DatabaseEngineChoices.MONGODB, "7.0", 27017)
-                )
-                for i in range(3)
-            ]
+            [MongoDBConfig(server=_server(f"mo-{i}", DatabaseEngineChoices.MONGODB, "7.0", 27017)) for i in range(3)]
         )
-        news = [
-            _server(f"mo-new-{i}", DatabaseEngineChoices.MONGODB, "7.0", 27017) for i in range(3)
-        ]
+        news = [_server(f"mo-new-{i}", DatabaseEngineChoices.MONGODB, "7.0", 27017) for i in range(3)]
         cls.create_data = [
             {
                 "server": news[0].pk,
@@ -182,10 +166,7 @@ class RedisConfigAPITest(_CRUD):
     @classmethod
     def setUpTestData(cls):
         RedisConfig.objects.bulk_create(
-            [
-                RedisConfig(server=_server(f"re-{i}", DatabaseEngineChoices.REDIS, "7.2", 6379))
-                for i in range(3)
-            ]
+            [RedisConfig(server=_server(f"re-{i}", DatabaseEngineChoices.REDIS, "7.2", 6379)) for i in range(3)]
         )
         news = [_server(f"re-new-{i}", DatabaseEngineChoices.VALKEY, "8.0", 6379) for i in range(3)]
         cls.create_data = [
@@ -203,16 +184,9 @@ class MosquittoConfigAPITest(_CRUD):
     @classmethod
     def setUpTestData(cls):
         MosquittoConfig.objects.bulk_create(
-            [
-                MosquittoConfig(
-                    server=_server(f"mq-{i}", DatabaseEngineChoices.MOSQUITTO, "2.0", 1883)
-                )
-                for i in range(3)
-            ]
+            [MosquittoConfig(server=_server(f"mq-{i}", DatabaseEngineChoices.MOSQUITTO, "2.0", 1883)) for i in range(3)]
         )
-        news = [
-            _server(f"mq-new-{i}", DatabaseEngineChoices.MOSQUITTO, "2.0", 1883) for i in range(3)
-        ]
+        news = [_server(f"mq-new-{i}", DatabaseEngineChoices.MOSQUITTO, "2.0", 1883) for i in range(3)]
         cls.create_data = [
             {"server": news[0].pk, "persistence": "file", "max_connections": 1000},
             {"server": news[1].pk, "persistence": "memory", "allow_anonymous": True},
@@ -351,18 +325,12 @@ class PostgresTablespaceAPITest(_CRUD):
 
     @classmethod
     def setUpTestData(cls):
-        servers = [
-            _server(f"ts-{i}", DatabaseEngineChoices.POSTGRESQL, "16", 5432) for i in range(6)
-        ]
+        servers = [_server(f"ts-{i}", DatabaseEngineChoices.POSTGRESQL, "16", 5432) for i in range(6)]
         PostgresTablespace.objects.bulk_create(
-            [
-                PostgresTablespace(server=servers[i], name=f"existing-{i}", location=f"/srv/ts/{i}")
-                for i in range(3)
-            ]
+            [PostgresTablespace(server=servers[i], name=f"existing-{i}", location=f"/srv/ts/{i}") for i in range(3)]
         )
         cls.create_data = [
-            {"server": servers[i].pk, "name": f"new-{i}", "location": f"/srv/new/{i}"}
-            for i in range(3, 6)
+            {"server": servers[i].pk, "name": f"new-{i}", "location": f"/srv/new/{i}"} for i in range(3, 6)
         ]
 
 
@@ -392,16 +360,9 @@ class PostgresReplicationSlotAPITest(_CRUD):
 
     @classmethod
     def setUpTestData(cls):
-        servers = [
-            _server(f"slot-{i}", DatabaseEngineChoices.POSTGRESQL, "16", 5432) for i in range(6)
-        ]
+        servers = [_server(f"slot-{i}", DatabaseEngineChoices.POSTGRESQL, "16", 5432) for i in range(6)]
         PostgresReplicationSlot.objects.bulk_create(
-            [
-                PostgresReplicationSlot(
-                    server=servers[i], name=f"existing-{i}", slot_type="physical"
-                )
-                for i in range(3)
-            ]
+            [PostgresReplicationSlot(server=servers[i], name=f"existing-{i}", slot_type="physical") for i in range(3)]
         )
         cls.create_data = [
             {"server": servers[3].pk, "name": "standby", "slot_type": "physical"},
@@ -423,9 +384,7 @@ class RedisAclUserAPITest(_CRUD):
     @classmethod
     def setUpTestData(cls):
         servers = [_server(f"acl-{i}", DatabaseEngineChoices.VALKEY, "8.0", 6379) for i in range(6)]
-        RedisAclUser.objects.bulk_create(
-            [RedisAclUser(server=servers[i], username=f"existing-{i}") for i in range(3)]
-        )
+        RedisAclUser.objects.bulk_create([RedisAclUser(server=servers[i], username=f"existing-{i}") for i in range(3)])
         cls.create_data = [
             {
                 "server": servers[i].pk,
@@ -506,9 +465,7 @@ class WsrepTuningAPITest(_CRUD):
             )
             for i in range(6)
         ]
-        WsrepTuning.objects.bulk_create(
-            [WsrepTuning(node=nodes[i], slave_threads=i + 1) for i in range(3)]
-        )
+        WsrepTuning.objects.bulk_create([WsrepTuning(node=nodes[i], slave_threads=i + 1) for i in range(3)])
         cls.create_data = [
             {"node": nodes[3].pk, "slave_threads": 8, "gcache_size": "2G"},
             {"node": nodes[4].pk, "fc_limit": 32, "fc_factor": Decimal("0.5000")},
@@ -555,9 +512,7 @@ class PostgresClusterNodeAPITest(_CRUD):
                 for i in range(3)
             ]
         )
-        news = [
-            _server(f"pcn-new-{i}", DatabaseEngineChoices.POSTGRESQL, "16", 5432) for i in range(3)
-        ]
+        news = [_server(f"pcn-new-{i}", DatabaseEngineChoices.POSTGRESQL, "16", 5432) for i in range(3)]
         cls.create_data = [
             {"cluster": cluster.pk, "server": news[0].pk, "role": "primary"},
             {

@@ -178,9 +178,7 @@ class DatabaseFilterSet(_ServerFilterMixin):
         fields = ["id", "name", "owner", "charset", "collation"]
 
     def search(self, queryset, name, value):
-        return queryset.filter(
-            Q(name__icontains=value) | Q(owner__icontains=value) | Q(server__name__icontains=value)
-        )
+        return queryset.filter(Q(name__icontains=value) | Q(owner__icontains=value) | Q(server__name__icontains=value))
 
 
 class DatabaseUserFilterSet(_ServerFilterMixin):
@@ -190,9 +188,7 @@ class DatabaseUserFilterSet(_ServerFilterMixin):
 
     def search(self, queryset, name, value):
         return queryset.filter(
-            Q(username__icontains=value)
-            | Q(host_scope__icontains=value)
-            | Q(server__name__icontains=value)
+            Q(username__icontains=value) | Q(host_scope__icontains=value) | Q(server__name__icontains=value)
         )
 
 
@@ -210,9 +206,7 @@ class DatabaseGrantFilterSet(NetBoxModelFilterSet):
 
     def search(self, queryset, name, value):
         return queryset.filter(
-            Q(privileges__icontains=value)
-            | Q(user__username__icontains=value)
-            | Q(database__name__icontains=value)
+            Q(privileges__icontains=value) | Q(user__username__icontains=value) | Q(database__name__icontains=value)
         )
 
 
@@ -232,9 +226,7 @@ class PostgresSubscriptionFilterSet(_DatabaseFilterMixin):
 
     def search(self, queryset, name, value):
         return queryset.filter(
-            Q(name__icontains=value)
-            | Q(slot_name__icontains=value)
-            | Q(database__name__icontains=value)
+            Q(name__icontains=value) | Q(slot_name__icontains=value) | Q(database__name__icontains=value)
         )
 
 
@@ -244,9 +236,7 @@ class PostgresTablespaceFilterSet(_ServerFilterMixin):
         fields = ["id", "name", "location", "owner"]
 
     def search(self, queryset, name, value):
-        return queryset.filter(
-            Q(name__icontains=value) | Q(location__icontains=value) | Q(owner__icontains=value)
-        )
+        return queryset.filter(Q(name__icontains=value) | Q(location__icontains=value) | Q(owner__icontains=value))
 
 
 class PostgresExtensionFilterSet(_DatabaseFilterMixin):
@@ -300,9 +290,7 @@ class GaleraNodeFilterSet(_ServerFilterMixin):
 
     def search(self, queryset, name, value):
         return queryset.filter(
-            Q(node_address__icontains=value)
-            | Q(cluster__name__icontains=value)
-            | Q(server__name__icontains=value)
+            Q(node_address__icontains=value) | Q(cluster__name__icontains=value) | Q(server__name__icontains=value)
         )
 
 
@@ -316,9 +304,7 @@ class WsrepTuningFilterSet(NetBoxModelFilterSet):
         fields = ["id", "gcache_recover"]
 
     def search(self, queryset, name, value):
-        return queryset.filter(
-            Q(node__server__name__icontains=value) | Q(node__cluster__name__icontains=value)
-        )
+        return queryset.filter(Q(node__server__name__icontains=value) | Q(node__cluster__name__icontains=value))
 
 
 class PostgresClusterFilterSet(NetBoxModelFilterSet):
@@ -344,9 +330,7 @@ class PostgresClusterNodeFilterSet(_ServerFilterMixin):
 
     def search(self, queryset, name, value):
         return queryset.filter(
-            Q(cluster__name__icontains=value)
-            | Q(server__name__icontains=value)
-            | Q(replication_slot__icontains=value)
+            Q(cluster__name__icontains=value) | Q(server__name__icontains=value) | Q(replication_slot__icontains=value)
         )
 
 
@@ -384,6 +368,4 @@ class MariaDBReplicationNodeFilterSet(_ServerFilterMixin):
         fields = ["id", "mariadb_server_id", "read_only"]
 
     def search(self, queryset, name, value):
-        return queryset.filter(
-            Q(replication__name__icontains=value) | Q(server__name__icontains=value)
-        )
+        return queryset.filter(Q(replication__name__icontains=value) | Q(server__name__icontains=value))

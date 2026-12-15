@@ -32,9 +32,7 @@ __version__ = "0.0.3"
 class NetBoxDatabaseConfig(PluginConfig):
     name = "netbox_database"
     verbose_name = "NetBox Database"
-    description = (
-        "Native SoT for database server instances, config, and HA (MariaDB/MySQL/PostgreSQL)"
-    )
+    description = "Native SoT for database server instances, config, and HA (MariaDB/MySQL/PostgreSQL)"
     version = __version__
     author = "Jameson"
     base_url = "database"

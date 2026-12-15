@@ -52,9 +52,7 @@ from .serializers import (
 
 
 class DatabaseServerViewSet(NetBoxModelViewSet):
-    queryset = DatabaseServer.objects.prefetch_related(
-        "device", "virtual_machine", "service_instance", "tags"
-    )
+    queryset = DatabaseServer.objects.prefetch_related("device", "virtual_machine", "service_instance", "tags")
     serializer_class = DatabaseServerSerializer
     filterset_class = filtersets.DatabaseServerFilterSet
 

@@ -79,9 +79,7 @@ class MariaDBConfigForm(NetBoxModelForm):
     server = DynamicModelChoiceField(queryset=DatabaseServer.objects.all())
 
     fieldsets = (
-        FieldSet(
-            "server", "innodb_buffer_pool_size", "max_connections", "bind_address", name="MariaDB"
-        ),
+        FieldSet("server", "innodb_buffer_pool_size", "max_connections", "bind_address", name="MariaDB"),
         FieldSet("character_set_server", "collation_server", name="Charset"),
         FieldSet("innodb_doublewrite", "innodb_flush_method", name="ZFS tuning"),
     )
@@ -303,9 +301,7 @@ class PostgresExtensionForm(NetBoxModelForm):
 
 class PostgresReplicationSlotForm(NetBoxModelForm):
     server = DynamicModelChoiceField(queryset=DatabaseServer.objects.all())
-    fieldsets = (
-        FieldSet("server", "name", "slot_type", "plugin", "temporary", name="Replication slot"),
-    )
+    fieldsets = (FieldSet("server", "name", "slot_type", "plugin", "temporary", name="Replication slot"),)
 
     class Meta:
         model = PostgresReplicationSlot
@@ -345,11 +341,7 @@ class GaleraNodeForm(NetBoxModelForm):
     cluster = DynamicModelChoiceField(queryset=GaleraCluster.objects.all())
     server = DynamicModelChoiceField(queryset=DatabaseServer.objects.all())
 
-    fieldsets = (
-        FieldSet(
-            "cluster", "server", "node_address", "is_bootstrap", "segment", name="Galera node"
-        ),
-    )
+    fieldsets = (FieldSet("cluster", "server", "node_address", "is_bootstrap", "segment", name="Galera node"),)
 
     class Meta:
         model = GaleraNode
@@ -382,9 +374,7 @@ class WsrepTuningForm(NetBoxModelForm):
 
 
 class PostgresClusterForm(NetBoxModelForm):
-    fieldsets = (
-        FieldSet("name", "ha_mode", "dcs_reference", "synchronous", name="Postgres cluster"),
-    )
+    fieldsets = (FieldSet("name", "ha_mode", "dcs_reference", "synchronous", name="Postgres cluster"),)
 
     class Meta:
         model = PostgresCluster
@@ -468,9 +458,7 @@ class MariaDBReplicationNodeForm(NetBoxModelForm):
 class DatabaseServerFilterForm(NetBoxModelFilterSetForm):
     model = DatabaseServer
     engine = forms.MultipleChoiceField(choices=DatabaseEngineChoices, required=False)
-    device_id = DynamicModelMultipleChoiceField(
-        queryset=Device.objects.all(), required=False, label="Device"
-    )
+    device_id = DynamicModelMultipleChoiceField(queryset=Device.objects.all(), required=False, label="Device")
     virtual_machine_id = DynamicModelMultipleChoiceField(
         queryset=VirtualMachine.objects.all(), required=False, label="VM"
     )
@@ -480,25 +468,19 @@ class DatabaseServerFilterForm(NetBoxModelFilterSetForm):
 
 class MariaDBConfigFilterForm(NetBoxModelFilterSetForm):
     model = MariaDBConfig
-    server_id = DynamicModelMultipleChoiceField(
-        queryset=DatabaseServer.objects.all(), required=False, label="Server"
-    )
+    server_id = DynamicModelMultipleChoiceField(queryset=DatabaseServer.objects.all(), required=False, label="Server")
     tag = TagFilterField(MariaDBConfig)
 
 
 class PostgresConfigFilterForm(NetBoxModelFilterSetForm):
     model = PostgresConfig
-    server_id = DynamicModelMultipleChoiceField(
-        queryset=DatabaseServer.objects.all(), required=False, label="Server"
-    )
+    server_id = DynamicModelMultipleChoiceField(queryset=DatabaseServer.objects.all(), required=False, label="Server")
     tag = TagFilterField(PostgresConfig)
 
 
 class MongoDBConfigFilterForm(NetBoxModelFilterSetForm):
     model = MongoDBConfig
-    server_id = DynamicModelMultipleChoiceField(
-        queryset=DatabaseServer.objects.all(), required=False, label="Server"
-    )
+    server_id = DynamicModelMultipleChoiceField(queryset=DatabaseServer.objects.all(), required=False, label="Server")
     storage_engine = forms.MultipleChoiceField(choices=MongoStorageEngineChoices, required=False)
     auth_enabled = forms.NullBooleanField(required=False)
     tag = TagFilterField(MongoDBConfig)
@@ -506,21 +488,15 @@ class MongoDBConfigFilterForm(NetBoxModelFilterSetForm):
 
 class RedisConfigFilterForm(NetBoxModelFilterSetForm):
     model = RedisConfig
-    server_id = DynamicModelMultipleChoiceField(
-        queryset=DatabaseServer.objects.all(), required=False, label="Server"
-    )
-    maxmemory_policy = forms.MultipleChoiceField(
-        choices=RedisMaxmemoryPolicyChoices, required=False
-    )
+    server_id = DynamicModelMultipleChoiceField(queryset=DatabaseServer.objects.all(), required=False, label="Server")
+    maxmemory_policy = forms.MultipleChoiceField(choices=RedisMaxmemoryPolicyChoices, required=False)
     appendonly = forms.NullBooleanField(required=False)
     tag = TagFilterField(RedisConfig)
 
 
 class MosquittoConfigFilterForm(NetBoxModelFilterSetForm):
     model = MosquittoConfig
-    server_id = DynamicModelMultipleChoiceField(
-        queryset=DatabaseServer.objects.all(), required=False, label="Server"
-    )
+    server_id = DynamicModelMultipleChoiceField(queryset=DatabaseServer.objects.all(), required=False, label="Server")
     persistence = forms.MultipleChoiceField(choices=MosquittoPersistenceChoices, required=False)
     allow_anonymous = forms.NullBooleanField(required=False)
     tls_enabled = forms.NullBooleanField(required=False)
@@ -529,45 +505,33 @@ class MosquittoConfigFilterForm(NetBoxModelFilterSetForm):
 
 class DatabaseFilterForm(NetBoxModelFilterSetForm):
     model = Database
-    server_id = DynamicModelMultipleChoiceField(
-        queryset=DatabaseServer.objects.all(), required=False, label="Server"
-    )
+    server_id = DynamicModelMultipleChoiceField(queryset=DatabaseServer.objects.all(), required=False, label="Server")
     tag = TagFilterField(Database)
 
 
 class DatabaseUserFilterForm(NetBoxModelFilterSetForm):
     model = DatabaseUser
-    server_id = DynamicModelMultipleChoiceField(
-        queryset=DatabaseServer.objects.all(), required=False, label="Server"
-    )
+    server_id = DynamicModelMultipleChoiceField(queryset=DatabaseServer.objects.all(), required=False, label="Server")
     tag = TagFilterField(DatabaseUser)
 
 
 class DatabaseGrantFilterForm(NetBoxModelFilterSetForm):
     model = DatabaseGrant
-    user_id = DynamicModelMultipleChoiceField(
-        queryset=DatabaseUser.objects.all(), required=False, label="User"
-    )
-    database_id = DynamicModelMultipleChoiceField(
-        queryset=Database.objects.all(), required=False, label="Database"
-    )
+    user_id = DynamicModelMultipleChoiceField(queryset=DatabaseUser.objects.all(), required=False, label="User")
+    database_id = DynamicModelMultipleChoiceField(queryset=Database.objects.all(), required=False, label="Database")
     tag = TagFilterField(DatabaseGrant)
 
 
 class PostgresPublicationFilterForm(NetBoxModelFilterSetForm):
     model = PostgresPublication
-    database_id = DynamicModelMultipleChoiceField(
-        queryset=Database.objects.all(), required=False, label="Database"
-    )
+    database_id = DynamicModelMultipleChoiceField(queryset=Database.objects.all(), required=False, label="Database")
     all_tables = forms.NullBooleanField(required=False)
     tag = TagFilterField(PostgresPublication)
 
 
 class PostgresSubscriptionFilterForm(NetBoxModelFilterSetForm):
     model = PostgresSubscription
-    database_id = DynamicModelMultipleChoiceField(
-        queryset=Database.objects.all(), required=False, label="Database"
-    )
+    database_id = DynamicModelMultipleChoiceField(queryset=Database.objects.all(), required=False, label="Database")
     enabled = forms.NullBooleanField(required=False)
     create_slot = forms.NullBooleanField(required=False)
     tag = TagFilterField(PostgresSubscription)
@@ -575,25 +539,19 @@ class PostgresSubscriptionFilterForm(NetBoxModelFilterSetForm):
 
 class PostgresTablespaceFilterForm(NetBoxModelFilterSetForm):
     model = PostgresTablespace
-    server_id = DynamicModelMultipleChoiceField(
-        queryset=DatabaseServer.objects.all(), required=False, label="Server"
-    )
+    server_id = DynamicModelMultipleChoiceField(queryset=DatabaseServer.objects.all(), required=False, label="Server")
     tag = TagFilterField(PostgresTablespace)
 
 
 class PostgresExtensionFilterForm(NetBoxModelFilterSetForm):
     model = PostgresExtension
-    database_id = DynamicModelMultipleChoiceField(
-        queryset=Database.objects.all(), required=False, label="Database"
-    )
+    database_id = DynamicModelMultipleChoiceField(queryset=Database.objects.all(), required=False, label="Database")
     tag = TagFilterField(PostgresExtension)
 
 
 class PostgresReplicationSlotFilterForm(NetBoxModelFilterSetForm):
     model = PostgresReplicationSlot
-    server_id = DynamicModelMultipleChoiceField(
-        queryset=DatabaseServer.objects.all(), required=False, label="Server"
-    )
+    server_id = DynamicModelMultipleChoiceField(queryset=DatabaseServer.objects.all(), required=False, label="Server")
     slot_type = forms.MultipleChoiceField(choices=PostgresSlotTypeChoices, required=False)
     temporary = forms.NullBooleanField(required=False)
     tag = TagFilterField(PostgresReplicationSlot)
@@ -601,9 +559,7 @@ class PostgresReplicationSlotFilterForm(NetBoxModelFilterSetForm):
 
 class RedisAclUserFilterForm(NetBoxModelFilterSetForm):
     model = RedisAclUser
-    server_id = DynamicModelMultipleChoiceField(
-        queryset=DatabaseServer.objects.all(), required=False, label="Server"
-    )
+    server_id = DynamicModelMultipleChoiceField(queryset=DatabaseServer.objects.all(), required=False, label="Server")
     enabled = forms.NullBooleanField(required=False)
     tag = TagFilterField(RedisAclUser)
 
@@ -616,21 +572,15 @@ class GaleraClusterFilterForm(NetBoxModelFilterSetForm):
 
 class GaleraNodeFilterForm(NetBoxModelFilterSetForm):
     model = GaleraNode
-    cluster_id = DynamicModelMultipleChoiceField(
-        queryset=GaleraCluster.objects.all(), required=False, label="Cluster"
-    )
-    server_id = DynamicModelMultipleChoiceField(
-        queryset=DatabaseServer.objects.all(), required=False, label="Server"
-    )
+    cluster_id = DynamicModelMultipleChoiceField(queryset=GaleraCluster.objects.all(), required=False, label="Cluster")
+    server_id = DynamicModelMultipleChoiceField(queryset=DatabaseServer.objects.all(), required=False, label="Server")
     is_bootstrap = forms.NullBooleanField(required=False)
     tag = TagFilterField(GaleraNode)
 
 
 class WsrepTuningFilterForm(NetBoxModelFilterSetForm):
     model = WsrepTuning
-    node_id = DynamicModelMultipleChoiceField(
-        queryset=GaleraNode.objects.all(), required=False, label="Galera Node"
-    )
+    node_id = DynamicModelMultipleChoiceField(queryset=GaleraNode.objects.all(), required=False, label="Galera Node")
     gcache_recover = forms.NullBooleanField(required=False)
     tag = TagFilterField(WsrepTuning)
 
@@ -647,9 +597,7 @@ class PostgresClusterNodeFilterForm(NetBoxModelFilterSetForm):
     cluster_id = DynamicModelMultipleChoiceField(
         queryset=PostgresCluster.objects.all(), required=False, label="Cluster"
     )
-    server_id = DynamicModelMultipleChoiceField(
-        queryset=DatabaseServer.objects.all(), required=False, label="Server"
-    )
+    server_id = DynamicModelMultipleChoiceField(queryset=DatabaseServer.objects.all(), required=False, label="Server")
     role = forms.MultipleChoiceField(choices=PostgresRoleChoices, required=False)
     is_synchronous_standby = forms.NullBooleanField(required=False)
     tag = TagFilterField(PostgresClusterNode)
@@ -671,9 +619,7 @@ class MariaDBReplicationNodeFilterForm(NetBoxModelFilterSetForm):
     replication_id = DynamicModelMultipleChoiceField(
         queryset=MariaDBReplication.objects.all(), required=False, label="Replication"
     )
-    server_id = DynamicModelMultipleChoiceField(
-        queryset=DatabaseServer.objects.all(), required=False, label="Server"
-    )
+    server_id = DynamicModelMultipleChoiceField(queryset=DatabaseServer.objects.all(), required=False, label="Server")
     role = forms.MultipleChoiceField(choices=MariaDBReplicationRoleChoices, required=False)
     read_only = forms.NullBooleanField(required=False)
     tag = TagFilterField(MariaDBReplicationNode)
