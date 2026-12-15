@@ -24,6 +24,7 @@ from django.db import models
 from django.urls import reverse
 from netbox.models import NetBoxModel
 from netbox_services.hostscope import check_service_host
+from netbox_services.validators import validate_openbao_ref
 from .choices import (
     DatabaseEngineChoices,
     GaleraSSTMethodChoices,
@@ -375,9 +376,12 @@ def _validate_postgres_server(server):
         raise ValidationError("This object requires a PostgreSQL server engine.")
 
 
-def _validate_openbao_ref(value, field_name):
-    if value and ("/" not in value or "://" in value or "@" in value):
-        raise ValidationError({field_name: "Store an OpenBao path reference, never an inline secret or URL."})
+def _validate_openbao_ref(value: str, field_name: str) -> None:
+    """netbox-services' one OpenBao-reference rule (N8), reported against ``field_name``."""
+    try:
+        validate_openbao_ref(value)
+    except ValidationError as error:
+        raise ValidationError({field_name: error.messages}) from error
 
 
 class PostgresPublication(NetBoxModel):
