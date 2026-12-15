@@ -23,6 +23,7 @@ from django.core.validators import MinValueValidator
 from django.db import models
 from django.urls import reverse
 from netbox.models import NetBoxModel
+from netbox_services.hostscope import check_service_host
 from .choices import (
     DatabaseEngineChoices,
     GaleraSSTMethodChoices,
@@ -97,10 +98,11 @@ class DatabaseServer(NetBoxModel):
         """The install target — the device or the VM, whichever is set."""
         return self.device or self.virtual_machine
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         if bool(self.device_id) == bool(self.virtual_machine_id):
             raise ValidationError("Set exactly one of device or virtual_machine as the host.")
+        check_service_host(self.service_instance, self.device_id, self.virtual_machine_id)
 
 
 class MariaDBConfig(NetBoxModel):

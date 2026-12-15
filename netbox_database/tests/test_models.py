@@ -8,6 +8,7 @@ from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.db.utils import IntegrityError
 from django.test import TestCase
+from netbox_services.models import ServiceCatalog, ServiceInstance
 from utilities.testing import create_test_device, create_test_virtualmachine
 from netbox_database.choices import (
     DatabaseEngineChoices,
@@ -480,3 +481,21 @@ class MariaDBReplicationModelTest(TestCase):
                 mariadb_server_id=1,
                 role=MariaDBReplicationRoleChoices.CO_PRIMARY,
             )
+
+
+class ServiceHostTest(TestCase):
+    """Design rule 7 (N3): a DatabaseServer with a service instance runs on that instance's parent."""
+
+    @staticmethod
+    def base() -> dict[str, object]:
+        return {"name": "n3db", "engine": DatabaseEngineChoices.MARIADB, "version": "10.11", "port": 3306}
+
+    def test_host_must_be_the_instance_parent(self) -> None:
+        vm, other = create_test_virtualmachine("svc-host"), create_test_virtualmachine("svc-other")
+        catalog = ServiceCatalog.objects.create(
+            name="n3svc", display_name="N3", default_port=80, playbook="baremetal/install_n3svc.yml"
+        )
+        instance = ServiceInstance.objects.create(catalog=catalog, parent=vm, hostname="svc-host")
+        DatabaseServer(**{**self.base(), "virtual_machine": vm, "service_instance": instance}).clean()
+        with self.assertRaises(ValidationError):
+            DatabaseServer(**{**self.base(), "virtual_machine": other, "service_instance": instance}).clean()
