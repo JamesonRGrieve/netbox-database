@@ -4,6 +4,8 @@
 Each 1:1-to-server row (MariaDBConfig / PostgresConfig / GaleraNode / PostgresClusterNode) needs a
 fresh DatabaseServer per created object, so helpers mint distinct servers/devices."""
 
+from typing import Any
+
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.db.utils import IntegrityError
@@ -44,6 +46,8 @@ from netbox_database.models import (
     RedisConfig,
     WsrepTuning,
 )
+
+_OBJECTS = "objects"  # Django has no type stubs here: the manager is reached through getattr, typed Any
 
 
 def make_server(name, engine=DatabaseEngineChoices.MARIADB, version="10.11", port=3306):
@@ -491,11 +495,12 @@ class ServiceHostTest(TestCase):
         return {"name": "n3db", "engine": DatabaseEngineChoices.MARIADB, "version": "10.11", "port": 3306}
 
     def test_host_must_be_the_instance_parent(self) -> None:
-        vm, other = create_test_virtualmachine("svc-host"), create_test_virtualmachine("svc-other")
-        catalog = ServiceCatalog.objects.create(
+        vm: Any = create_test_virtualmachine("svc-host")
+        other: Any = create_test_virtualmachine("svc-other")
+        catalog = getattr(ServiceCatalog, _OBJECTS).create(
             name="n3svc", display_name="N3", default_port=80, playbook="baremetal/install_n3svc.yml"
         )
-        instance = ServiceInstance.objects.create(catalog=catalog, parent=vm, hostname="svc-host")
+        instance = getattr(ServiceInstance, _OBJECTS).create(catalog=catalog, parent=vm, hostname="svc-host")
         DatabaseServer(**{**self.base(), "virtual_machine": vm, "service_instance": instance}).clean()
         with self.assertRaises(ValidationError):
             DatabaseServer(**{**self.base(), "virtual_machine": other, "service_instance": instance}).clean()

@@ -103,7 +103,7 @@ class DatabaseServer(NetBoxModel):
         super().clean()
         if bool(self.device_id) == bool(self.virtual_machine_id):
             raise ValidationError("Set exactly one of device or virtual_machine as the host.")
-        check_service_host(self.service_instance, self.device_id, self.virtual_machine_id)
+        check_service_host(self)
 
 
 class MariaDBConfig(NetBoxModel):
@@ -381,7 +381,7 @@ def _validate_openbao_ref(value: str, field_name: str) -> None:
     try:
         validate_openbao_ref(value)
     except ValidationError as error:
-        raise ValidationError({field_name: error.messages}) from error
+        raise ValidationError({field_name: error}) from error
 
 
 class PostgresPublication(NetBoxModel):
