@@ -11,6 +11,7 @@ from django.db import transaction
 from django.db.utils import IntegrityError
 from django.test import TestCase
 from netbox_services.models import ServiceCatalog, ServiceInstance
+from netbox_services.orm import manager
 from utilities.testing import create_test_device, create_test_virtualmachine
 from netbox_database.choices import (
     DatabaseEngineChoices,
@@ -47,11 +48,9 @@ from netbox_database.models import (
     WsrepTuning,
 )
 
-_OBJECTS = "objects"  # Django has no type stubs here: the manager is reached through getattr, typed Any
-
 
 def make_server(name, engine=DatabaseEngineChoices.MARIADB, version="10.11", port=3306):
-    return DatabaseServer.objects.create(
+    return manager(DatabaseServer).create(
         name=name,
         engine=engine,
         version=version,
@@ -71,7 +70,7 @@ class DatabaseServerModelTest(TestCase):
     def test_name_unique(self):
         make_server("dup")
         with self.assertRaises(IntegrityError), transaction.atomic():
-            DatabaseServer.objects.create(
+            manager(DatabaseServer).create(
                 name="dup",
                 engine=DatabaseEngineChoices.MYSQL,
                 version="8.0",
@@ -112,18 +111,18 @@ class DatabaseServerModelTest(TestCase):
 class ConfigModelTest(TestCase):
     def test_mariadb_config_defaults_str_and_one_per_server(self):
         s = make_server("mdb")
-        c = MariaDBConfig.objects.create(server=s)
+        c = manager(MariaDBConfig).create(server=s)
         self.assertEqual(c.character_set_server, "utf8mb4")
         self.assertEqual(c.collation_server, "utf8mb4_unicode_ci")
         self.assertIsNone(c.innodb_doublewrite)  # NULL = engine default
         self.assertEqual(str(c), f"MariaDB config: {s}")
         self.assertIn("/plugins/database/mariadb-configs/", c.get_absolute_url())
         with self.assertRaises(IntegrityError), transaction.atomic():
-            MariaDBConfig.objects.create(server=s)
+            manager(MariaDBConfig).create(server=s)
 
     def test_postgres_config_defaults_str_and_one_per_server(self):
         s = make_server("pg", engine=DatabaseEngineChoices.POSTGRESQL, version="16", port=5432)
-        c = PostgresConfig.objects.create(server=s, wal_recycle=False, shared_buffers="512MB")
+        c = manager(PostgresConfig).create(server=s, wal_recycle=False, shared_buffers="512MB")
         self.assertEqual(c.password_encryption, "scram-sha-256")
         self.assertEqual(c.listen_addresses, "*")
         self.assertFalse(c.wal_recycle)
@@ -131,13 +130,13 @@ class ConfigModelTest(TestCase):
         self.assertEqual(str(c), f"Postgres config: {s}")
         self.assertIn("/plugins/database/postgres-configs/", c.get_absolute_url())
         with self.assertRaises(IntegrityError), transaction.atomic():
-            PostgresConfig.objects.create(server=s)
+            manager(PostgresConfig).create(server=s)
 
 
 class NonSqlConfigModelTest(TestCase):
     def test_mongodb_config_defaults_str_clean_and_one_per_server(self):
         s = make_server("mongo", engine=DatabaseEngineChoices.MONGODB, version="7.0", port=27017)
-        c = MongoDBConfig.objects.create(server=s)
+        c = manager(MongoDBConfig).create(server=s)
         self.assertEqual(c.storage_engine, "wiredTiger")
         self.assertEqual(c.get_storage_engine_color(), "green")
         self.assertEqual(c.bind_ip, "0.0.0.0")
@@ -147,7 +146,7 @@ class NonSqlConfigModelTest(TestCase):
         self.assertEqual(str(c), f"MongoDB config: {s}")
         self.assertIn("/plugins/database/mongodb-configs/", c.get_absolute_url())
         with self.assertRaises(IntegrityError), transaction.atomic():
-            MongoDBConfig.objects.create(server=s)
+            manager(MongoDBConfig).create(server=s)
 
     def test_mongodb_config_rejects_non_mongodb_server(self):
         s = make_server("mongo-bad")  # mariadb
@@ -157,7 +156,7 @@ class NonSqlConfigModelTest(TestCase):
 
     def test_redis_config_defaults_str_clean_and_one_per_server(self):
         s = make_server("redis", engine=DatabaseEngineChoices.REDIS, version="7.2", port=6379)
-        c = RedisConfig.objects.create(server=s)
+        c = manager(RedisConfig).create(server=s)
         self.assertEqual(c.maxmemory_policy, "noeviction")
         self.assertEqual(c.get_maxmemory_policy_color(), "gray")
         self.assertEqual(c.databases, 16)
@@ -166,7 +165,7 @@ class NonSqlConfigModelTest(TestCase):
         self.assertEqual(str(c), f"Redis config: {s}")
         self.assertIn("/plugins/database/redis-configs/", c.get_absolute_url())
         with self.assertRaises(IntegrityError), transaction.atomic():
-            RedisConfig.objects.create(server=s)
+            manager(RedisConfig).create(server=s)
 
     def test_redis_config_accepts_valkey_server(self):
         s = make_server("valkey", engine=DatabaseEngineChoices.VALKEY, version="8.0", port=6379)
@@ -181,7 +180,7 @@ class NonSqlConfigModelTest(TestCase):
 
     def test_mosquitto_config_defaults_str_clean_and_one_per_server(self):
         s = make_server("mqtt", engine=DatabaseEngineChoices.MOSQUITTO, version="2.0", port=1883)
-        c = MosquittoConfig.objects.create(server=s)
+        c = manager(MosquittoConfig).create(server=s)
         self.assertEqual(c.persistence, "file")
         self.assertEqual(c.get_persistence_color(), "green")
         self.assertEqual(c.max_connections, -1)
@@ -191,7 +190,7 @@ class NonSqlConfigModelTest(TestCase):
         self.assertEqual(str(c), f"Mosquitto config: {s}")
         self.assertIn("/plugins/database/mosquitto-configs/", c.get_absolute_url())
         with self.assertRaises(IntegrityError), transaction.atomic():
-            MosquittoConfig.objects.create(server=s)
+            manager(MosquittoConfig).create(server=s)
 
     def test_mosquitto_config_rejects_non_mosquitto_server(self):
         s = make_server("mqtt-bad")  # mariadb
@@ -206,70 +205,70 @@ class DatabaseObjectsModelTest(TestCase):
         cls.server = make_server("obj")
 
     def test_database_str_url_and_unique(self):
-        d = Database.objects.create(server=self.server, name="app", owner="app")
+        d = manager(Database).create(server=self.server, name="app", owner="app")
         self.assertEqual(str(d), "obj: app")
         self.assertIn("/plugins/database/databases/", d.get_absolute_url())
         with self.assertRaises(IntegrityError), transaction.atomic():
-            Database.objects.create(server=self.server, name="app")
+            manager(Database).create(server=self.server, name="app")
 
     def test_same_name_different_server_allowed(self):
-        Database.objects.create(server=self.server, name="shared")
+        manager(Database).create(server=self.server, name="shared")
         other = make_server("obj2")
-        Database.objects.create(server=other, name="shared")
-        self.assertEqual(Database.objects.filter(name="shared").count(), 2)
+        manager(Database).create(server=other, name="shared")
+        self.assertEqual(manager(Database).filter(name="shared").count(), 2)
 
     def test_user_str_url_and_unique(self):
-        u = DatabaseUser.objects.create(server=self.server, username="app", credential_ref="db/app")
+        u = manager(DatabaseUser).create(server=self.server, username="app", credential_ref="db/app")
         self.assertEqual(str(u), "obj: app@%")
         self.assertEqual(u.credential_ref, "db/app")  # a path, not the secret
         self.assertIn("/plugins/database/users/", u.get_absolute_url())
         with self.assertRaises(IntegrityError), transaction.atomic():
-            DatabaseUser.objects.create(server=self.server, username="app", host_scope="%")
+            manager(DatabaseUser).create(server=self.server, username="app", host_scope="%")
 
     def test_user_same_name_different_host_scope_allowed(self):
-        DatabaseUser.objects.create(server=self.server, username="app2", host_scope="%")
-        DatabaseUser.objects.create(server=self.server, username="app2", host_scope="10.0.0.0/8")
-        self.assertEqual(DatabaseUser.objects.filter(username="app2").count(), 2)
+        manager(DatabaseUser).create(server=self.server, username="app2", host_scope="%")
+        manager(DatabaseUser).create(server=self.server, username="app2", host_scope="10.0.0.0/8")
+        self.assertEqual(manager(DatabaseUser).filter(username="app2").count(), 2)
 
     def test_grant_str_url_and_unique(self):
-        u = DatabaseUser.objects.create(server=self.server, username="g")
-        d = Database.objects.create(server=self.server, name="gdb")
-        g = DatabaseGrant.objects.create(user=u, database=d, privileges="ALL")
+        u = manager(DatabaseUser).create(server=self.server, username="g")
+        d = manager(Database).create(server=self.server, name="gdb")
+        g = manager(DatabaseGrant).create(user=u, database=d, privileges="ALL")
         self.assertEqual(str(g), "g@gdb: ALL")
         self.assertIn("/plugins/database/grants/", g.get_absolute_url())
         with self.assertRaises(IntegrityError), transaction.atomic():
-            DatabaseGrant.objects.create(user=u, database=d, privileges="SELECT")
+            manager(DatabaseGrant).create(user=u, database=d, privileges="SELECT")
 
     def test_database_cascade_on_server_delete(self):
-        Database.objects.create(server=self.server, name="cascade")
-        DatabaseUser.objects.create(server=self.server, username="cascade")
+        manager(Database).create(server=self.server, name="cascade")
+        manager(DatabaseUser).create(server=self.server, username="cascade")
         self.server.delete()
-        self.assertEqual(Database.objects.count(), 0)
-        self.assertEqual(DatabaseUser.objects.count(), 0)
+        self.assertEqual(manager(Database).count(), 0)
+        self.assertEqual(manager(DatabaseUser).count(), 0)
 
 
 class StructuredDatabaseObjectsModelTest(TestCase):
     @classmethod
     def setUpTestData(cls):
         cls.pg = make_server("pg-objects", DatabaseEngineChoices.POSTGRESQL, "16", 5432)
-        cls.db = Database.objects.create(server=cls.pg, name="app")
+        cls.db = manager(Database).create(server=cls.pg, name="app")
 
     def test_postgres_objects_and_constraints(self):
-        publication = PostgresPublication.objects.create(database=self.db, name="changes", tables=["public.orders"])
-        subscription = PostgresSubscription.objects.create(
+        publication = manager(PostgresPublication).create(database=self.db, name="changes", tables=["public.orders"])
+        subscription = manager(PostgresSubscription).create(
             database=self.db,
             name="upstream",
             connection_ref="database/postgres/publisher",
             publications=["changes"],
             slot_name="upstream",
         )
-        tablespace = PostgresTablespace.objects.create(
+        tablespace = manager(PostgresTablespace).create(
             server=self.pg, name="fast", location="/srv/postgres/fast", owner="app"
         )
-        extension = PostgresExtension.objects.create(
+        extension = manager(PostgresExtension).create(
             database=self.db, name="pg_stat_statements", schema="public", version="1.10"
         )
-        slot = PostgresReplicationSlot.objects.create(
+        slot = manager(PostgresReplicationSlot).create(
             server=self.pg,
             name="debezium",
             slot_type=PostgresSlotTypeChoices.LOGICAL,
@@ -285,11 +284,11 @@ class StructuredDatabaseObjectsModelTest(TestCase):
             obj.full_clean()
             self.assertIn(f"/plugins/database/{route}/", obj.get_absolute_url())
         with self.assertRaises(IntegrityError), transaction.atomic():
-            PostgresExtension.objects.create(database=self.db, name="pg_stat_statements")
+            manager(PostgresExtension).create(database=self.db, name="pg_stat_statements")
 
     def test_postgres_objects_reject_other_engines_and_invalid_secret(self):
         maria = make_server("not-pg")
-        maria_db = Database.objects.create(server=maria, name="app")
+        maria_db = manager(Database).create(server=maria, name="app")
         with self.assertRaises(ValidationError):
             PostgresPublication(database=maria_db, name="bad").full_clean()
         with self.assertRaises(ValidationError):
@@ -315,7 +314,7 @@ class StructuredDatabaseObjectsModelTest(TestCase):
 
     def test_redis_acl_user(self):
         valkey = make_server("acl", DatabaseEngineChoices.VALKEY, "8.0", 6379)
-        user = RedisAclUser.objects.create(
+        user = manager(RedisAclUser).create(
             server=valkey,
             username="app",
             credential_ref="database/valkey/app",
@@ -334,41 +333,41 @@ class StructuredDatabaseObjectsModelTest(TestCase):
 
 class GaleraModelTest(TestCase):
     def test_cluster_defaults_str_color_and_unique(self):
-        c = GaleraCluster.objects.create(name="galera-a")
+        c = manager(GaleraCluster).create(name="galera-a")
         self.assertEqual(c.sst_method, GaleraSSTMethodChoices.MARIABACKUP)
         self.assertEqual(str(c), "galera-a")
         self.assertEqual(c.get_sst_method_color(), "green")
         self.assertIn("/plugins/database/galera-clusters/", c.get_absolute_url())
         with self.assertRaises(IntegrityError), transaction.atomic():
-            GaleraCluster.objects.create(name="galera-a")
+            manager(GaleraCluster).create(name="galera-a")
 
     def test_node_on_mysql_family_str_and_url(self):
-        c = GaleraCluster.objects.create(name="galera-b")
+        c = manager(GaleraCluster).create(name="galera-b")
         s = make_server("gnode", engine=DatabaseEngineChoices.MYSQL, version="8.0")
-        n = GaleraNode.objects.create(cluster=c, server=s, node_address="10.0.0.1", is_bootstrap=True)
+        n = manager(GaleraNode).create(cluster=c, server=s, node_address="10.0.0.1", is_bootstrap=True)
         n.clean()  # no raise — mysql family
         self.assertEqual(str(n), "galera-b: gnode")
         self.assertIn("/plugins/database/galera-nodes/", n.get_absolute_url())
 
     def test_node_rejects_postgres_server(self):
-        c = GaleraCluster.objects.create(name="galera-c")
+        c = manager(GaleraCluster).create(name="galera-c")
         s = make_server("gpg", engine=DatabaseEngineChoices.POSTGRESQL, version="16", port=5432)
         n = GaleraNode(cluster=c, server=s, node_address="10.0.0.2")
         with self.assertRaises(ValidationError):
             n.clean()
 
     def test_node_one_per_server(self):
-        c = GaleraCluster.objects.create(name="galera-d")
+        c = manager(GaleraCluster).create(name="galera-d")
         s = make_server("gone")
-        GaleraNode.objects.create(cluster=c, server=s, node_address="10.0.0.3")
+        manager(GaleraNode).create(cluster=c, server=s, node_address="10.0.0.3")
         with self.assertRaises(IntegrityError), transaction.atomic():
-            GaleraNode.objects.create(cluster=c, server=s, node_address="10.0.0.4")
+            manager(GaleraNode).create(cluster=c, server=s, node_address="10.0.0.4")
 
     def test_wsrep_tuning_is_typed_and_one_per_node(self):
-        cluster = GaleraCluster.objects.create(name="galera-tuning")
+        cluster = manager(GaleraCluster).create(name="galera-tuning")
         server = make_server("gtune")
-        node = GaleraNode.objects.create(cluster=cluster, server=server, node_address="10.0.0.5")
-        tuning = WsrepTuning.objects.create(
+        node = manager(GaleraNode).create(cluster=cluster, server=server, node_address="10.0.0.5")
+        tuning = manager(WsrepTuning).create(
             node=node,
             slave_threads=8,
             fc_limit=32,
@@ -380,30 +379,30 @@ class GaleraModelTest(TestCase):
         self.assertEqual(str(tuning), f"wsrep tuning: {node}")
         self.assertIn("/plugins/database/wsrep-tunings/", tuning.get_absolute_url())
         with self.assertRaises(IntegrityError), transaction.atomic():
-            WsrepTuning.objects.create(node=node, slave_threads=4)
+            manager(WsrepTuning).create(node=node, slave_threads=4)
 
 
 class PostgresClusterModelTest(TestCase):
     def test_cluster_defaults_str_color_and_unique(self):
-        c = PostgresCluster.objects.create(name="pg-a", ha_mode=PostgresHAModeChoices.PATRONI)
+        c = manager(PostgresCluster).create(name="pg-a", ha_mode=PostgresHAModeChoices.PATRONI)
         self.assertFalse(c.synchronous)
         self.assertEqual(str(c), "pg-a")
         self.assertEqual(c.get_ha_mode_color(), "green")
         self.assertIn("/plugins/database/postgres-clusters/", c.get_absolute_url())
         with self.assertRaises(IntegrityError), transaction.atomic():
-            PostgresCluster.objects.create(name="pg-a", ha_mode=PostgresHAModeChoices.REPMGR)
+            manager(PostgresCluster).create(name="pg-a", ha_mode=PostgresHAModeChoices.REPMGR)
 
     def test_node_on_postgres_str_color_and_url(self):
-        c = PostgresCluster.objects.create(name="pg-b", ha_mode=PostgresHAModeChoices.STREAMING)
+        c = manager(PostgresCluster).create(name="pg-b", ha_mode=PostgresHAModeChoices.STREAMING)
         s = make_server("pgnode", engine=DatabaseEngineChoices.POSTGRESQL, version="16", port=5432)
-        n = PostgresClusterNode.objects.create(cluster=c, server=s, role=PostgresRoleChoices.PRIMARY)
+        n = manager(PostgresClusterNode).create(cluster=c, server=s, role=PostgresRoleChoices.PRIMARY)
         n.clean()  # no raise
         self.assertEqual(str(n), "pg-b: pgnode (primary)")
         self.assertEqual(n.get_role_color(), "green")
         self.assertIn("/plugins/database/postgres-cluster-nodes/", n.get_absolute_url())
 
     def test_node_rejects_mariadb_server(self):
-        c = PostgresCluster.objects.create(name="pg-c", ha_mode=PostgresHAModeChoices.PATRONI)
+        c = manager(PostgresCluster).create(name="pg-c", ha_mode=PostgresHAModeChoices.PATRONI)
         s = make_server("pgm")  # mariadb
         n = PostgresClusterNode(cluster=c, server=s, role=PostgresRoleChoices.REPLICA)
         with self.assertRaises(ValidationError):
@@ -412,7 +411,7 @@ class PostgresClusterModelTest(TestCase):
 
 class MariaDBReplicationModelTest(TestCase):
     def test_group_defaults_str_colors_and_unique(self):
-        r = MariaDBReplication.objects.create(name="repl-a", topology=MariaDBReplicationTopologyChoices.MASTER_MASTER)
+        r = manager(MariaDBReplication).create(name="repl-a", topology=MariaDBReplicationTopologyChoices.MASTER_MASTER)
         self.assertEqual(r.sync_mode, MariaDBReplicationSyncChoices.ASYNC)
         self.assertTrue(r.gtid)
         self.assertFalse(r.ssl)
@@ -426,12 +425,12 @@ class MariaDBReplicationModelTest(TestCase):
         self.assertEqual(r.get_sync_mode_color(), "gray")
         self.assertIn("/plugins/database/mariadb-replications/", r.get_absolute_url())
         with self.assertRaises(IntegrityError), transaction.atomic():
-            MariaDBReplication.objects.create(name="repl-a", topology=MariaDBReplicationTopologyChoices.MASTER_SLAVE)
+            manager(MariaDBReplication).create(name="repl-a", topology=MariaDBReplicationTopologyChoices.MASTER_SLAVE)
 
     def test_node_on_mysql_family_str_color_and_url(self):
-        r = MariaDBReplication.objects.create(name="repl-b", topology=MariaDBReplicationTopologyChoices.MASTER_MASTER)
+        r = manager(MariaDBReplication).create(name="repl-b", topology=MariaDBReplicationTopologyChoices.MASTER_MASTER)
         s = make_server("rnode", engine=DatabaseEngineChoices.MYSQL, version="8.0")
-        n = MariaDBReplicationNode.objects.create(
+        n = manager(MariaDBReplicationNode).create(
             replication=r,
             server=s,
             mariadb_server_id=1,
@@ -444,7 +443,7 @@ class MariaDBReplicationModelTest(TestCase):
         self.assertIn("/plugins/database/mariadb-replication-nodes/", n.get_absolute_url())
 
     def test_node_rejects_postgres_server(self):
-        r = MariaDBReplication.objects.create(name="repl-c", topology=MariaDBReplicationTopologyChoices.MASTER_SLAVE)
+        r = manager(MariaDBReplication).create(name="repl-c", topology=MariaDBReplicationTopologyChoices.MASTER_SLAVE)
         s = make_server("rpg", engine=DatabaseEngineChoices.POSTGRESQL, version="16", port=5432)
         n = MariaDBReplicationNode(
             replication=r, server=s, mariadb_server_id=2, role=MariaDBReplicationRoleChoices.REPLICA
@@ -453,16 +452,16 @@ class MariaDBReplicationModelTest(TestCase):
             n.clean()
 
     def test_node_one_per_server(self):
-        r = MariaDBReplication.objects.create(name="repl-d", topology=MariaDBReplicationTopologyChoices.MASTER_MASTER)
+        r = manager(MariaDBReplication).create(name="repl-d", topology=MariaDBReplicationTopologyChoices.MASTER_MASTER)
         s = make_server("rone")
-        MariaDBReplicationNode.objects.create(
+        manager(MariaDBReplicationNode).create(
             replication=r,
             server=s,
             mariadb_server_id=1,
             role=MariaDBReplicationRoleChoices.CO_PRIMARY,
         )
         with self.assertRaises(IntegrityError), transaction.atomic():
-            MariaDBReplicationNode.objects.create(
+            manager(MariaDBReplicationNode).create(
                 replication=r,
                 server=s,
                 mariadb_server_id=2,
@@ -470,16 +469,16 @@ class MariaDBReplicationModelTest(TestCase):
             )
 
     def test_server_id_unique_within_group(self):
-        r = MariaDBReplication.objects.create(name="repl-e", topology=MariaDBReplicationTopologyChoices.MASTER_MASTER)
+        r = manager(MariaDBReplication).create(name="repl-e", topology=MariaDBReplicationTopologyChoices.MASTER_MASTER)
         s1, s2 = make_server("re1"), make_server("re2")
-        MariaDBReplicationNode.objects.create(
+        manager(MariaDBReplicationNode).create(
             replication=r,
             server=s1,
             mariadb_server_id=1,
             role=MariaDBReplicationRoleChoices.CO_PRIMARY,
         )
         with self.assertRaises(IntegrityError), transaction.atomic():
-            MariaDBReplicationNode.objects.create(
+            manager(MariaDBReplicationNode).create(
                 replication=r,
                 server=s2,
                 mariadb_server_id=1,
@@ -497,10 +496,10 @@ class ServiceHostTest(TestCase):
     def test_host_must_be_the_instance_parent(self) -> None:
         vm: Any = create_test_virtualmachine("svc-host")
         other: Any = create_test_virtualmachine("svc-other")
-        catalog = getattr(ServiceCatalog, _OBJECTS).create(
+        catalog = manager(ServiceCatalog).create(
             name="n3svc", display_name="N3", default_port=80, playbook="baremetal/install_n3svc.yml"
         )
-        instance = getattr(ServiceInstance, _OBJECTS).create(catalog=catalog, parent=vm, hostname="svc-host")
+        instance = manager(ServiceInstance).create(catalog=catalog, parent=vm, hostname="svc-host")
         DatabaseServer(**{**self.base(), "virtual_machine": vm, "service_instance": instance}).clean()
         with self.assertRaises(ValidationError):
             DatabaseServer(**{**self.base(), "virtual_machine": other, "service_instance": instance}).clean()
