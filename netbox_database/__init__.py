@@ -40,7 +40,7 @@ class NetBoxDatabaseConfig(PluginConfig):
     max_version = "4.6.99"
     # DatabaseServer.service_instance FKs netbox_services.ServiceInstance and the migration depends
     # on netbox_services.0001_initial, so the dependency is hard and fails fast at startup.
-    required_plugins = ["netbox_services"]
+    required_plugins = ("netbox_services",)
 
 
 config = NetBoxDatabaseConfig
