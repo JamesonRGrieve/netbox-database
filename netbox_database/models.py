@@ -25,6 +25,7 @@ from django.urls import reverse
 from netbox.models import NetBoxModel
 from netbox_services.hostscope import check_service_host
 from netbox_services.validators import validate_openbao_ref
+
 from .choices import (
     DatabaseEngineChoices,
     GaleraSSTMethodChoices,
@@ -82,7 +83,7 @@ class DatabaseServer(NetBoxModel):
     )
 
     class Meta:
-        ordering = ["name"]
+        ordering = ("name",)
         verbose_name = "Database Server"
 
     def __str__(self):
@@ -132,7 +133,7 @@ class MariaDBConfig(NetBoxModel):
     )
 
     class Meta:
-        ordering = ["server"]
+        ordering = ("server",)
         verbose_name = "MariaDB Config"
 
     def __str__(self):
@@ -164,7 +165,7 @@ class PostgresConfig(NetBoxModel):
     listen_addresses = models.CharField(max_length=255, default="*")
 
     class Meta:
-        ordering = ["server"]
+        ordering = ("server",)
         verbose_name = "Postgres Config"
 
     def __str__(self):
@@ -197,7 +198,7 @@ class MongoDBConfig(NetBoxModel):
     auth_enabled = models.BooleanField(default=True, help_text="security.authorization enabled (SCRAM auth).")
 
     class Meta:
-        ordering = ["server"]
+        ordering = ("server",)
         verbose_name = "MongoDB Config"
 
     def __str__(self):
@@ -235,7 +236,7 @@ class RedisConfig(NetBoxModel):
     )
 
     class Meta:
-        ordering = ["server"]
+        ordering = ("server",)
         verbose_name = "Redis Config"
 
     def __str__(self):
@@ -273,7 +274,7 @@ class MosquittoConfig(NetBoxModel):
     tls_enabled = models.BooleanField(default=False, help_text="TLS listener enabled.")
 
     class Meta:
-        ordering = ["server"]
+        ordering = ("server",)
         verbose_name = "Mosquitto Config"
 
     def __str__(self):
@@ -303,11 +304,11 @@ class Database(NetBoxModel):
     collation = models.CharField(max_length=64, blank=True)
 
     class Meta:
-        ordering = ["server", "name"]
+        ordering = ("server", "name")
         verbose_name = "Database"
-        constraints = [
+        constraints = (
             models.UniqueConstraint(fields=["server", "name"], name="netbox_database_database_unique_server_name"),
-        ]
+        )
 
     def __str__(self):
         return f"{self.server.name}: {self.name}"
@@ -330,14 +331,14 @@ class DatabaseUser(NetBoxModel):
     )
 
     class Meta:
-        ordering = ["server", "username", "host_scope"]
+        ordering = ("server", "username", "host_scope")
         verbose_name = "Database User"
-        constraints = [
+        constraints = (
             models.UniqueConstraint(
                 fields=["server", "username", "host_scope"],
                 name="netbox_database_databaseuser_unique_server_username_host",
             ),
-        ]
+        )
 
     def __str__(self):
         return f"{self.server.name}: {self.username}@{self.host_scope}"
@@ -355,14 +356,14 @@ class DatabaseGrant(NetBoxModel):
     privileges = models.CharField(max_length=255, help_text="Engine-native grant string (e.g. ALL).")
 
     class Meta:
-        ordering = ["user", "database"]
+        ordering = ("user", "database")
         verbose_name = "Database Grant"
-        constraints = [
+        constraints = (
             models.UniqueConstraint(
                 fields=["user", "database"],
                 name="netbox_database_databasegrant_unique_user_database",
             ),
-        ]
+        )
 
     def __str__(self):
         return f"{self.user.username}@{self.database.name}: {self.privileges}"
@@ -397,14 +398,14 @@ class PostgresPublication(NetBoxModel):
     publish_truncate = models.BooleanField(default=True)
 
     class Meta:
-        ordering = ["database", "name"]
+        ordering = ("database", "name")
         verbose_name = "Postgres Publication"
-        constraints = [
+        constraints = (
             models.UniqueConstraint(
                 fields=["database", "name"],
                 name="netbox_database_pgpublication_unique_database_name",
-            )
-        ]
+            ),
+        )
 
     def __str__(self):
         return f"{self.database}: {self.name}"
@@ -431,14 +432,14 @@ class PostgresSubscription(NetBoxModel):
     create_slot = models.BooleanField(default=True)
 
     class Meta:
-        ordering = ["database", "name"]
+        ordering = ("database", "name")
         verbose_name = "Postgres Subscription"
-        constraints = [
+        constraints = (
             models.UniqueConstraint(
                 fields=["database", "name"],
                 name="netbox_database_pgsubscription_unique_database_name",
-            )
-        ]
+            ),
+        )
 
     def __str__(self):
         return f"{self.database}: {self.name}"
@@ -461,11 +462,11 @@ class PostgresTablespace(NetBoxModel):
     owner = models.CharField(max_length=100, blank=True)
 
     class Meta:
-        ordering = ["server", "name"]
+        ordering = ("server", "name")
         verbose_name = "Postgres Tablespace"
-        constraints = [
-            models.UniqueConstraint(fields=["server", "name"], name="netbox_database_pgtablespace_unique_server_name")
-        ]
+        constraints = (
+            models.UniqueConstraint(fields=["server", "name"], name="netbox_database_pgtablespace_unique_server_name"),
+        )
 
     def __str__(self):
         return f"{self.server.name}: {self.name}"
@@ -487,13 +488,13 @@ class PostgresExtension(NetBoxModel):
     version = models.CharField(max_length=64, blank=True)
 
     class Meta:
-        ordering = ["database", "name"]
+        ordering = ("database", "name")
         verbose_name = "Postgres Extension"
-        constraints = [
+        constraints = (
             models.UniqueConstraint(
                 fields=["database", "name"], name="netbox_database_pgextension_unique_database_name"
-            )
-        ]
+            ),
+        )
 
     def __str__(self):
         return f"{self.database}: {self.name}"
@@ -518,11 +519,11 @@ class PostgresReplicationSlot(NetBoxModel):
     temporary = models.BooleanField(default=False)
 
     class Meta:
-        ordering = ["server", "name"]
+        ordering = ("server", "name")
         verbose_name = "Postgres Replication Slot"
-        constraints = [
-            models.UniqueConstraint(fields=["server", "name"], name="netbox_database_pgslot_unique_server_name")
-        ]
+        constraints = (
+            models.UniqueConstraint(fields=["server", "name"], name="netbox_database_pgslot_unique_server_name"),
+        )
 
     def __str__(self):
         return f"{self.server.name}: {self.name}"
@@ -552,14 +553,14 @@ class RedisAclUser(NetBoxModel):
     commands = ArrayField(models.CharField(max_length=100), blank=True, default=list)
 
     class Meta:
-        ordering = ["server", "username"]
+        ordering = ("server", "username")
         verbose_name = "Redis ACL User"
-        constraints = [
+        constraints = (
             models.UniqueConstraint(
                 fields=["server", "username"],
                 name="netbox_database_redisacluser_unique_server_username",
-            )
-        ]
+            ),
+        )
 
     def __str__(self):
         return f"{self.server.name}: {self.username}"
@@ -588,7 +589,7 @@ class GaleraCluster(NetBoxModel):
     )
 
     class Meta:
-        ordering = ["name"]
+        ordering = ("name",)
         verbose_name = "Galera Cluster"
 
     def __str__(self):
@@ -613,7 +614,7 @@ class GaleraNode(NetBoxModel):
     segment = models.PositiveIntegerField(default=0, help_text="gmcast.segment for WAN grouping.")
 
     class Meta:
-        ordering = ["cluster", "node_address"]
+        ordering = ("cluster", "node_address")
         verbose_name = "Galera Node"
 
     def __str__(self):
@@ -643,7 +644,7 @@ class WsrepTuning(NetBoxModel):
     evs_inactive_timeout = models.CharField(max_length=32, null=True, blank=True, help_text="evs.inactive_timeout")
 
     class Meta:
-        ordering = ["node"]
+        ordering = ("node",)
         verbose_name = "wsrep Tuning"
 
     def __str__(self):
@@ -664,7 +665,7 @@ class PostgresCluster(NetBoxModel):
     synchronous = models.BooleanField(default=False, help_text="Use synchronous standbys.")
 
     class Meta:
-        ordering = ["name"]
+        ordering = ("name",)
         verbose_name = "Postgres Cluster"
 
     def __str__(self):
@@ -689,7 +690,7 @@ class PostgresClusterNode(NetBoxModel):
     is_synchronous_standby = models.BooleanField(default=False)
 
     class Meta:
-        ordering = ["cluster", "role", "server"]
+        ordering = ("cluster", "role", "server")
         verbose_name = "Postgres Cluster Node"
 
     def __str__(self):
@@ -750,7 +751,7 @@ class MariaDBReplication(NetBoxModel):
     )
 
     class Meta:
-        ordering = ["name"]
+        ordering = ("name",)
         verbose_name = "MariaDB Replication"
 
     def __str__(self):
@@ -779,14 +780,14 @@ class MariaDBReplicationNode(NetBoxModel):
     read_only = models.BooleanField(default=False, help_text="Replica rejects direct client writes.")
 
     class Meta:
-        ordering = ["replication", "role", "server"]
+        ordering = ("replication", "role", "server")
         verbose_name = "MariaDB Replication Node"
-        constraints = [
+        constraints = (
             models.UniqueConstraint(
                 fields=["replication", "mariadb_server_id"],
                 name="unique_replication_mariadb_server_id",
             ),
-        ]
+        )
 
     def __str__(self):
         return f"{self.replication.name}: {self.server.name} ({self.role})"

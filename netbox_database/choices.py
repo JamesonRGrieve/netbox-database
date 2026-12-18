@@ -18,7 +18,7 @@ class DatabaseEngineChoices(ChoiceSet):
     REDIS = "redis"
     VALKEY = "valkey"
     MOSQUITTO = "mosquitto"
-    CHOICES = [
+    CHOICES = (
         (MARIADB, "MariaDB", "blue"),
         (MYSQL, "MySQL", "orange"),
         (POSTGRESQL, "PostgreSQL", "indigo"),
@@ -26,7 +26,7 @@ class DatabaseEngineChoices(ChoiceSet):
         (REDIS, "Redis", "red"),
         (VALKEY, "Valkey", "teal"),
         (MOSQUITTO, "Mosquitto (MQTT)", "purple"),
-    ]
+    )
 
 
 class MongoStorageEngineChoices(ChoiceSet):
@@ -34,10 +34,10 @@ class MongoStorageEngineChoices(ChoiceSet):
 
     WIREDTIGER = "wiredTiger"
     INMEMORY = "inMemory"
-    CHOICES = [
+    CHOICES = (
         (WIREDTIGER, "WiredTiger", "green"),
         (INMEMORY, "In-Memory", "orange"),
-    ]
+    )
 
 
 class RedisMaxmemoryPolicyChoices(ChoiceSet):
@@ -48,13 +48,13 @@ class RedisMaxmemoryPolicyChoices(ChoiceSet):
     ALLKEYS_LFU = "allkeys-lfu"
     VOLATILE_LRU = "volatile-lru"
     VOLATILE_TTL = "volatile-ttl"
-    CHOICES = [
+    CHOICES = (
         (NOEVICTION, "noeviction", "gray"),
         (ALLKEYS_LRU, "allkeys-lru", "blue"),
         (ALLKEYS_LFU, "allkeys-lfu", "cyan"),
         (VOLATILE_LRU, "volatile-lru", "orange"),
         (VOLATILE_TTL, "volatile-ttl", "yellow"),
-    ]
+    )
 
 
 class MosquittoPersistenceChoices(ChoiceSet):
@@ -62,10 +62,10 @@ class MosquittoPersistenceChoices(ChoiceSet):
 
     FILE = "file"
     MEMORY = "memory"
-    CHOICES = [
+    CHOICES = (
         (FILE, "File", "green"),
         (MEMORY, "Memory", "orange"),
-    ]
+    )
 
 
 class GaleraSSTMethodChoices(ChoiceSet):
@@ -74,11 +74,11 @@ class GaleraSSTMethodChoices(ChoiceSet):
     MARIABACKUP = "mariabackup"
     RSYNC = "rsync"
     MYSQLDUMP = "mysqldump"
-    CHOICES = [
+    CHOICES = (
         (MARIABACKUP, "mariabackup", "green"),
         (RSYNC, "rsync", "blue"),
         (MYSQLDUMP, "mysqldump", "orange"),
-    ]
+    )
 
 
 class PostgresHAModeChoices(ChoiceSet):
@@ -87,11 +87,11 @@ class PostgresHAModeChoices(ChoiceSet):
     PATRONI = "patroni"
     REPMGR = "repmgr"
     STREAMING = "streaming"
-    CHOICES = [
+    CHOICES = (
         (PATRONI, "Patroni", "green"),
         (REPMGR, "repmgr", "blue"),
         (STREAMING, "Streaming replication", "gray"),
-    ]
+    )
 
 
 class PostgresRoleChoices(ChoiceSet):
@@ -100,11 +100,11 @@ class PostgresRoleChoices(ChoiceSet):
     PRIMARY = "primary"
     REPLICA = "replica"
     WITNESS = "witness"
-    CHOICES = [
+    CHOICES = (
         (PRIMARY, "Primary", "green"),
         (REPLICA, "Replica", "blue"),
         (WITNESS, "Witness", "gray"),
-    ]
+    )
 
 
 class PostgresSlotTypeChoices(ChoiceSet):
@@ -112,10 +112,10 @@ class PostgresSlotTypeChoices(ChoiceSet):
 
     PHYSICAL = "physical"
     LOGICAL = "logical"
-    CHOICES = [
+    CHOICES = (
         (PHYSICAL, "Physical", "blue"),
         (LOGICAL, "Logical", "purple"),
-    ]
+    )
 
 
 class MariaDBReplicationTopologyChoices(ChoiceSet):
@@ -125,10 +125,10 @@ class MariaDBReplicationTopologyChoices(ChoiceSet):
 
     MASTER_SLAVE = "master-slave"
     MASTER_MASTER = "master-master"
-    CHOICES = [
+    CHOICES = (
         (MASTER_SLAVE, "Master-Slave", "blue"),
         (MASTER_MASTER, "Master-Master", "green"),
-    ]
+    )
 
 
 class MariaDBReplicationSyncChoices(ChoiceSet):
@@ -137,10 +137,10 @@ class MariaDBReplicationSyncChoices(ChoiceSet):
 
     ASYNC = "async"
     SEMI_SYNC = "semi-sync"
-    CHOICES = [
+    CHOICES = (
         (ASYNC, "Asynchronous", "gray"),
         (SEMI_SYNC, "Semi-synchronous", "green"),
-    ]
+    )
 
 
 class MariaDBReplicationRoleChoices(ChoiceSet):
@@ -151,8 +151,8 @@ class MariaDBReplicationRoleChoices(ChoiceSet):
     SOURCE = "source"
     REPLICA = "replica"
     CO_PRIMARY = "co-primary"
-    CHOICES = [
+    CHOICES = (
         (SOURCE, "Source", "green"),
         (REPLICA, "Replica", "blue"),
         (CO_PRIMARY, "Co-primary", "purple"),
-    ]
+    )

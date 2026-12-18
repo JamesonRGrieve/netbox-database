@@ -3,6 +3,7 @@
 
 from django.test import TestCase
 from utilities.testing import create_test_device
+
 from netbox_database.choices import (
     DatabaseEngineChoices,
     GaleraSSTMethodChoices,

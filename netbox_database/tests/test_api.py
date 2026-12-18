@@ -8,11 +8,12 @@ one host (device XOR VM), so each create row supplies a device pk. The per-serve
 
 import unittest
 from decimal import Decimal
+from typing import Any, ClassVar
 
 from utilities.testing import APIViewTestCases, create_test_device
+
 from netbox_database.choices import (
     DatabaseEngineChoices,
-    PostgresHAModeChoices,
     PostgresRoleChoices,
 )
 from netbox_database.models import (
@@ -68,8 +69,8 @@ def _server(name, engine=DatabaseEngineChoices.MARIADB, version="10.11", port=33
 
 class DatabaseServerAPITest(_CRUD):
     model = DatabaseServer
-    brief_fields = ["display", "engine", "id", "name", "url", "version"]
-    bulk_update_data = {"listen_address": "127.0.0.1"}
+    brief_fields: ClassVar[Any] = ["display", "engine", "id", "name", "url", "version"]
+    bulk_update_data: ClassVar[Any] = {"listen_address": "127.0.0.1"}
 
     @classmethod
     def setUpTestData(cls):
@@ -104,8 +105,8 @@ class DatabaseServerAPITest(_CRUD):
 
 class MariaDBConfigAPITest(_CRUD):
     model = MariaDBConfig
-    brief_fields = ["display", "id", "server", "url"]
-    bulk_update_data = {"max_connections": 200}
+    brief_fields: ClassVar[Any] = ["display", "id", "server", "url"]
+    bulk_update_data: ClassVar[Any] = {"max_connections": 200}
 
     @classmethod
     def setUpTestData(cls):
@@ -120,8 +121,8 @@ class MariaDBConfigAPITest(_CRUD):
 
 class PostgresConfigAPITest(_CRUD):
     model = PostgresConfig
-    brief_fields = ["display", "id", "server", "url"]
-    bulk_update_data = {"max_connections": 300}
+    brief_fields: ClassVar[Any] = ["display", "id", "server", "url"]
+    bulk_update_data: ClassVar[Any] = {"max_connections": 300}
 
     @classmethod
     def setUpTestData(cls):
@@ -138,8 +139,8 @@ class PostgresConfigAPITest(_CRUD):
 
 class MongoDBConfigAPITest(_CRUD):
     model = MongoDBConfig
-    brief_fields = ["display", "id", "server", "url"]
-    bulk_update_data = {"auth_enabled": False}
+    brief_fields: ClassVar[Any] = ["display", "id", "server", "url"]
+    bulk_update_data: ClassVar[Any] = {"auth_enabled": False}
 
     @classmethod
     def setUpTestData(cls):
@@ -160,8 +161,8 @@ class MongoDBConfigAPITest(_CRUD):
 
 class RedisConfigAPITest(_CRUD):
     model = RedisConfig
-    brief_fields = ["display", "id", "server", "url"]
-    bulk_update_data = {"databases": 8}
+    brief_fields: ClassVar[Any] = ["display", "id", "server", "url"]
+    bulk_update_data: ClassVar[Any] = {"databases": 8}
 
     @classmethod
     def setUpTestData(cls):
@@ -178,8 +179,8 @@ class RedisConfigAPITest(_CRUD):
 
 class MosquittoConfigAPITest(_CRUD):
     model = MosquittoConfig
-    brief_fields = ["display", "id", "server", "url"]
-    bulk_update_data = {"tls_enabled": True}
+    brief_fields: ClassVar[Any] = ["display", "id", "server", "url"]
+    bulk_update_data: ClassVar[Any] = {"tls_enabled": True}
 
     @classmethod
     def setUpTestData(cls):
@@ -196,8 +197,8 @@ class MosquittoConfigAPITest(_CRUD):
 
 class DatabaseAPITest(_CRUD):
     model = Database
-    brief_fields = ["display", "id", "name", "server", "url"]
-    bulk_update_data = {"charset": "utf8mb4"}
+    brief_fields: ClassVar[Any] = ["display", "id", "name", "server", "url"]
+    bulk_update_data: ClassVar[Any] = {"charset": "utf8mb4"}
 
     @classmethod
     def setUpTestData(cls):
@@ -223,8 +224,8 @@ class DatabaseAPITest(_CRUD):
 
 class DatabaseUserAPITest(_CRUD):
     model = DatabaseUser
-    brief_fields = ["display", "id", "server", "url", "username"]
-    bulk_update_data = {"credential_ref": "db/rotated"}
+    brief_fields: ClassVar[Any] = ["display", "id", "server", "url", "username"]
+    bulk_update_data: ClassVar[Any] = {"credential_ref": "db/rotated"}
 
     @classmethod
     def setUpTestData(cls):
@@ -245,10 +246,10 @@ class DatabaseUserAPITest(_CRUD):
 
 class DatabaseGrantAPITest(_CRUD):
     model = DatabaseGrant
-    brief_fields = ["database", "display", "id", "url", "user"]
+    brief_fields: ClassVar[Any] = ["database", "display", "id", "url", "user"]
     # "USAGE" — a privilege none of the seed grants (ALL/SELECT/INSERT) already has,
     # so every row actually changes (bulk-update asserts len(changes) == len(data)).
-    bulk_update_data = {"privileges": "USAGE"}
+    bulk_update_data: ClassVar[Any] = {"privileges": "USAGE"}
 
     @classmethod
     def setUpTestData(cls):
@@ -271,8 +272,8 @@ class DatabaseGrantAPITest(_CRUD):
 
 class PostgresPublicationAPITest(_CRUD):
     model = PostgresPublication
-    brief_fields = ["all_tables", "database", "display", "id", "name", "url"]
-    bulk_update_data = {"publish_truncate": False}
+    brief_fields: ClassVar[Any] = ["all_tables", "database", "display", "id", "name", "url"]
+    bulk_update_data: ClassVar[Any] = {"publish_truncate": False}
 
     @classmethod
     def setUpTestData(cls):
@@ -290,8 +291,8 @@ class PostgresPublicationAPITest(_CRUD):
 
 class PostgresSubscriptionAPITest(_CRUD):
     model = PostgresSubscription
-    brief_fields = ["database", "display", "enabled", "id", "name", "url"]
-    bulk_update_data = {"enabled": False}
+    brief_fields: ClassVar[Any] = ["database", "display", "enabled", "id", "name", "url"]
+    bulk_update_data: ClassVar[Any] = {"enabled": False}
 
     @classmethod
     def setUpTestData(cls):
@@ -320,8 +321,8 @@ class PostgresSubscriptionAPITest(_CRUD):
 
 class PostgresTablespaceAPITest(_CRUD):
     model = PostgresTablespace
-    brief_fields = ["display", "id", "name", "server", "url"]
-    bulk_update_data = {"owner": "postgres"}
+    brief_fields: ClassVar[Any] = ["display", "id", "name", "server", "url"]
+    bulk_update_data: ClassVar[Any] = {"owner": "postgres"}
 
     @classmethod
     def setUpTestData(cls):
@@ -336,8 +337,8 @@ class PostgresTablespaceAPITest(_CRUD):
 
 class PostgresExtensionAPITest(_CRUD):
     model = PostgresExtension
-    brief_fields = ["database", "display", "id", "name", "url", "version"]
-    bulk_update_data = {"schema": "extensions"}
+    brief_fields: ClassVar[Any] = ["database", "display", "id", "name", "url", "version"]
+    bulk_update_data: ClassVar[Any] = {"schema": "extensions"}
 
     @classmethod
     def setUpTestData(cls):
@@ -355,8 +356,8 @@ class PostgresExtensionAPITest(_CRUD):
 
 class PostgresReplicationSlotAPITest(_CRUD):
     model = PostgresReplicationSlot
-    brief_fields = ["display", "id", "name", "server", "slot_type", "url"]
-    bulk_update_data = {"temporary": True}
+    brief_fields: ClassVar[Any] = ["display", "id", "name", "server", "slot_type", "url"]
+    bulk_update_data: ClassVar[Any] = {"temporary": True}
 
     @classmethod
     def setUpTestData(cls):
@@ -378,8 +379,8 @@ class PostgresReplicationSlotAPITest(_CRUD):
 
 class RedisAclUserAPITest(_CRUD):
     model = RedisAclUser
-    brief_fields = ["display", "enabled", "id", "server", "url", "username"]
-    bulk_update_data = {"enabled": False}
+    brief_fields: ClassVar[Any] = ["display", "enabled", "id", "server", "url", "username"]
+    bulk_update_data: ClassVar[Any] = {"enabled": False}
 
     @classmethod
     def setUpTestData(cls):
@@ -399,8 +400,8 @@ class RedisAclUserAPITest(_CRUD):
 
 class GaleraClusterAPITest(_CRUD):
     model = GaleraCluster
-    brief_fields = ["display", "id", "name", "sst_method", "url"]
-    bulk_update_data = {"cluster_address": "gcomm://10.0.0.1,10.0.0.2"}
+    brief_fields: ClassVar[Any] = ["display", "id", "name", "sst_method", "url"]
+    bulk_update_data: ClassVar[Any] = {"cluster_address": "gcomm://10.0.0.1,10.0.0.2"}
 
     @classmethod
     def setUpTestData(cls):
@@ -420,8 +421,8 @@ class GaleraClusterAPITest(_CRUD):
 
 class GaleraNodeAPITest(_CRUD):
     model = GaleraNode
-    brief_fields = ["cluster", "display", "id", "server", "url"]
-    bulk_update_data = {"segment": 1}
+    brief_fields: ClassVar[Any] = ["cluster", "display", "id", "server", "url"]
+    bulk_update_data: ClassVar[Any] = {"segment": 1}
 
     @classmethod
     def setUpTestData(cls):
@@ -451,8 +452,8 @@ class GaleraNodeAPITest(_CRUD):
 
 class WsrepTuningAPITest(_CRUD):
     model = WsrepTuning
-    brief_fields = ["display", "id", "node", "url"]
-    bulk_update_data = {"gcache_recover": True}
+    brief_fields: ClassVar[Any] = ["display", "id", "node", "url"]
+    bulk_update_data: ClassVar[Any] = {"gcache_recover": True}
 
     @classmethod
     def setUpTestData(cls):
@@ -475,8 +476,8 @@ class WsrepTuningAPITest(_CRUD):
 
 class PostgresClusterAPITest(_CRUD):
     model = PostgresCluster
-    brief_fields = ["display", "ha_mode", "id", "name", "url"]
-    bulk_update_data = {"synchronous": True}
+    brief_fields: ClassVar[Any] = ["display", "ha_mode", "id", "name", "url"]
+    bulk_update_data: ClassVar[Any] = {"synchronous": True}
 
     @classmethod
     def setUpTestData(cls):
@@ -496,8 +497,8 @@ class PostgresClusterAPITest(_CRUD):
 
 class PostgresClusterNodeAPITest(_CRUD):
     model = PostgresClusterNode
-    brief_fields = ["cluster", "display", "id", "role", "server", "url"]
-    bulk_update_data = {"is_synchronous_standby": True}
+    brief_fields: ClassVar[Any] = ["cluster", "display", "id", "role", "server", "url"]
+    bulk_update_data: ClassVar[Any] = {"is_synchronous_standby": True}
 
     @classmethod
     def setUpTestData(cls):
@@ -532,10 +533,10 @@ class PostgresClusterNodeAPITest(_CRUD):
 
 class MariaDBReplicationAPITest(_CRUD):
     model = MariaDBReplication
-    brief_fields = ["display", "id", "name", "topology", "url"]
+    brief_fields: ClassVar[Any] = ["display", "id", "name", "topology", "url"]
     # ssl defaults False on every fixture below, so a bulk update to True changes all of them
     # (a value one fixture already holds would be a no-op there → fewer change records than rows).
-    bulk_update_data = {"ssl": True}
+    bulk_update_data: ClassVar[Any] = {"ssl": True}
 
     @classmethod
     def setUpTestData(cls):
@@ -564,8 +565,8 @@ class MariaDBReplicationAPITest(_CRUD):
 
 class MariaDBReplicationNodeAPITest(_CRUD):
     model = MariaDBReplicationNode
-    brief_fields = ["display", "id", "replication", "role", "server", "url"]
-    bulk_update_data = {"read_only": True}
+    brief_fields: ClassVar[Any] = ["display", "id", "replication", "role", "server", "url"]
+    bulk_update_data: ClassVar[Any] = {"read_only": True}
 
     @classmethod
     def setUpTestData(cls):

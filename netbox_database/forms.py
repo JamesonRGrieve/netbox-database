@@ -9,6 +9,7 @@ from utilities.forms.fields import (
 )
 from utilities.forms.rendering import FieldSet
 from virtualization.models import VirtualMachine
+
 from .choices import (
     DatabaseEngineChoices,
     GaleraSSTMethodChoices,
@@ -60,7 +61,7 @@ class DatabaseServerForm(NetBoxModelForm):
 
     class Meta:
         model = DatabaseServer
-        fields = [
+        fields = (
             "name",
             "engine",
             "version",
@@ -72,7 +73,7 @@ class DatabaseServerForm(NetBoxModelForm):
             "virtual_machine",
             "service_instance",
             "tags",
-        ]
+        )
 
 
 class MariaDBConfigForm(NetBoxModelForm):
@@ -86,7 +87,7 @@ class MariaDBConfigForm(NetBoxModelForm):
 
     class Meta:
         model = MariaDBConfig
-        fields = [
+        fields = (
             "server",
             "innodb_buffer_pool_size",
             "max_connections",
@@ -96,7 +97,7 @@ class MariaDBConfigForm(NetBoxModelForm):
             "innodb_flush_method",
             "bind_address",
             "tags",
-        ]
+        )
 
 
 class PostgresConfigForm(NetBoxModelForm):
@@ -122,7 +123,7 @@ class PostgresConfigForm(NetBoxModelForm):
 
     class Meta:
         model = PostgresConfig
-        fields = [
+        fields = (
             "server",
             "shared_buffers",
             "effective_cache_size",
@@ -134,7 +135,7 @@ class PostgresConfigForm(NetBoxModelForm):
             "password_encryption",
             "listen_addresses",
             "tags",
-        ]
+        )
 
 
 class MongoDBConfigForm(NetBoxModelForm):
@@ -147,7 +148,7 @@ class MongoDBConfigForm(NetBoxModelForm):
 
     class Meta:
         model = MongoDBConfig
-        fields = [
+        fields = (
             "server",
             "storage_engine",
             "cache_size_gb",
@@ -155,7 +156,7 @@ class MongoDBConfigForm(NetBoxModelForm):
             "bind_ip",
             "auth_enabled",
             "tags",
-        ]
+        )
 
 
 class RedisConfigForm(NetBoxModelForm):
@@ -168,7 +169,7 @@ class RedisConfigForm(NetBoxModelForm):
 
     class Meta:
         model = RedisConfig
-        fields = [
+        fields = (
             "server",
             "maxmemory",
             "maxmemory_policy",
@@ -177,7 +178,7 @@ class RedisConfigForm(NetBoxModelForm):
             "databases",
             "requirepass_ref",
             "tags",
-        ]
+        )
 
 
 class MosquittoConfigForm(NetBoxModelForm):
@@ -190,7 +191,7 @@ class MosquittoConfigForm(NetBoxModelForm):
 
     class Meta:
         model = MosquittoConfig
-        fields = [
+        fields = (
             "server",
             "persistence",
             "allow_anonymous",
@@ -198,7 +199,7 @@ class MosquittoConfigForm(NetBoxModelForm):
             "password_file_ref",
             "tls_enabled",
             "tags",
-        ]
+        )
 
 
 class DatabaseForm(NetBoxModelForm):
@@ -208,7 +209,7 @@ class DatabaseForm(NetBoxModelForm):
 
     class Meta:
         model = Database
-        fields = ["server", "name", "owner", "charset", "collation", "tags"]
+        fields = ("server", "name", "owner", "charset", "collation", "tags")
 
 
 class DatabaseUserForm(NetBoxModelForm):
@@ -218,7 +219,7 @@ class DatabaseUserForm(NetBoxModelForm):
 
     class Meta:
         model = DatabaseUser
-        fields = ["server", "username", "host_scope", "credential_ref", "tags"]
+        fields = ("server", "username", "host_scope", "credential_ref", "tags")
 
 
 class DatabaseGrantForm(NetBoxModelForm):
@@ -229,7 +230,7 @@ class DatabaseGrantForm(NetBoxModelForm):
 
     class Meta:
         model = DatabaseGrant
-        fields = ["user", "database", "privileges", "tags"]
+        fields = ("user", "database", "privileges", "tags")
 
 
 class PostgresPublicationForm(NetBoxModelForm):
@@ -247,7 +248,7 @@ class PostgresPublicationForm(NetBoxModelForm):
 
     class Meta:
         model = PostgresPublication
-        fields = [
+        fields = (
             "database",
             "name",
             "all_tables",
@@ -257,7 +258,7 @@ class PostgresPublicationForm(NetBoxModelForm):
             "publish_delete",
             "publish_truncate",
             "tags",
-        ]
+        )
 
 
 class PostgresSubscriptionForm(NetBoxModelForm):
@@ -269,7 +270,7 @@ class PostgresSubscriptionForm(NetBoxModelForm):
 
     class Meta:
         model = PostgresSubscription
-        fields = [
+        fields = (
             "database",
             "name",
             "connection_ref",
@@ -278,7 +279,7 @@ class PostgresSubscriptionForm(NetBoxModelForm):
             "enabled",
             "create_slot",
             "tags",
-        ]
+        )
 
 
 class PostgresTablespaceForm(NetBoxModelForm):
@@ -287,7 +288,7 @@ class PostgresTablespaceForm(NetBoxModelForm):
 
     class Meta:
         model = PostgresTablespace
-        fields = ["server", "name", "location", "owner", "tags"]
+        fields = ("server", "name", "location", "owner", "tags")
 
 
 class PostgresExtensionForm(NetBoxModelForm):
@@ -296,7 +297,7 @@ class PostgresExtensionForm(NetBoxModelForm):
 
     class Meta:
         model = PostgresExtension
-        fields = ["database", "name", "schema", "version", "tags"]
+        fields = ("database", "name", "schema", "version", "tags")
 
 
 class PostgresReplicationSlotForm(NetBoxModelForm):
@@ -305,7 +306,7 @@ class PostgresReplicationSlotForm(NetBoxModelForm):
 
     class Meta:
         model = PostgresReplicationSlot
-        fields = ["server", "name", "slot_type", "plugin", "temporary", "tags"]
+        fields = ("server", "name", "slot_type", "plugin", "temporary", "tags")
 
 
 class RedisAclUserForm(NetBoxModelForm):
@@ -317,7 +318,7 @@ class RedisAclUserForm(NetBoxModelForm):
 
     class Meta:
         model = RedisAclUser
-        fields = [
+        fields = (
             "server",
             "username",
             "enabled",
@@ -326,7 +327,7 @@ class RedisAclUserForm(NetBoxModelForm):
             "channel_patterns",
             "commands",
             "tags",
-        ]
+        )
 
 
 class GaleraClusterForm(NetBoxModelForm):
@@ -334,7 +335,7 @@ class GaleraClusterForm(NetBoxModelForm):
 
     class Meta:
         model = GaleraCluster
-        fields = ["name", "sst_method", "cluster_address", "tags"]
+        fields = ("name", "sst_method", "cluster_address", "tags")
 
 
 class GaleraNodeForm(NetBoxModelForm):
@@ -345,7 +346,7 @@ class GaleraNodeForm(NetBoxModelForm):
 
     class Meta:
         model = GaleraNode
-        fields = ["cluster", "server", "node_address", "is_bootstrap", "segment", "tags"]
+        fields = ("cluster", "server", "node_address", "is_bootstrap", "segment", "tags")
 
 
 class WsrepTuningForm(NetBoxModelForm):
@@ -358,7 +359,7 @@ class WsrepTuningForm(NetBoxModelForm):
 
     class Meta:
         model = WsrepTuning
-        fields = [
+        fields = (
             "node",
             "slave_threads",
             "fc_limit",
@@ -370,7 +371,7 @@ class WsrepTuningForm(NetBoxModelForm):
             "evs_suspect_timeout",
             "evs_inactive_timeout",
             "tags",
-        ]
+        )
 
 
 class PostgresClusterForm(NetBoxModelForm):
@@ -378,7 +379,7 @@ class PostgresClusterForm(NetBoxModelForm):
 
     class Meta:
         model = PostgresCluster
-        fields = ["name", "ha_mode", "dcs_reference", "synchronous", "tags"]
+        fields = ("name", "ha_mode", "dcs_reference", "synchronous", "tags")
 
 
 class PostgresClusterNodeForm(NetBoxModelForm):
@@ -398,7 +399,7 @@ class PostgresClusterNodeForm(NetBoxModelForm):
 
     class Meta:
         model = PostgresClusterNode
-        fields = ["cluster", "server", "role", "replication_slot", "is_synchronous_standby", "tags"]
+        fields = ("cluster", "server", "role", "replication_slot", "is_synchronous_standby", "tags")
 
 
 class MariaDBReplicationForm(NetBoxModelForm):
@@ -420,7 +421,7 @@ class MariaDBReplicationForm(NetBoxModelForm):
 
     class Meta:
         model = MariaDBReplication
-        fields = [
+        fields = (
             "name",
             "topology",
             "sync_mode",
@@ -432,7 +433,7 @@ class MariaDBReplicationForm(NetBoxModelForm):
             "bind_address",
             "binlog_expire_days",
             "tags",
-        ]
+        )
 
 
 class MariaDBReplicationNodeForm(NetBoxModelForm):
@@ -452,7 +453,7 @@ class MariaDBReplicationNodeForm(NetBoxModelForm):
 
     class Meta:
         model = MariaDBReplicationNode
-        fields = ["replication", "server", "mariadb_server_id", "role", "read_only", "tags"]
+        fields = ("replication", "server", "mariadb_server_id", "role", "read_only", "tags")
 
 
 class DatabaseServerFilterForm(NetBoxModelFilterSetForm):

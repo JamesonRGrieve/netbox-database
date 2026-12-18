@@ -4,6 +4,7 @@ from netbox.api.serializers import NetBoxModelSerializer
 from netbox_services.api.serializers import ServiceInstanceSerializer
 from rest_framework import serializers
 from virtualization.api.serializers import VirtualMachineSerializer
+
 from ..models import (
     Database,
     DatabaseGrant,
@@ -38,7 +39,7 @@ class DatabaseServerSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = DatabaseServer
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -56,8 +57,8 @@ class DatabaseServerSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "name", "engine", "version"]
+        )
+        brief_fields = ("id", "url", "display", "name", "engine", "version")
 
 
 class MariaDBConfigSerializer(NetBoxModelSerializer):
@@ -66,7 +67,7 @@ class MariaDBConfigSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = MariaDBConfig
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -82,8 +83,8 @@ class MariaDBConfigSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "server"]
+        )
+        brief_fields = ("id", "url", "display", "server")
 
 
 class PostgresConfigSerializer(NetBoxModelSerializer):
@@ -92,7 +93,7 @@ class PostgresConfigSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = PostgresConfig
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -110,8 +111,8 @@ class PostgresConfigSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "server"]
+        )
+        brief_fields = ("id", "url", "display", "server")
 
 
 class MongoDBConfigSerializer(NetBoxModelSerializer):
@@ -120,7 +121,7 @@ class MongoDBConfigSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = MongoDBConfig
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -134,8 +135,8 @@ class MongoDBConfigSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "server"]
+        )
+        brief_fields = ("id", "url", "display", "server")
 
 
 class RedisConfigSerializer(NetBoxModelSerializer):
@@ -144,7 +145,7 @@ class RedisConfigSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = RedisConfig
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -159,8 +160,8 @@ class RedisConfigSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "server"]
+        )
+        brief_fields = ("id", "url", "display", "server")
 
 
 class MosquittoConfigSerializer(NetBoxModelSerializer):
@@ -169,7 +170,7 @@ class MosquittoConfigSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = MosquittoConfig
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -183,8 +184,8 @@ class MosquittoConfigSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "server"]
+        )
+        brief_fields = ("id", "url", "display", "server")
 
 
 class DatabaseSerializer(NetBoxModelSerializer):
@@ -193,7 +194,7 @@ class DatabaseSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = Database
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -206,8 +207,8 @@ class DatabaseSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "server", "name"]
+        )
+        brief_fields = ("id", "url", "display", "server", "name")
 
 
 class DatabaseUserSerializer(NetBoxModelSerializer):
@@ -216,7 +217,7 @@ class DatabaseUserSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = DatabaseUser
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -228,8 +229,8 @@ class DatabaseUserSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "server", "username"]
+        )
+        brief_fields = ("id", "url", "display", "server", "username")
 
 
 class DatabaseGrantSerializer(NetBoxModelSerializer):
@@ -239,7 +240,7 @@ class DatabaseGrantSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = DatabaseGrant
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -250,8 +251,8 @@ class DatabaseGrantSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "user", "database"]
+        )
+        brief_fields = ("id", "url", "display", "user", "database")
 
 
 class PostgresPublicationSerializer(NetBoxModelSerializer):
@@ -260,7 +261,7 @@ class PostgresPublicationSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = PostgresPublication
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -276,8 +277,8 @@ class PostgresPublicationSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "database", "name", "all_tables"]
+        )
+        brief_fields = ("id", "url", "display", "database", "name", "all_tables")
 
 
 class PostgresSubscriptionSerializer(NetBoxModelSerializer):
@@ -286,7 +287,7 @@ class PostgresSubscriptionSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = PostgresSubscription
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -301,8 +302,8 @@ class PostgresSubscriptionSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "database", "name", "enabled"]
+        )
+        brief_fields = ("id", "url", "display", "database", "name", "enabled")
 
 
 class PostgresTablespaceSerializer(NetBoxModelSerializer):
@@ -311,7 +312,7 @@ class PostgresTablespaceSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = PostgresTablespace
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -323,8 +324,8 @@ class PostgresTablespaceSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "server", "name"]
+        )
+        brief_fields = ("id", "url", "display", "server", "name")
 
 
 class PostgresExtensionSerializer(NetBoxModelSerializer):
@@ -333,7 +334,7 @@ class PostgresExtensionSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = PostgresExtension
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -345,8 +346,8 @@ class PostgresExtensionSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "database", "name", "version"]
+        )
+        brief_fields = ("id", "url", "display", "database", "name", "version")
 
 
 class PostgresReplicationSlotSerializer(NetBoxModelSerializer):
@@ -357,7 +358,7 @@ class PostgresReplicationSlotSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = PostgresReplicationSlot
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -370,8 +371,8 @@ class PostgresReplicationSlotSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "server", "name", "slot_type"]
+        )
+        brief_fields = ("id", "url", "display", "server", "name", "slot_type")
 
 
 class RedisAclUserSerializer(NetBoxModelSerializer):
@@ -380,7 +381,7 @@ class RedisAclUserSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = RedisAclUser
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -395,8 +396,8 @@ class RedisAclUserSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "server", "username", "enabled"]
+        )
+        brief_fields = ("id", "url", "display", "server", "username", "enabled")
 
 
 class GaleraClusterSerializer(NetBoxModelSerializer):
@@ -404,7 +405,7 @@ class GaleraClusterSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = GaleraCluster
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -415,8 +416,8 @@ class GaleraClusterSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "name", "sst_method"]
+        )
+        brief_fields = ("id", "url", "display", "name", "sst_method")
 
 
 class GaleraNodeSerializer(NetBoxModelSerializer):
@@ -426,7 +427,7 @@ class GaleraNodeSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = GaleraNode
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -439,8 +440,8 @@ class GaleraNodeSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "cluster", "server"]
+        )
+        brief_fields = ("id", "url", "display", "cluster", "server")
 
 
 class WsrepTuningSerializer(NetBoxModelSerializer):
@@ -449,7 +450,7 @@ class WsrepTuningSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = WsrepTuning
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -467,8 +468,8 @@ class WsrepTuningSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "node"]
+        )
+        brief_fields = ("id", "url", "display", "node")
 
 
 class PostgresClusterSerializer(NetBoxModelSerializer):
@@ -476,7 +477,7 @@ class PostgresClusterSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = PostgresCluster
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -488,8 +489,8 @@ class PostgresClusterSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "name", "ha_mode"]
+        )
+        brief_fields = ("id", "url", "display", "name", "ha_mode")
 
 
 class PostgresClusterNodeSerializer(NetBoxModelSerializer):
@@ -499,7 +500,7 @@ class PostgresClusterNodeSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = PostgresClusterNode
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -512,8 +513,8 @@ class PostgresClusterNodeSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "cluster", "server", "role"]
+        )
+        brief_fields = ("id", "url", "display", "cluster", "server", "role")
 
 
 class MariaDBReplicationSerializer(NetBoxModelSerializer):
@@ -521,7 +522,7 @@ class MariaDBReplicationSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = MariaDBReplication
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -539,8 +540,8 @@ class MariaDBReplicationSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "name", "topology"]
+        )
+        brief_fields = ("id", "url", "display", "name", "topology")
 
 
 class MariaDBReplicationNodeSerializer(NetBoxModelSerializer):
@@ -552,7 +553,7 @@ class MariaDBReplicationNodeSerializer(NetBoxModelSerializer):
 
     class Meta:
         model = MariaDBReplicationNode
-        fields = [
+        fields = (
             "id",
             "url",
             "display",
@@ -565,5 +566,5 @@ class MariaDBReplicationNodeSerializer(NetBoxModelSerializer):
             "custom_fields",
             "created",
             "last_updated",
-        ]
-        brief_fields = ["id", "url", "display", "replication", "server", "role"]
+        )
+        brief_fields = ("id", "url", "display", "replication", "server", "role")

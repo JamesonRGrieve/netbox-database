@@ -13,6 +13,7 @@ from django.test import TestCase
 from netbox_services.models import ServiceCatalog, ServiceInstance
 from netbox_services.orm import manager
 from utilities.testing import create_test_device, create_test_virtualmachine
+
 from netbox_database.choices import (
     DatabaseEngineChoices,
     GaleraSSTMethodChoices,
