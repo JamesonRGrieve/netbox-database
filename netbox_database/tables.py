@@ -27,6 +27,9 @@ from .models import (
     WsrepTuning,
 )
 
+# An empty list shows the table's dash, like a missing value.
+NO_ITEMS = (None, "", list[str]())
+
 
 class DatabaseServerTable(NetBoxTable):
     name = tables.Column(linkify=True)
@@ -250,7 +253,7 @@ class PostgresPublicationTable(NetBoxTable):
     name = tables.Column(linkify=True)
     all_tables = columns.BooleanColumn()
     tags = columns.TagColumn(url_name="plugins:netbox_database:postgrespublication_list")
-    tables = columns.ArrayColumn()
+    tables = columns.ArrayColumn(empty_values=NO_ITEMS)
 
     class Meta(NetBoxTable.Meta):
         model = PostgresPublication
@@ -277,7 +280,7 @@ class PostgresSubscriptionTable(NetBoxTable):
     name = tables.Column(linkify=True)
     enabled = columns.BooleanColumn()
     tags = columns.TagColumn(url_name="plugins:netbox_database:postgressubscription_list")
-    publications = columns.ArrayColumn()
+    publications = columns.ArrayColumn(empty_values=NO_ITEMS)
 
     class Meta(NetBoxTable.Meta):
         model = PostgresSubscription
@@ -369,9 +372,9 @@ class RedisAclUserTable(NetBoxTable):
     username = tables.Column(linkify=True)
     enabled = columns.BooleanColumn()
     tags = columns.TagColumn(url_name="plugins:netbox_database:redisacluser_list")
-    key_patterns = columns.ArrayColumn()
-    channel_patterns = columns.ArrayColumn()
-    commands = columns.ArrayColumn()
+    key_patterns = columns.ArrayColumn(empty_values=NO_ITEMS)
+    channel_patterns = columns.ArrayColumn(empty_values=NO_ITEMS)
+    commands = columns.ArrayColumn(empty_values=NO_ITEMS)
 
     class Meta(NetBoxTable.Meta):
         model = RedisAclUser
