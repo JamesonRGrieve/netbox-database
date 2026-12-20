@@ -651,6 +651,7 @@ class GaleraNode(NetBoxModel):
 class WsrepTuning(NetBoxModel):
     """Typed, per-node Galera provider tuning. NULL leaves each wsrep/gcache default untouched."""
 
+    node_id: int
     node = models.OneToOneField(GaleraNode, on_delete=models.CASCADE, related_name="wsrep_tuning")
     slave_threads = models.PositiveIntegerField(null=True, blank=True, help_text="wsrep_slave_threads")
     fc_limit = models.PositiveIntegerField(null=True, blank=True, help_text="gcs.fc_limit")
