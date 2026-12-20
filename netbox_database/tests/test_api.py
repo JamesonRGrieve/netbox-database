@@ -61,7 +61,9 @@ class _CRUD(
         super().setUpClass()
 
 
-def _server(name, engine=DatabaseEngineChoices.MARIADB, version="10.11", port=3306):
+def _server(
+    name: str, engine: str = DatabaseEngineChoices.MARIADB, version: str = "10.11", port: int = 3306
+) -> DatabaseServer:
     return DatabaseServer.objects.create(
         name=name, engine=engine, version=version, port=port, device=create_test_device(f"h-{name}")
     )
@@ -73,7 +75,7 @@ class DatabaseServerAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"listen_address": "127.0.0.1"}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         for i in range(3):
             _server(f"exist-{i}")
         devs = [create_test_device(f"new-{i}") for i in range(3)]
@@ -109,7 +111,7 @@ class MariaDBConfigAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"max_connections": 200}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         MariaDBConfig.objects.bulk_create([MariaDBConfig(server=_server(f"mc-{i}")) for i in range(3)])
         news = [_server(f"mc-new-{i}") for i in range(3)]
         cls.create_data = [
@@ -125,7 +127,7 @@ class PostgresConfigAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"max_connections": 300}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         PostgresConfig.objects.bulk_create(
             [PostgresConfig(server=_server(f"pc-{i}", DatabaseEngineChoices.POSTGRESQL, "16", 5432)) for i in range(3)]
         )
@@ -143,7 +145,7 @@ class MongoDBConfigAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"auth_enabled": False}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         MongoDBConfig.objects.bulk_create(
             [MongoDBConfig(server=_server(f"mo-{i}", DatabaseEngineChoices.MONGODB, "7.0", 27017)) for i in range(3)]
         )
@@ -165,7 +167,7 @@ class RedisConfigAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"databases": 8}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         RedisConfig.objects.bulk_create(
             [RedisConfig(server=_server(f"re-{i}", DatabaseEngineChoices.REDIS, "7.2", 6379)) for i in range(3)]
         )
@@ -183,7 +185,7 @@ class MosquittoConfigAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"tls_enabled": True}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         MosquittoConfig.objects.bulk_create(
             [MosquittoConfig(server=_server(f"mq-{i}", DatabaseEngineChoices.MOSQUITTO, "2.0", 1883)) for i in range(3)]
         )
@@ -201,7 +203,7 @@ class DatabaseAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"charset": "utf8mb4"}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         srv = _server("db-host")
         Database.objects.bulk_create(
             [
@@ -228,7 +230,7 @@ class DatabaseUserAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"credential_ref": "db/rotated"}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         srv = _server("user-host")
         DatabaseUser.objects.bulk_create(
             [
@@ -252,7 +254,7 @@ class DatabaseGrantAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"privileges": "USAGE"}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         srv = _server("grant-host")
         users = [DatabaseUser.objects.create(server=srv, username=f"gu{i}") for i in range(6)]
         dbs = [Database.objects.create(server=srv, name=f"gd{i}") for i in range(6)]
@@ -276,7 +278,7 @@ class PostgresPublicationAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"publish_truncate": False}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         server = _server("pub-host", DatabaseEngineChoices.POSTGRESQL, "16", 5432)
         databases = [Database.objects.create(server=server, name=f"pubdb-{i}") for i in range(6)]
         PostgresPublication.objects.bulk_create(
@@ -295,7 +297,7 @@ class PostgresSubscriptionAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"enabled": False}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         server = _server("sub-host", DatabaseEngineChoices.POSTGRESQL, "16", 5432)
         databases = [Database.objects.create(server=server, name=f"subdb-{i}") for i in range(6)]
         PostgresSubscription.objects.bulk_create(
@@ -325,7 +327,7 @@ class PostgresTablespaceAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"owner": "postgres"}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         servers = [_server(f"ts-{i}", DatabaseEngineChoices.POSTGRESQL, "16", 5432) for i in range(6)]
         PostgresTablespace.objects.bulk_create(
             [PostgresTablespace(server=servers[i], name=f"existing-{i}", location=f"/srv/ts/{i}") for i in range(3)]
@@ -341,7 +343,7 @@ class PostgresExtensionAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"schema": "extensions"}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         server = _server("ext-host", DatabaseEngineChoices.POSTGRESQL, "16", 5432)
         databases = [Database.objects.create(server=server, name=f"extdb-{i}") for i in range(6)]
         PostgresExtension.objects.bulk_create(
@@ -360,7 +362,7 @@ class PostgresReplicationSlotAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"temporary": True}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         servers = [_server(f"slot-{i}", DatabaseEngineChoices.POSTGRESQL, "16", 5432) for i in range(6)]
         PostgresReplicationSlot.objects.bulk_create(
             [PostgresReplicationSlot(server=servers[i], name=f"existing-{i}", slot_type="physical") for i in range(3)]
@@ -383,7 +385,7 @@ class RedisAclUserAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"enabled": False}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         servers = [_server(f"acl-{i}", DatabaseEngineChoices.VALKEY, "8.0", 6379) for i in range(6)]
         RedisAclUser.objects.bulk_create([RedisAclUser(server=servers[i], username=f"existing-{i}") for i in range(3)])
         cls.create_data = [
@@ -404,7 +406,7 @@ class GaleraClusterAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"cluster_address": "gcomm://10.0.0.1,10.0.0.2"}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         GaleraCluster.objects.bulk_create(
             [
                 GaleraCluster(name="gc-a"),
@@ -425,7 +427,7 @@ class GaleraNodeAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"segment": 1}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         cluster = GaleraCluster.objects.create(name="gn-cluster")
         GaleraNode.objects.bulk_create(
             [
@@ -456,7 +458,7 @@ class WsrepTuningAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"gcache_recover": True}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         cluster = GaleraCluster.objects.create(name="tuning-cluster")
         nodes = [
             GaleraNode.objects.create(
@@ -480,7 +482,7 @@ class PostgresClusterAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"synchronous": True}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         PostgresCluster.objects.bulk_create(
             [
                 PostgresCluster(name="pc-a", ha_mode="patroni"),
@@ -501,7 +503,7 @@ class PostgresClusterNodeAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"is_synchronous_standby": True}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         cluster = PostgresCluster.objects.create(name="pcn-cluster", ha_mode="patroni")
         PostgresClusterNode.objects.bulk_create(
             [
@@ -539,7 +541,7 @@ class MariaDBReplicationAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"ssl": True}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         MariaDBReplication.objects.bulk_create(
             [
                 MariaDBReplication(name="mr-a", topology="master-master"),
@@ -569,7 +571,7 @@ class MariaDBReplicationNodeAPITest(_CRUD):
     bulk_update_data: ClassVar[Any] = {"read_only": True}
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         repl = MariaDBReplication.objects.create(name="mn-repl", topology="master-master")
         MariaDBReplicationNode.objects.bulk_create(
             [

@@ -1,7 +1,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+from typing import Any
+
 import django_filters
 from dcim.models import Device
-from django.db.models import Q
+from django.db.models import Q, QuerySet
 from netbox.filtersets import NetBoxModelFilterSet
 from virtualization.models import VirtualMachine
 
@@ -93,7 +95,7 @@ class DatabaseServerFilterSet(NetBoxModelFilterSet):
             "service_instance_id",
         )
 
-    def search(self, queryset, name, value):
+    def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
         return queryset.filter(
             Q(name__icontains=value)
             | Q(version__icontains=value)
@@ -116,7 +118,7 @@ class MariaDBConfigFilterSet(_ServerFilterMixin):
             "bind_address",
         )
 
-    def search(self, queryset, name, value):
+    def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
         return queryset.filter(Q(server__name__icontains=value))
 
 
@@ -136,7 +138,7 @@ class PostgresConfigFilterSet(_ServerFilterMixin):
             "listen_addresses",
         )
 
-    def search(self, queryset, name, value):
+    def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
         return queryset.filter(Q(server__name__icontains=value))
 
 
@@ -147,7 +149,7 @@ class MongoDBConfigFilterSet(_ServerFilterMixin):
         model = MongoDBConfig
         fields = ("id", "cache_size_gb", "repl_set_name", "bind_ip", "auth_enabled")
 
-    def search(self, queryset, name, value):
+    def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
         return queryset.filter(Q(server__name__icontains=value) | Q(repl_set_name__icontains=value))
 
 
@@ -158,7 +160,7 @@ class RedisConfigFilterSet(_ServerFilterMixin):
         model = RedisConfig
         fields = ("id", "maxmemory", "appendonly", "save_rule", "databases", "requirepass_ref")
 
-    def search(self, queryset, name, value):
+    def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
         return queryset.filter(Q(server__name__icontains=value) | Q(maxmemory__icontains=value))
 
 
@@ -169,7 +171,7 @@ class MosquittoConfigFilterSet(_ServerFilterMixin):
         model = MosquittoConfig
         fields = ("id", "allow_anonymous", "max_connections", "password_file_ref", "tls_enabled")
 
-    def search(self, queryset, name, value):
+    def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
         return queryset.filter(Q(server__name__icontains=value))
 
 
@@ -178,7 +180,7 @@ class DatabaseFilterSet(_ServerFilterMixin):
         model = Database
         fields = ("id", "name", "owner", "charset", "collation")
 
-    def search(self, queryset, name, value):
+    def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
         return queryset.filter(Q(name__icontains=value) | Q(owner__icontains=value) | Q(server__name__icontains=value))
 
 
@@ -187,7 +189,7 @@ class DatabaseUserFilterSet(_ServerFilterMixin):
         model = DatabaseUser
         fields = ("id", "username", "host_scope", "credential_ref")
 
-    def search(self, queryset, name, value):
+    def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
         return queryset.filter(
             Q(username__icontains=value) | Q(host_scope__icontains=value) | Q(server__name__icontains=value)
         )
@@ -205,7 +207,7 @@ class DatabaseGrantFilterSet(NetBoxModelFilterSet):
         model = DatabaseGrant
         fields = ("id", "privileges")
 
-    def search(self, queryset, name, value):
+    def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
         return queryset.filter(
             Q(privileges__icontains=value) | Q(user__username__icontains=value) | Q(database__name__icontains=value)
         )
@@ -216,7 +218,7 @@ class PostgresPublicationFilterSet(_DatabaseFilterMixin):
         model = PostgresPublication
         fields = ("id", "name", "all_tables")
 
-    def search(self, queryset, name, value):
+    def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
         return queryset.filter(Q(name__icontains=value) | Q(database__name__icontains=value))
 
 
@@ -225,7 +227,7 @@ class PostgresSubscriptionFilterSet(_DatabaseFilterMixin):
         model = PostgresSubscription
         fields = ("id", "name", "slot_name", "enabled", "create_slot")
 
-    def search(self, queryset, name, value):
+    def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
         return queryset.filter(
             Q(name__icontains=value) | Q(slot_name__icontains=value) | Q(database__name__icontains=value)
         )
@@ -236,7 +238,7 @@ class PostgresTablespaceFilterSet(_ServerFilterMixin):
         model = PostgresTablespace
         fields = ("id", "name", "location", "owner")
 
-    def search(self, queryset, name, value):
+    def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
         return queryset.filter(Q(name__icontains=value) | Q(location__icontains=value) | Q(owner__icontains=value))
 
 
@@ -245,7 +247,7 @@ class PostgresExtensionFilterSet(_DatabaseFilterMixin):
         model = PostgresExtension
         fields = ("id", "name", "schema", "version")
 
-    def search(self, queryset, name, value):
+    def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
         return queryset.filter(Q(name__icontains=value) | Q(database__name__icontains=value))
 
 
@@ -256,7 +258,7 @@ class PostgresReplicationSlotFilterSet(_ServerFilterMixin):
         model = PostgresReplicationSlot
         fields = ("id", "name", "plugin", "temporary")
 
-    def search(self, queryset, name, value):
+    def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
         return queryset.filter(Q(name__icontains=value) | Q(plugin__icontains=value))
 
 
@@ -265,7 +267,7 @@ class RedisAclUserFilterSet(_ServerFilterMixin):
         model = RedisAclUser
         fields = ("id", "username", "enabled")
 
-    def search(self, queryset, name, value):
+    def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
         return queryset.filter(Q(username__icontains=value) | Q(server__name__icontains=value))
 
 
@@ -276,7 +278,7 @@ class GaleraClusterFilterSet(NetBoxModelFilterSet):
         model = GaleraCluster
         fields = ("id", "name", "cluster_address")
 
-    def search(self, queryset, name, value):
+    def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
         return queryset.filter(Q(name__icontains=value) | Q(cluster_address__icontains=value))
 
 
@@ -289,7 +291,7 @@ class GaleraNodeFilterSet(_ServerFilterMixin):
         model = GaleraNode
         fields = ("id", "node_address", "is_bootstrap", "segment")
 
-    def search(self, queryset, name, value):
+    def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
         return queryset.filter(
             Q(node_address__icontains=value) | Q(cluster__name__icontains=value) | Q(server__name__icontains=value)
         )
@@ -304,7 +306,7 @@ class WsrepTuningFilterSet(NetBoxModelFilterSet):
         model = WsrepTuning
         fields = ("id", "gcache_recover")
 
-    def search(self, queryset, name, value):
+    def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
         return queryset.filter(Q(node__server__name__icontains=value) | Q(node__cluster__name__icontains=value))
 
 
@@ -315,7 +317,7 @@ class PostgresClusterFilterSet(NetBoxModelFilterSet):
         model = PostgresCluster
         fields = ("id", "name", "dcs_reference", "synchronous")
 
-    def search(self, queryset, name, value):
+    def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
         return queryset.filter(Q(name__icontains=value) | Q(dcs_reference__icontains=value))
 
 
@@ -329,7 +331,7 @@ class PostgresClusterNodeFilterSet(_ServerFilterMixin):
         model = PostgresClusterNode
         fields = ("id", "replication_slot", "is_synchronous_standby")
 
-    def search(self, queryset, name, value):
+    def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
         return queryset.filter(
             Q(cluster__name__icontains=value) | Q(server__name__icontains=value) | Q(replication_slot__icontains=value)
         )
@@ -352,7 +354,7 @@ class MariaDBReplicationFilterSet(NetBoxModelFilterSet):
             "binlog_expire_days",
         )
 
-    def search(self, queryset, name, value):
+    def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
         return queryset.filter(Q(name__icontains=value))
 
 
@@ -368,5 +370,5 @@ class MariaDBReplicationNodeFilterSet(_ServerFilterMixin):
         model = MariaDBReplicationNode
         fields = ("id", "mariadb_server_id", "read_only")
 
-    def search(self, queryset, name, value):
+    def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
         return queryset.filter(Q(replication__name__icontains=value) | Q(server__name__icontains=value))

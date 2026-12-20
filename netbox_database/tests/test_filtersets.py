@@ -63,7 +63,9 @@ from netbox_database.models import (
 )
 
 
-def _server(name, engine=DatabaseEngineChoices.MARIADB, version="10.11", port=3306):
+def _server(
+    name: str, engine: str = DatabaseEngineChoices.MARIADB, version: str = "10.11", port: int = 3306
+) -> DatabaseServer:
     return DatabaseServer.objects.create(
         name=name, engine=engine, version=version, port=port, device=create_test_device(f"h-{name}")
     )
@@ -73,23 +75,23 @@ class DatabaseServerFilterSetTest(TestCase):
     queryset = DatabaseServer.objects.all()
 
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         cls.s1 = _server("mdb1", DatabaseEngineChoices.MARIADB)
         cls.s2 = _server("pg1", DatabaseEngineChoices.POSTGRESQL, "16", 5432)
 
-    def test_engine(self):
+    def test_engine(self) -> None:
         self.assertEqual(DatabaseServerFilterSet({"engine": ["postgresql"]}, self.queryset).qs.count(), 1)
 
-    def test_device_id_scopes(self):
+    def test_device_id_scopes(self) -> None:
         self.assertEqual(DatabaseServerFilterSet({"device_id": [self.s1.device_id]}, self.queryset).qs.count(), 1)
 
-    def test_search(self):
+    def test_search(self) -> None:
         self.assertEqual(DatabaseServerFilterSet({"q": "pg1"}, self.queryset).qs.count(), 1)
 
 
 class DatabaseObjectsFilterSetTest(TestCase):
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         cls.s1 = _server("f1")
         cls.s2 = _server("f2")
         Database.objects.bulk_create(
@@ -107,22 +109,22 @@ class DatabaseObjectsFilterSetTest(TestCase):
             ]
         )
 
-    def test_database_server_scope(self):
+    def test_database_server_scope(self) -> None:
         self.assertEqual(DatabaseFilterSet({"server_id": [self.s1.pk]}, Database.objects.all()).qs.count(), 2)
 
-    def test_database_search(self):
+    def test_database_search(self) -> None:
         self.assertEqual(DatabaseFilterSet({"q": "gamma"}, Database.objects.all()).qs.count(), 1)
 
-    def test_user_server_scope(self):
+    def test_user_server_scope(self) -> None:
         self.assertEqual(
             DatabaseUserFilterSet({"server_id": [self.s1.pk]}, DatabaseUser.objects.all()).qs.count(),
             2,
         )
 
-    def test_user_search(self):
+    def test_user_search(self) -> None:
         self.assertEqual(DatabaseUserFilterSet({"q": "cy"}, DatabaseUser.objects.all()).qs.count(), 1)
 
-    def test_grant_user_and_database_scope(self):
+    def test_grant_user_and_database_scope(self) -> None:
         u = DatabaseUser.objects.get(username="ada")
         d = Database.objects.get(name="alpha")
         DatabaseGrant.objects.create(user=u, database=d, privileges="ALL")
@@ -134,7 +136,7 @@ class DatabaseObjectsFilterSetTest(TestCase):
 
 class NonSqlConfigFilterSetTest(TestCase):
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         cls.mo1 = _server("mo1", DatabaseEngineChoices.MONGODB, "7.0", 27017)
         cls.mo2 = _server("mo2", DatabaseEngineChoices.MONGODB, "7.0", 27017)
         MongoDBConfig.objects.bulk_create(
@@ -168,7 +170,7 @@ class NonSqlConfigFilterSetTest(TestCase):
             ]
         )
 
-    def test_mongodb_server_scope_engine_and_search(self):
+    def test_mongodb_server_scope_engine_and_search(self) -> None:
         qs = MongoDBConfig.objects.all()
         self.assertEqual(MongoDBConfigFilterSet({"server_id": [self.mo1.pk]}, qs).qs.count(), 1)
         self.assertEqual(
@@ -177,7 +179,7 @@ class NonSqlConfigFilterSetTest(TestCase):
         )
         self.assertEqual(MongoDBConfigFilterSet({"q": "rs0"}, qs).qs.count(), 1)
 
-    def test_redis_server_scope_policy_and_search(self):
+    def test_redis_server_scope_policy_and_search(self) -> None:
         qs = RedisConfig.objects.all()
         self.assertEqual(RedisConfigFilterSet({"server_id": [self.re2.pk]}, qs).qs.count(), 1)
         self.assertEqual(
@@ -186,7 +188,7 @@ class NonSqlConfigFilterSetTest(TestCase):
         )
         self.assertEqual(RedisConfigFilterSet({"q": "512mb"}, qs).qs.count(), 1)
 
-    def test_mosquitto_server_scope_persistence_and_search(self):
+    def test_mosquitto_server_scope_persistence_and_search(self) -> None:
         qs = MosquittoConfig.objects.all()
         self.assertEqual(MosquittoConfigFilterSet({"server_id": [self.mq1.pk]}, qs).qs.count(), 1)
         self.assertEqual(
@@ -198,7 +200,7 @@ class NonSqlConfigFilterSetTest(TestCase):
 
 class StructuredDatabaseObjectsFilterSetTest(TestCase):
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         cls.server = _server("structured-pg", DatabaseEngineChoices.POSTGRESQL, "16", 5432)
         cls.db1 = Database.objects.create(server=cls.server, name="one")
         cls.db2 = Database.objects.create(server=cls.server, name="two")
@@ -227,7 +229,7 @@ class StructuredDatabaseObjectsFilterSetTest(TestCase):
         cls.valkey = _server("structured-valkey", DatabaseEngineChoices.VALKEY, "8.0", 6379)
         RedisAclUser.objects.create(server=cls.valkey, username="app", enabled=True)
 
-    def test_postgres_database_scopes_and_search(self):
+    def test_postgres_database_scopes_and_search(self) -> None:
         self.assertEqual(
             PostgresPublicationFilterSet({"database_id": [self.db1.pk]}, PostgresPublication.objects.all()).qs.count(),
             1,
@@ -241,7 +243,7 @@ class StructuredDatabaseObjectsFilterSetTest(TestCase):
             1,
         )
 
-    def test_postgres_server_scopes_and_choices(self):
+    def test_postgres_server_scopes_and_choices(self) -> None:
         self.assertEqual(
             PostgresTablespaceFilterSet({"server_id": [self.server.pk]}, PostgresTablespace.objects.all()).qs.count(),
             1,
@@ -254,7 +256,7 @@ class StructuredDatabaseObjectsFilterSetTest(TestCase):
             1,
         )
 
-    def test_redis_acl_scope_and_search(self):
+    def test_redis_acl_scope_and_search(self) -> None:
         qs = RedisAclUser.objects.all()
         self.assertEqual(RedisAclUserFilterSet({"server_id": [self.valkey.pk]}, qs).qs.count(), 1)
         self.assertEqual(RedisAclUserFilterSet({"q": "app"}, qs).qs.count(), 1)
@@ -262,7 +264,7 @@ class StructuredDatabaseObjectsFilterSetTest(TestCase):
 
 class GaleraFilterSetTest(TestCase):
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         cls.c1 = GaleraCluster.objects.create(name="gcl-a", sst_method=GaleraSSTMethodChoices.MARIABACKUP)
         cls.c2 = GaleraCluster.objects.create(name="gcl-b", sst_method=GaleraSSTMethodChoices.RSYNC)
         cls.s1 = _server("gn1", DatabaseEngineChoices.MYSQL, "8.0")
@@ -278,7 +280,7 @@ class GaleraFilterSetTest(TestCase):
             gcache_recover=True,
         )
 
-    def test_cluster_sst_method(self):
+    def test_cluster_sst_method(self) -> None:
         self.assertEqual(
             GaleraClusterFilterSet(
                 {"sst_method": [GaleraSSTMethodChoices.RSYNC]}, GaleraCluster.objects.all()
@@ -286,15 +288,15 @@ class GaleraFilterSetTest(TestCase):
             1,
         )
 
-    def test_cluster_search(self):
+    def test_cluster_search(self) -> None:
         self.assertEqual(GaleraClusterFilterSet({"q": "gcl-b"}, GaleraCluster.objects.all()).qs.count(), 1)
 
-    def test_node_cluster_scope_and_search(self):
+    def test_node_cluster_scope_and_search(self) -> None:
         qs = GaleraNode.objects.all()
         self.assertEqual(GaleraNodeFilterSet({"cluster_id": [self.c1.pk]}, qs).qs.count(), 2)
         self.assertEqual(GaleraNodeFilterSet({"q": "10.0.0.1"}, qs).qs.count(), 1)
 
-    def test_wsrep_tuning_node_scope_and_search(self):
+    def test_wsrep_tuning_node_scope_and_search(self) -> None:
         qs = WsrepTuning.objects.all()
         self.assertEqual(WsrepTuningFilterSet({"node_id": [self.tuning.node_id]}, qs).qs.count(), 1)
         self.assertEqual(WsrepTuningFilterSet({"q": "gn1"}, qs).qs.count(), 1)
@@ -302,7 +304,7 @@ class GaleraFilterSetTest(TestCase):
 
 class PostgresClusterFilterSetTest(TestCase):
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         cls.c1 = PostgresCluster.objects.create(name="pcl-a", ha_mode=PostgresHAModeChoices.PATRONI)
         cls.c2 = PostgresCluster.objects.create(name="pcl-b", ha_mode=PostgresHAModeChoices.STREAMING)
         cls.s1 = _server("pn1", DatabaseEngineChoices.POSTGRESQL, "16", 5432)
@@ -314,7 +316,7 @@ class PostgresClusterFilterSetTest(TestCase):
             ]
         )
 
-    def test_cluster_ha_mode(self):
+    def test_cluster_ha_mode(self) -> None:
         self.assertEqual(
             PostgresClusterFilterSet(
                 {"ha_mode": [PostgresHAModeChoices.PATRONI]}, PostgresCluster.objects.all()
@@ -322,10 +324,10 @@ class PostgresClusterFilterSetTest(TestCase):
             1,
         )
 
-    def test_cluster_search(self):
+    def test_cluster_search(self) -> None:
         self.assertEqual(PostgresClusterFilterSet({"q": "pcl-b"}, PostgresCluster.objects.all()).qs.count(), 1)
 
-    def test_node_cluster_scope_and_role(self):
+    def test_node_cluster_scope_and_role(self) -> None:
         qs = PostgresClusterNode.objects.all()
         self.assertEqual(PostgresClusterNodeFilterSet({"cluster_id": [self.c1.pk]}, qs).qs.count(), 2)
         self.assertEqual(PostgresClusterNodeFilterSet({"role": [PostgresRoleChoices.PRIMARY]}, qs).qs.count(), 1)
@@ -333,7 +335,7 @@ class PostgresClusterFilterSetTest(TestCase):
 
 class MariaDBReplicationFilterSetTest(TestCase):
     @classmethod
-    def setUpTestData(cls):
+    def setUpTestData(cls) -> None:
         cls.r1 = MariaDBReplication.objects.create(
             name="mrepl-a",
             topology=MariaDBReplicationTopologyChoices.MASTER_MASTER,
@@ -364,7 +366,7 @@ class MariaDBReplicationFilterSetTest(TestCase):
             ]
         )
 
-    def test_group_topology_and_sync(self):
+    def test_group_topology_and_sync(self) -> None:
         self.assertEqual(
             MariaDBReplicationFilterSet(
                 {"topology": [MariaDBReplicationTopologyChoices.MASTER_MASTER]},
@@ -380,26 +382,26 @@ class MariaDBReplicationFilterSetTest(TestCase):
             1,
         )
 
-    def test_group_search(self):
+    def test_group_search(self) -> None:
         self.assertEqual(
             MariaDBReplicationFilterSet({"q": "mrepl-b"}, MariaDBReplication.objects.all()).qs.count(),
             1,
         )
 
-    def test_group_seeded_and_fleet_managed(self):
+    def test_group_seeded_and_fleet_managed(self) -> None:
         qs = MariaDBReplication.objects.all()
         self.assertEqual(list(MariaDBReplicationFilterSet({"seeded": True}, qs).qs), [self.r2])
         self.assertEqual(list(MariaDBReplicationFilterSet({"seeded": False}, qs).qs), [self.r1])
         self.assertEqual(list(MariaDBReplicationFilterSet({"fleet_managed": True}, qs).qs), [self.r1])
         self.assertEqual(list(MariaDBReplicationFilterSet({"fleet_managed": False}, qs).qs), [self.r2])
 
-    def test_group_pair_label_and_binlog_days(self):
+    def test_group_pair_label_and_binlog_days(self) -> None:
         MariaDBReplication.objects.filter(pk=self.r2.pk).update(pair_label="wp-b", binlog_expire_days=21)
         qs = MariaDBReplication.objects.all()
         self.assertEqual(list(MariaDBReplicationFilterSet({"pair_label": ["wp-b"]}, qs).qs), [self.r2])
         self.assertEqual(list(MariaDBReplicationFilterSet({"binlog_expire_days": [21]}, qs).qs), [self.r2])
 
-    def test_node_replication_scope_role_and_search(self):
+    def test_node_replication_scope_role_and_search(self) -> None:
         qs = MariaDBReplicationNode.objects.all()
         self.assertEqual(MariaDBReplicationNodeFilterSet({"replication_id": [self.r1.pk]}, qs).qs.count(), 2)
         self.assertEqual(

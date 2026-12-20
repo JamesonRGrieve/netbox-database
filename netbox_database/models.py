@@ -374,7 +374,7 @@ class DatabaseGrant(NetBoxModel):
         return reverse("plugins:netbox_database:databasegrant", args=[self.pk])
 
 
-def _validate_postgres_server(server):
+def _validate_postgres_server(server: DatabaseServer | None) -> None:
     if server and server.engine != DatabaseEngineChoices.POSTGRESQL:
         raise ValidationError("This object requires a PostgreSQL server engine.")
 
