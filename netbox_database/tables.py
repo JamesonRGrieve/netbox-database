@@ -2,6 +2,7 @@
 from collections.abc import Sequence
 
 import django_tables2 as tables
+from django.db.models import Model
 from netbox.tables import NetBoxTable, columns
 
 from .models import (
@@ -43,7 +44,7 @@ class DatabaseServerTable(NetBoxTable):
     tags = columns.TagColumn(url_name="plugins:netbox_database:databaseserver_list")
 
     class Meta(NetBoxTable.Meta):
-        model = DatabaseServer
+        model: type[Model] = DatabaseServer
         fields: Sequence[str] = (
             "pk",
             "id",
@@ -70,7 +71,7 @@ class MariaDBConfigTable(NetBoxTable):
     tags = columns.TagColumn(url_name="plugins:netbox_database:mariadbconfig_list")
 
     class Meta(NetBoxTable.Meta):
-        model = MariaDBConfig
+        model: type[Model] = MariaDBConfig
         fields: Sequence[str] = (
             "pk",
             "id",
@@ -101,7 +102,7 @@ class PostgresConfigTable(NetBoxTable):
     tags = columns.TagColumn(url_name="plugins:netbox_database:postgresconfig_list")
 
     class Meta(NetBoxTable.Meta):
-        model = PostgresConfig
+        model: type[Model] = PostgresConfig
         fields: Sequence[str] = (
             "pk",
             "id",
@@ -134,7 +135,7 @@ class MongoDBConfigTable(NetBoxTable):
     tags = columns.TagColumn(url_name="plugins:netbox_database:mongodbconfig_list")
 
     class Meta(NetBoxTable.Meta):
-        model = MongoDBConfig
+        model: type[Model] = MongoDBConfig
         fields: Sequence[str] = (
             "pk",
             "id",
@@ -158,7 +159,7 @@ class RedisConfigTable(NetBoxTable):
     tags = columns.TagColumn(url_name="plugins:netbox_database:redisconfig_list")
 
     class Meta(NetBoxTable.Meta):
-        model = RedisConfig
+        model: type[Model] = RedisConfig
         fields: Sequence[str] = (
             "pk",
             "id",
@@ -184,7 +185,7 @@ class MosquittoConfigTable(NetBoxTable):
     tags = columns.TagColumn(url_name="plugins:netbox_database:mosquittoconfig_list")
 
     class Meta(NetBoxTable.Meta):
-        model = MosquittoConfig
+        model: type[Model] = MosquittoConfig
         fields: Sequence[str] = (
             "pk",
             "id",
@@ -207,7 +208,7 @@ class DatabaseTable(NetBoxTable):
     tags = columns.TagColumn(url_name="plugins:netbox_database:database_list")
 
     class Meta(NetBoxTable.Meta):
-        model = Database
+        model: type[Model] = Database
         fields: Sequence[str] = (
             "pk",
             "id",
@@ -229,7 +230,7 @@ class DatabaseUserTable(NetBoxTable):
     tags = columns.TagColumn(url_name="plugins:netbox_database:databaseuser_list")
 
     class Meta(NetBoxTable.Meta):
-        model = DatabaseUser
+        model: type[Model] = DatabaseUser
         fields: Sequence[str] = (
             "pk",
             "id",
@@ -250,7 +251,7 @@ class DatabaseGrantTable(NetBoxTable):
     tags = columns.TagColumn(url_name="plugins:netbox_database:databasegrant_list")
 
     class Meta(NetBoxTable.Meta):
-        model = DatabaseGrant
+        model: type[Model] = DatabaseGrant
         fields: Sequence[str] = (
             "pk",
             "id",
@@ -272,7 +273,7 @@ class PostgresPublicationTable(NetBoxTable):
     tables = columns.ArrayColumn(empty_values=NO_ITEMS)
 
     class Meta(NetBoxTable.Meta):
-        model = PostgresPublication
+        model: type[Model] = PostgresPublication
         fields: Sequence[str] = (
             "pk",
             "id",
@@ -299,7 +300,7 @@ class PostgresSubscriptionTable(NetBoxTable):
     publications = columns.ArrayColumn(empty_values=NO_ITEMS)
 
     class Meta(NetBoxTable.Meta):
-        model = PostgresSubscription
+        model: type[Model] = PostgresSubscription
         fields: Sequence[str] = (
             "pk",
             "id",
@@ -323,7 +324,7 @@ class PostgresTablespaceTable(NetBoxTable):
     tags = columns.TagColumn(url_name="plugins:netbox_database:postgrestablespace_list")
 
     class Meta(NetBoxTable.Meta):
-        model = PostgresTablespace
+        model: type[Model] = PostgresTablespace
         fields: Sequence[str] = (
             "pk",
             "id",
@@ -344,7 +345,7 @@ class PostgresExtensionTable(NetBoxTable):
     tags = columns.TagColumn(url_name="plugins:netbox_database:postgresextension_list")
 
     class Meta(NetBoxTable.Meta):
-        model = PostgresExtension
+        model: type[Model] = PostgresExtension
         fields: Sequence[str] = (
             "pk",
             "id",
@@ -367,7 +368,7 @@ class PostgresReplicationSlotTable(NetBoxTable):
     tags = columns.TagColumn(url_name="plugins:netbox_database:postgresreplicationslot_list")
 
     class Meta(NetBoxTable.Meta):
-        model = PostgresReplicationSlot
+        model: type[Model] = PostgresReplicationSlot
         fields: Sequence[str] = (
             "pk",
             "id",
@@ -393,7 +394,7 @@ class RedisAclUserTable(NetBoxTable):
     commands = columns.ArrayColumn(empty_values=NO_ITEMS)
 
     class Meta(NetBoxTable.Meta):
-        model = RedisAclUser
+        model: type[Model] = RedisAclUser
         fields: Sequence[str] = (
             "pk",
             "id",
@@ -417,7 +418,7 @@ class GaleraClusterTable(NetBoxTable):
     tags = columns.TagColumn(url_name="plugins:netbox_database:galeracluster_list")
 
     class Meta(NetBoxTable.Meta):
-        model = GaleraCluster
+        model: type[Model] = GaleraCluster
         fields: Sequence[str] = (
             "pk",
             "id",
@@ -438,7 +439,7 @@ class GaleraNodeTable(NetBoxTable):
     tags = columns.TagColumn(url_name="plugins:netbox_database:galeranode_list")
 
     class Meta(NetBoxTable.Meta):
-        model = GaleraNode
+        model: type[Model] = GaleraNode
         fields: Sequence[str] = (
             "pk",
             "id",
@@ -460,7 +461,7 @@ class WsrepTuningTable(NetBoxTable):
     tags = columns.TagColumn(url_name="plugins:netbox_database:wsreptuning_list")
 
     class Meta(NetBoxTable.Meta):
-        model = WsrepTuning
+        model: type[Model] = WsrepTuning
         fields: Sequence[str] = (
             "pk",
             "id",
@@ -494,7 +495,7 @@ class PostgresClusterTable(NetBoxTable):
     tags = columns.TagColumn(url_name="plugins:netbox_database:postgrescluster_list")
 
     class Meta(NetBoxTable.Meta):
-        model = PostgresCluster
+        model: type[Model] = PostgresCluster
         fields: Sequence[str] = (
             "pk",
             "id",
@@ -517,7 +518,7 @@ class PostgresClusterNodeTable(NetBoxTable):
     tags = columns.TagColumn(url_name="plugins:netbox_database:postgresclusternode_list")
 
     class Meta(NetBoxTable.Meta):
-        model = PostgresClusterNode
+        model: type[Model] = PostgresClusterNode
         fields: Sequence[str] = (
             "pk",
             "id",
@@ -544,7 +545,7 @@ class MariaDBReplicationTable(NetBoxTable):
     tags = columns.TagColumn(url_name="plugins:netbox_database:mariadbreplication_list")
 
     class Meta(NetBoxTable.Meta):
-        model = MariaDBReplication
+        model: type[Model] = MariaDBReplication
         fields: Sequence[str] = (
             "pk",
             "id",
@@ -580,7 +581,7 @@ class MariaDBReplicationNodeTable(NetBoxTable):
     tags = columns.TagColumn(url_name="plugins:netbox_database:mariadbreplicationnode_list")
 
     class Meta(NetBoxTable.Meta):
-        model = MariaDBReplicationNode
+        model: type[Model] = MariaDBReplicationNode
         fields: Sequence[str] = (
             "pk",
             "id",

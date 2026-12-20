@@ -10,6 +10,7 @@ import unittest
 from decimal import Decimal
 from typing import Any, ClassVar
 
+from django.db.models import Model
 from utilities.testing import APIViewTestCases, create_test_device
 
 from netbox_database.choices import (
@@ -55,7 +56,7 @@ class _CRUD(
     view_namespace = "plugins-api:netbox_database"
 
     @classmethod
-    def setUpClass(cls):
+    def setUpClass(cls) -> None:
         if cls is _CRUD:
             raise unittest.SkipTest("abstract API test base")
         super().setUpClass()
@@ -70,7 +71,8 @@ def _server(
 
 
 class DatabaseServerAPITest(_CRUD):
-    model = DatabaseServer
+    model: type[Model] = DatabaseServer
+    create_data: ClassVar[list[dict[str, Any]]]
     brief_fields: ClassVar[Any] = ["display", "engine", "id", "name", "url", "version"]
     bulk_update_data: ClassVar[Any] = {"listen_address": "127.0.0.1"}
 
@@ -106,7 +108,8 @@ class DatabaseServerAPITest(_CRUD):
 
 
 class MariaDBConfigAPITest(_CRUD):
-    model = MariaDBConfig
+    model: type[Model] = MariaDBConfig
+    create_data: ClassVar[list[dict[str, Any]]]
     brief_fields: ClassVar[Any] = ["display", "id", "server", "url"]
     bulk_update_data: ClassVar[Any] = {"max_connections": 200}
 
@@ -122,7 +125,8 @@ class MariaDBConfigAPITest(_CRUD):
 
 
 class PostgresConfigAPITest(_CRUD):
-    model = PostgresConfig
+    model: type[Model] = PostgresConfig
+    create_data: ClassVar[list[dict[str, Any]]]
     brief_fields: ClassVar[Any] = ["display", "id", "server", "url"]
     bulk_update_data: ClassVar[Any] = {"max_connections": 300}
 
@@ -140,7 +144,8 @@ class PostgresConfigAPITest(_CRUD):
 
 
 class MongoDBConfigAPITest(_CRUD):
-    model = MongoDBConfig
+    model: type[Model] = MongoDBConfig
+    create_data: ClassVar[list[dict[str, Any]]]
     brief_fields: ClassVar[Any] = ["display", "id", "server", "url"]
     bulk_update_data: ClassVar[Any] = {"auth_enabled": False}
 
@@ -162,7 +167,8 @@ class MongoDBConfigAPITest(_CRUD):
 
 
 class RedisConfigAPITest(_CRUD):
-    model = RedisConfig
+    model: type[Model] = RedisConfig
+    create_data: ClassVar[list[dict[str, Any]]]
     brief_fields: ClassVar[Any] = ["display", "id", "server", "url"]
     bulk_update_data: ClassVar[Any] = {"databases": 8}
 
@@ -180,7 +186,8 @@ class RedisConfigAPITest(_CRUD):
 
 
 class MosquittoConfigAPITest(_CRUD):
-    model = MosquittoConfig
+    model: type[Model] = MosquittoConfig
+    create_data: ClassVar[list[dict[str, Any]]]
     brief_fields: ClassVar[Any] = ["display", "id", "server", "url"]
     bulk_update_data: ClassVar[Any] = {"tls_enabled": True}
 
@@ -198,7 +205,8 @@ class MosquittoConfigAPITest(_CRUD):
 
 
 class DatabaseAPITest(_CRUD):
-    model = Database
+    model: type[Model] = Database
+    create_data: ClassVar[list[dict[str, Any]]]
     brief_fields: ClassVar[Any] = ["display", "id", "name", "server", "url"]
     bulk_update_data: ClassVar[Any] = {"charset": "utf8mb4"}
 
@@ -225,7 +233,8 @@ class DatabaseAPITest(_CRUD):
 
 
 class DatabaseUserAPITest(_CRUD):
-    model = DatabaseUser
+    model: type[Model] = DatabaseUser
+    create_data: ClassVar[list[dict[str, Any]]]
     brief_fields: ClassVar[Any] = ["display", "id", "server", "url", "username"]
     bulk_update_data: ClassVar[Any] = {"credential_ref": "db/rotated"}
 
@@ -247,7 +256,8 @@ class DatabaseUserAPITest(_CRUD):
 
 
 class DatabaseGrantAPITest(_CRUD):
-    model = DatabaseGrant
+    model: type[Model] = DatabaseGrant
+    create_data: ClassVar[list[dict[str, Any]]]
     brief_fields: ClassVar[Any] = ["database", "display", "id", "url", "user"]
     # "USAGE" — a privilege none of the seed grants (ALL/SELECT/INSERT) already has,
     # so every row actually changes (bulk-update asserts len(changes) == len(data)).
@@ -273,7 +283,8 @@ class DatabaseGrantAPITest(_CRUD):
 
 
 class PostgresPublicationAPITest(_CRUD):
-    model = PostgresPublication
+    model: type[Model] = PostgresPublication
+    create_data: ClassVar[list[dict[str, Any]]]
     brief_fields: ClassVar[Any] = ["all_tables", "database", "display", "id", "name", "url"]
     bulk_update_data: ClassVar[Any] = {"publish_truncate": False}
 
@@ -292,7 +303,8 @@ class PostgresPublicationAPITest(_CRUD):
 
 
 class PostgresSubscriptionAPITest(_CRUD):
-    model = PostgresSubscription
+    model: type[Model] = PostgresSubscription
+    create_data: ClassVar[list[dict[str, Any]]]
     brief_fields: ClassVar[Any] = ["database", "display", "enabled", "id", "name", "url"]
     bulk_update_data: ClassVar[Any] = {"enabled": False}
 
@@ -322,7 +334,8 @@ class PostgresSubscriptionAPITest(_CRUD):
 
 
 class PostgresTablespaceAPITest(_CRUD):
-    model = PostgresTablespace
+    model: type[Model] = PostgresTablespace
+    create_data: ClassVar[list[dict[str, Any]]]
     brief_fields: ClassVar[Any] = ["display", "id", "name", "server", "url"]
     bulk_update_data: ClassVar[Any] = {"owner": "postgres"}
 
@@ -338,7 +351,8 @@ class PostgresTablespaceAPITest(_CRUD):
 
 
 class PostgresExtensionAPITest(_CRUD):
-    model = PostgresExtension
+    model: type[Model] = PostgresExtension
+    create_data: ClassVar[list[dict[str, Any]]]
     brief_fields: ClassVar[Any] = ["database", "display", "id", "name", "url", "version"]
     bulk_update_data: ClassVar[Any] = {"schema": "extensions"}
 
@@ -357,7 +371,8 @@ class PostgresExtensionAPITest(_CRUD):
 
 
 class PostgresReplicationSlotAPITest(_CRUD):
-    model = PostgresReplicationSlot
+    model: type[Model] = PostgresReplicationSlot
+    create_data: ClassVar[list[dict[str, Any]]]
     brief_fields: ClassVar[Any] = ["display", "id", "name", "server", "slot_type", "url"]
     bulk_update_data: ClassVar[Any] = {"temporary": True}
 
@@ -380,7 +395,8 @@ class PostgresReplicationSlotAPITest(_CRUD):
 
 
 class RedisAclUserAPITest(_CRUD):
-    model = RedisAclUser
+    model: type[Model] = RedisAclUser
+    create_data: ClassVar[list[dict[str, Any]]]
     brief_fields: ClassVar[Any] = ["display", "enabled", "id", "server", "url", "username"]
     bulk_update_data: ClassVar[Any] = {"enabled": False}
 
@@ -401,7 +417,8 @@ class RedisAclUserAPITest(_CRUD):
 
 
 class GaleraClusterAPITest(_CRUD):
-    model = GaleraCluster
+    model: type[Model] = GaleraCluster
+    create_data: ClassVar[list[dict[str, Any]]]
     brief_fields: ClassVar[Any] = ["display", "id", "name", "sst_method", "url"]
     bulk_update_data: ClassVar[Any] = {"cluster_address": "gcomm://10.0.0.1,10.0.0.2"}
 
@@ -422,7 +439,8 @@ class GaleraClusterAPITest(_CRUD):
 
 
 class GaleraNodeAPITest(_CRUD):
-    model = GaleraNode
+    model: type[Model] = GaleraNode
+    create_data: ClassVar[list[dict[str, Any]]]
     brief_fields: ClassVar[Any] = ["cluster", "display", "id", "server", "url"]
     bulk_update_data: ClassVar[Any] = {"segment": 1}
 
@@ -453,7 +471,8 @@ class GaleraNodeAPITest(_CRUD):
 
 
 class WsrepTuningAPITest(_CRUD):
-    model = WsrepTuning
+    model: type[Model] = WsrepTuning
+    create_data: ClassVar[list[dict[str, Any]]]
     brief_fields: ClassVar[Any] = ["display", "id", "node", "url"]
     bulk_update_data: ClassVar[Any] = {"gcache_recover": True}
 
@@ -477,7 +496,8 @@ class WsrepTuningAPITest(_CRUD):
 
 
 class PostgresClusterAPITest(_CRUD):
-    model = PostgresCluster
+    model: type[Model] = PostgresCluster
+    create_data: ClassVar[list[dict[str, Any]]]
     brief_fields: ClassVar[Any] = ["display", "ha_mode", "id", "name", "url"]
     bulk_update_data: ClassVar[Any] = {"synchronous": True}
 
@@ -498,7 +518,8 @@ class PostgresClusterAPITest(_CRUD):
 
 
 class PostgresClusterNodeAPITest(_CRUD):
-    model = PostgresClusterNode
+    model: type[Model] = PostgresClusterNode
+    create_data: ClassVar[list[dict[str, Any]]]
     brief_fields: ClassVar[Any] = ["cluster", "display", "id", "role", "server", "url"]
     bulk_update_data: ClassVar[Any] = {"is_synchronous_standby": True}
 
@@ -534,7 +555,8 @@ class PostgresClusterNodeAPITest(_CRUD):
 
 
 class MariaDBReplicationAPITest(_CRUD):
-    model = MariaDBReplication
+    model: type[Model] = MariaDBReplication
+    create_data: ClassVar[list[dict[str, Any]]]
     brief_fields: ClassVar[Any] = ["display", "id", "name", "topology", "url"]
     # ssl defaults False on every fixture below, so a bulk update to True changes all of them
     # (a value one fixture already holds would be a no-op there → fewer change records than rows).
@@ -566,7 +588,8 @@ class MariaDBReplicationAPITest(_CRUD):
 
 
 class MariaDBReplicationNodeAPITest(_CRUD):
-    model = MariaDBReplicationNode
+    model: type[Model] = MariaDBReplicationNode
+    create_data: ClassVar[list[dict[str, Any]]]
     brief_fields: ClassVar[Any] = ["display", "id", "replication", "role", "server", "url"]
     bulk_update_data: ClassVar[Any] = {"read_only": True}
 

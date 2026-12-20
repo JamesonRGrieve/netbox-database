@@ -4,6 +4,7 @@ from __future__ import annotations
 from typing import Any
 
 from dcim.api.serializers import DeviceSerializer
+from django.db.models import Model
 from netbox.api.serializers import NetBoxModelSerializer
 from netbox_services.api.serializers import ServiceInstanceSerializer
 from rest_framework import serializers
@@ -44,7 +45,7 @@ class DatabaseServerSerializer(NetBoxModelSerializer):
     )
 
     class Meta:
-        model = DatabaseServer
+        model: type[Model] = DatabaseServer
         fields: tuple[str, ...] = (
             "id",
             "url",
@@ -72,7 +73,7 @@ class MariaDBConfigSerializer(NetBoxModelSerializer):
     server: DatabaseServerSerializer = DatabaseServerSerializer(nested=True)
 
     class Meta:
-        model = MariaDBConfig
+        model: type[Model] = MariaDBConfig
         fields: tuple[str, ...] = (
             "id",
             "url",
@@ -98,7 +99,7 @@ class PostgresConfigSerializer(NetBoxModelSerializer):
     server: DatabaseServerSerializer = DatabaseServerSerializer(nested=True)
 
     class Meta:
-        model = PostgresConfig
+        model: type[Model] = PostgresConfig
         fields: tuple[str, ...] = (
             "id",
             "url",
@@ -126,7 +127,7 @@ class MongoDBConfigSerializer(NetBoxModelSerializer):
     server: DatabaseServerSerializer = DatabaseServerSerializer(nested=True)
 
     class Meta:
-        model = MongoDBConfig
+        model: type[Model] = MongoDBConfig
         fields: tuple[str, ...] = (
             "id",
             "url",
@@ -150,7 +151,7 @@ class RedisConfigSerializer(NetBoxModelSerializer):
     server: DatabaseServerSerializer = DatabaseServerSerializer(nested=True)
 
     class Meta:
-        model = RedisConfig
+        model: type[Model] = RedisConfig
         fields: tuple[str, ...] = (
             "id",
             "url",
@@ -175,7 +176,7 @@ class MosquittoConfigSerializer(NetBoxModelSerializer):
     server: DatabaseServerSerializer = DatabaseServerSerializer(nested=True)
 
     class Meta:
-        model = MosquittoConfig
+        model: type[Model] = MosquittoConfig
         fields: tuple[str, ...] = (
             "id",
             "url",
@@ -199,7 +200,7 @@ class DatabaseSerializer(NetBoxModelSerializer):
     server: DatabaseServerSerializer = DatabaseServerSerializer(nested=True)
 
     class Meta:
-        model = Database
+        model: type[Model] = Database
         fields: tuple[str, ...] = (
             "id",
             "url",
@@ -222,7 +223,7 @@ class DatabaseUserSerializer(NetBoxModelSerializer):
     server: DatabaseServerSerializer = DatabaseServerSerializer(nested=True)
 
     class Meta:
-        model = DatabaseUser
+        model: type[Model] = DatabaseUser
         fields: tuple[str, ...] = (
             "id",
             "url",
@@ -245,7 +246,7 @@ class DatabaseGrantSerializer(NetBoxModelSerializer):
     database: DatabaseSerializer = DatabaseSerializer(nested=True)
 
     class Meta:
-        model = DatabaseGrant
+        model: type[Model] = DatabaseGrant
         fields: tuple[str, ...] = (
             "id",
             "url",
@@ -268,7 +269,7 @@ class PostgresPublicationSerializer(NetBoxModelSerializer):
     database: DatabaseSerializer = DatabaseSerializer(nested=True)
 
     class Meta:
-        model = PostgresPublication
+        model: type[Model] = PostgresPublication
         fields: tuple[str, ...] = (
             "id",
             "url",
@@ -296,7 +297,7 @@ class PostgresSubscriptionSerializer(NetBoxModelSerializer):
     database: DatabaseSerializer = DatabaseSerializer(nested=True)
 
     class Meta:
-        model = PostgresSubscription
+        model: type[Model] = PostgresSubscription
         fields: tuple[str, ...] = (
             "id",
             "url",
@@ -323,7 +324,7 @@ class PostgresTablespaceSerializer(NetBoxModelSerializer):
     server: DatabaseServerSerializer = DatabaseServerSerializer(nested=True)
 
     class Meta:
-        model = PostgresTablespace
+        model: type[Model] = PostgresTablespace
         fields: tuple[str, ...] = (
             "id",
             "url",
@@ -347,7 +348,7 @@ class PostgresExtensionSerializer(NetBoxModelSerializer):
     database: DatabaseSerializer = DatabaseSerializer(nested=True)
 
     class Meta:
-        model = PostgresExtension
+        model: type[Model] = PostgresExtension
         fields: tuple[str, ...] = (
             "id",
             "url",
@@ -371,7 +372,7 @@ class PostgresReplicationSlotSerializer(NetBoxModelSerializer):
     server: DatabaseServerSerializer = DatabaseServerSerializer(nested=True)
 
     class Meta:
-        model = PostgresReplicationSlot
+        model: type[Model] = PostgresReplicationSlot
         fields: tuple[str, ...] = (
             "id",
             "url",
@@ -394,7 +395,7 @@ class RedisAclUserSerializer(NetBoxModelSerializer):
     server: DatabaseServerSerializer = DatabaseServerSerializer(nested=True)
 
     class Meta:
-        model = RedisAclUser
+        model: type[Model] = RedisAclUser
         fields: tuple[str, ...] = (
             "id",
             "url",
@@ -418,7 +419,7 @@ class GaleraClusterSerializer(NetBoxModelSerializer):
     url: Any = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:galeracluster-detail")
 
     class Meta:
-        model = GaleraCluster
+        model: type[Model] = GaleraCluster
         fields: tuple[str, ...] = (
             "id",
             "url",
@@ -440,7 +441,7 @@ class GaleraNodeSerializer(NetBoxModelSerializer):
     server: DatabaseServerSerializer = DatabaseServerSerializer(nested=True)
 
     class Meta:
-        model = GaleraNode
+        model: type[Model] = GaleraNode
         fields: tuple[str, ...] = (
             "id",
             "url",
@@ -463,7 +464,7 @@ class WsrepTuningSerializer(NetBoxModelSerializer):
     node: GaleraNodeSerializer = GaleraNodeSerializer(nested=True)
 
     class Meta:
-        model = WsrepTuning
+        model: type[Model] = WsrepTuning
         fields: tuple[str, ...] = (
             "id",
             "url",
@@ -490,7 +491,7 @@ class PostgresClusterSerializer(NetBoxModelSerializer):
     url: Any = serializers.HyperlinkedIdentityField(view_name="plugins-api:netbox_database-api:postgrescluster-detail")
 
     class Meta:
-        model = PostgresCluster
+        model: type[Model] = PostgresCluster
         fields: tuple[str, ...] = (
             "id",
             "url",
@@ -515,7 +516,7 @@ class PostgresClusterNodeSerializer(NetBoxModelSerializer):
     server: DatabaseServerSerializer = DatabaseServerSerializer(nested=True)
 
     class Meta:
-        model = PostgresClusterNode
+        model: type[Model] = PostgresClusterNode
         fields: tuple[str, ...] = (
             "id",
             "url",
@@ -539,7 +540,7 @@ class MariaDBReplicationSerializer(NetBoxModelSerializer):
     )
 
     class Meta:
-        model = MariaDBReplication
+        model: type[Model] = MariaDBReplication
         fields: tuple[str, ...] = (
             "id",
             "url",
@@ -570,7 +571,7 @@ class MariaDBReplicationNodeSerializer(NetBoxModelSerializer):
     server: DatabaseServerSerializer = DatabaseServerSerializer(nested=True)
 
     class Meta:
-        model = MariaDBReplicationNode
+        model: type[Model] = MariaDBReplicationNode
         fields: tuple[str, ...] = (
             "id",
             "url",

@@ -3,7 +3,7 @@ from typing import Any
 
 import django_filters
 from dcim.models import Device
-from django.db.models import Q, QuerySet
+from django.db.models import Model, Q, QuerySet
 from netbox.filtersets import NetBoxModelFilterSet
 from virtualization.models import VirtualMachine
 
@@ -83,7 +83,7 @@ class DatabaseServerFilterSet(NetBoxModelFilterSet):
     )
 
     class Meta:
-        model = DatabaseServer
+        model: type[Model] = DatabaseServer
         fields: tuple[str, ...] = (
             "id",
             "name",
@@ -106,7 +106,7 @@ class DatabaseServerFilterSet(NetBoxModelFilterSet):
 
 class MariaDBConfigFilterSet(_ServerFilterMixin):
     class Meta(_ServerFilterMixin.Meta):
-        model = MariaDBConfig
+        model: type[Model] = MariaDBConfig
         fields: tuple[str, ...] = (
             "id",
             "innodb_buffer_pool_size",
@@ -124,7 +124,7 @@ class MariaDBConfigFilterSet(_ServerFilterMixin):
 
 class PostgresConfigFilterSet(_ServerFilterMixin):
     class Meta(_ServerFilterMixin.Meta):
-        model = PostgresConfig
+        model: type[Model] = PostgresConfig
         fields: tuple[str, ...] = (
             "id",
             "shared_buffers",
@@ -146,7 +146,7 @@ class MongoDBConfigFilterSet(_ServerFilterMixin):
     storage_engine = django_filters.MultipleChoiceFilter(choices=MongoStorageEngineChoices)
 
     class Meta(_ServerFilterMixin.Meta):
-        model = MongoDBConfig
+        model: type[Model] = MongoDBConfig
         fields: tuple[str, ...] = ("id", "cache_size_gb", "repl_set_name", "bind_ip", "auth_enabled")
 
     def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
@@ -157,7 +157,7 @@ class RedisConfigFilterSet(_ServerFilterMixin):
     maxmemory_policy = django_filters.MultipleChoiceFilter(choices=RedisMaxmemoryPolicyChoices)
 
     class Meta(_ServerFilterMixin.Meta):
-        model = RedisConfig
+        model: type[Model] = RedisConfig
         fields: tuple[str, ...] = (
             "id",
             "maxmemory",
@@ -175,7 +175,7 @@ class MosquittoConfigFilterSet(_ServerFilterMixin):
     persistence = django_filters.MultipleChoiceFilter(choices=MosquittoPersistenceChoices)
 
     class Meta(_ServerFilterMixin.Meta):
-        model = MosquittoConfig
+        model: type[Model] = MosquittoConfig
         fields: tuple[str, ...] = (
             "id",
             "allow_anonymous",
@@ -190,7 +190,7 @@ class MosquittoConfigFilterSet(_ServerFilterMixin):
 
 class DatabaseFilterSet(_ServerFilterMixin):
     class Meta(_ServerFilterMixin.Meta):
-        model = Database
+        model: type[Model] = Database
         fields: tuple[str, ...] = ("id", "name", "owner", "charset", "collation")
 
     def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
@@ -199,7 +199,7 @@ class DatabaseFilterSet(_ServerFilterMixin):
 
 class DatabaseUserFilterSet(_ServerFilterMixin):
     class Meta(_ServerFilterMixin.Meta):
-        model = DatabaseUser
+        model: type[Model] = DatabaseUser
         fields: tuple[str, ...] = ("id", "username", "host_scope", "credential_ref")
 
     def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
@@ -217,7 +217,7 @@ class DatabaseGrantFilterSet(NetBoxModelFilterSet):
     )
 
     class Meta:
-        model = DatabaseGrant
+        model: type[Model] = DatabaseGrant
         fields: tuple[str, ...] = ("id", "privileges")
 
     def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
@@ -228,7 +228,7 @@ class DatabaseGrantFilterSet(NetBoxModelFilterSet):
 
 class PostgresPublicationFilterSet(_DatabaseFilterMixin):
     class Meta(_DatabaseFilterMixin.Meta):
-        model = PostgresPublication
+        model: type[Model] = PostgresPublication
         fields: tuple[str, ...] = ("id", "name", "all_tables")
 
     def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
@@ -237,7 +237,7 @@ class PostgresPublicationFilterSet(_DatabaseFilterMixin):
 
 class PostgresSubscriptionFilterSet(_DatabaseFilterMixin):
     class Meta(_DatabaseFilterMixin.Meta):
-        model = PostgresSubscription
+        model: type[Model] = PostgresSubscription
         fields: tuple[str, ...] = ("id", "name", "slot_name", "enabled", "create_slot")
 
     def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
@@ -248,7 +248,7 @@ class PostgresSubscriptionFilterSet(_DatabaseFilterMixin):
 
 class PostgresTablespaceFilterSet(_ServerFilterMixin):
     class Meta(_ServerFilterMixin.Meta):
-        model = PostgresTablespace
+        model: type[Model] = PostgresTablespace
         fields: tuple[str, ...] = ("id", "name", "location", "owner")
 
     def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
@@ -257,7 +257,7 @@ class PostgresTablespaceFilterSet(_ServerFilterMixin):
 
 class PostgresExtensionFilterSet(_DatabaseFilterMixin):
     class Meta(_DatabaseFilterMixin.Meta):
-        model = PostgresExtension
+        model: type[Model] = PostgresExtension
         fields: tuple[str, ...] = ("id", "name", "schema", "version")
 
     def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
@@ -268,7 +268,7 @@ class PostgresReplicationSlotFilterSet(_ServerFilterMixin):
     slot_type = django_filters.MultipleChoiceFilter(choices=PostgresSlotTypeChoices)
 
     class Meta(_ServerFilterMixin.Meta):
-        model = PostgresReplicationSlot
+        model: type[Model] = PostgresReplicationSlot
         fields: tuple[str, ...] = ("id", "name", "plugin", "temporary")
 
     def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
@@ -277,7 +277,7 @@ class PostgresReplicationSlotFilterSet(_ServerFilterMixin):
 
 class RedisAclUserFilterSet(_ServerFilterMixin):
     class Meta(_ServerFilterMixin.Meta):
-        model = RedisAclUser
+        model: type[Model] = RedisAclUser
         fields: tuple[str, ...] = ("id", "username", "enabled")
 
     def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
@@ -288,7 +288,7 @@ class GaleraClusterFilterSet(NetBoxModelFilterSet):
     sst_method = django_filters.MultipleChoiceFilter(choices=GaleraSSTMethodChoices)
 
     class Meta:
-        model = GaleraCluster
+        model: type[Model] = GaleraCluster
         fields: tuple[str, ...] = ("id", "name", "cluster_address")
 
     def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
@@ -301,7 +301,7 @@ class GaleraNodeFilterSet(_ServerFilterMixin):
     )
 
     class Meta(_ServerFilterMixin.Meta):
-        model = GaleraNode
+        model: type[Model] = GaleraNode
         fields: tuple[str, ...] = ("id", "node_address", "is_bootstrap", "segment")
 
     def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
@@ -316,7 +316,7 @@ class WsrepTuningFilterSet(NetBoxModelFilterSet):
     )
 
     class Meta:
-        model = WsrepTuning
+        model: type[Model] = WsrepTuning
         fields: tuple[str, ...] = ("id", "gcache_recover")
 
     def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
@@ -327,7 +327,7 @@ class PostgresClusterFilterSet(NetBoxModelFilterSet):
     ha_mode = django_filters.MultipleChoiceFilter(choices=PostgresHAModeChoices)
 
     class Meta:
-        model = PostgresCluster
+        model: type[Model] = PostgresCluster
         fields: tuple[str, ...] = ("id", "name", "dcs_reference", "synchronous")
 
     def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
@@ -341,7 +341,7 @@ class PostgresClusterNodeFilterSet(_ServerFilterMixin):
     role = django_filters.MultipleChoiceFilter(choices=PostgresRoleChoices)
 
     class Meta(_ServerFilterMixin.Meta):
-        model = PostgresClusterNode
+        model: type[Model] = PostgresClusterNode
         fields: tuple[str, ...] = ("id", "replication_slot", "is_synchronous_standby")
 
     def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:
@@ -355,7 +355,7 @@ class MariaDBReplicationFilterSet(NetBoxModelFilterSet):
     sync_mode = django_filters.MultipleChoiceFilter(choices=MariaDBReplicationSyncChoices)
 
     class Meta:
-        model = MariaDBReplication
+        model: type[Model] = MariaDBReplication
         fields: tuple[str, ...] = (
             "id",
             "name",
@@ -380,7 +380,7 @@ class MariaDBReplicationNodeFilterSet(_ServerFilterMixin):
     role = django_filters.MultipleChoiceFilter(choices=MariaDBReplicationRoleChoices)
 
     class Meta(_ServerFilterMixin.Meta):
-        model = MariaDBReplicationNode
+        model: type[Model] = MariaDBReplicationNode
         fields: tuple[str, ...] = ("id", "mariadb_server_id", "read_only")
 
     def search(self, queryset: QuerySet[Any], name: str, value: str) -> QuerySet[Any]:

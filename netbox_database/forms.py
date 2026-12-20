@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 from dcim.models import Device
 from django import forms
+from django.db.models import Model
 from netbox.forms import NetBoxModelFilterSetForm, NetBoxModelForm
 from utilities.forms.fields import (
     DynamicModelChoiceField,
@@ -60,7 +61,7 @@ class DatabaseServerForm(NetBoxModelForm):
     )
 
     class Meta:
-        model = DatabaseServer
+        model: type[Model] = DatabaseServer
         fields = (
             "name",
             "engine",
@@ -86,7 +87,7 @@ class MariaDBConfigForm(NetBoxModelForm):
     )
 
     class Meta:
-        model = MariaDBConfig
+        model: type[Model] = MariaDBConfig
         fields = (
             "server",
             "innodb_buffer_pool_size",
@@ -122,7 +123,7 @@ class PostgresConfigForm(NetBoxModelForm):
     )
 
     class Meta:
-        model = PostgresConfig
+        model: type[Model] = PostgresConfig
         fields = (
             "server",
             "shared_buffers",
@@ -147,7 +148,7 @@ class MongoDBConfigForm(NetBoxModelForm):
     )
 
     class Meta:
-        model = MongoDBConfig
+        model: type[Model] = MongoDBConfig
         fields = (
             "server",
             "storage_engine",
@@ -168,7 +169,7 @@ class RedisConfigForm(NetBoxModelForm):
     )
 
     class Meta:
-        model = RedisConfig
+        model: type[Model] = RedisConfig
         fields = (
             "server",
             "maxmemory",
@@ -190,7 +191,7 @@ class MosquittoConfigForm(NetBoxModelForm):
     )
 
     class Meta:
-        model = MosquittoConfig
+        model: type[Model] = MosquittoConfig
         fields = (
             "server",
             "persistence",
@@ -208,7 +209,7 @@ class DatabaseForm(NetBoxModelForm):
     fieldsets = (FieldSet("server", "name", "owner", "charset", "collation", name="Database"),)
 
     class Meta:
-        model = Database
+        model: type[Model] = Database
         fields = ("server", "name", "owner", "charset", "collation", "tags")
 
 
@@ -218,7 +219,7 @@ class DatabaseUserForm(NetBoxModelForm):
     fieldsets = (FieldSet("server", "username", "host_scope", "credential_ref", name="User"),)
 
     class Meta:
-        model = DatabaseUser
+        model: type[Model] = DatabaseUser
         fields = ("server", "username", "host_scope", "credential_ref", "tags")
 
 
@@ -229,7 +230,7 @@ class DatabaseGrantForm(NetBoxModelForm):
     fieldsets = (FieldSet("user", "database", "privileges", name="Grant"),)
 
     class Meta:
-        model = DatabaseGrant
+        model: type[Model] = DatabaseGrant
         fields = ("user", "database", "privileges", "tags")
 
 
@@ -247,7 +248,7 @@ class PostgresPublicationForm(NetBoxModelForm):
     )
 
     class Meta:
-        model = PostgresPublication
+        model: type[Model] = PostgresPublication
         fields = (
             "database",
             "name",
@@ -269,7 +270,7 @@ class PostgresSubscriptionForm(NetBoxModelForm):
     )
 
     class Meta:
-        model = PostgresSubscription
+        model: type[Model] = PostgresSubscription
         fields = (
             "database",
             "name",
@@ -287,7 +288,7 @@ class PostgresTablespaceForm(NetBoxModelForm):
     fieldsets = (FieldSet("server", "name", "location", "owner", name="Tablespace"),)
 
     class Meta:
-        model = PostgresTablespace
+        model: type[Model] = PostgresTablespace
         fields = ("server", "name", "location", "owner", "tags")
 
 
@@ -296,7 +297,7 @@ class PostgresExtensionForm(NetBoxModelForm):
     fieldsets = (FieldSet("database", "name", "schema", "version", name="Extension"),)
 
     class Meta:
-        model = PostgresExtension
+        model: type[Model] = PostgresExtension
         fields = ("database", "name", "schema", "version", "tags")
 
 
@@ -305,7 +306,7 @@ class PostgresReplicationSlotForm(NetBoxModelForm):
     fieldsets = (FieldSet("server", "name", "slot_type", "plugin", "temporary", name="Replication slot"),)
 
     class Meta:
-        model = PostgresReplicationSlot
+        model: type[Model] = PostgresReplicationSlot
         fields = ("server", "name", "slot_type", "plugin", "temporary", "tags")
 
 
@@ -317,7 +318,7 @@ class RedisAclUserForm(NetBoxModelForm):
     )
 
     class Meta:
-        model = RedisAclUser
+        model: type[Model] = RedisAclUser
         fields = (
             "server",
             "username",
@@ -334,7 +335,7 @@ class GaleraClusterForm(NetBoxModelForm):
     fieldsets = (FieldSet("name", "sst_method", "cluster_address", name="Galera cluster"),)
 
     class Meta:
-        model = GaleraCluster
+        model: type[Model] = GaleraCluster
         fields = ("name", "sst_method", "cluster_address", "tags")
 
 
@@ -345,7 +346,7 @@ class GaleraNodeForm(NetBoxModelForm):
     fieldsets = (FieldSet("cluster", "server", "node_address", "is_bootstrap", "segment", name="Galera node"),)
 
     class Meta:
-        model = GaleraNode
+        model: type[Model] = GaleraNode
         fields = ("cluster", "server", "node_address", "is_bootstrap", "segment", "tags")
 
 
@@ -358,7 +359,7 @@ class WsrepTuningForm(NetBoxModelForm):
     )
 
     class Meta:
-        model = WsrepTuning
+        model: type[Model] = WsrepTuning
         fields = (
             "node",
             "slave_threads",
@@ -378,7 +379,7 @@ class PostgresClusterForm(NetBoxModelForm):
     fieldsets = (FieldSet("name", "ha_mode", "dcs_reference", "synchronous", name="Postgres cluster"),)
 
     class Meta:
-        model = PostgresCluster
+        model: type[Model] = PostgresCluster
         fields = ("name", "ha_mode", "dcs_reference", "synchronous", "tags")
 
 
@@ -398,7 +399,7 @@ class PostgresClusterNodeForm(NetBoxModelForm):
     )
 
     class Meta:
-        model = PostgresClusterNode
+        model: type[Model] = PostgresClusterNode
         fields = ("cluster", "server", "role", "replication_slot", "is_synchronous_standby", "tags")
 
 
@@ -420,7 +421,7 @@ class MariaDBReplicationForm(NetBoxModelForm):
     )
 
     class Meta:
-        model = MariaDBReplication
+        model: type[Model] = MariaDBReplication
         fields = (
             "name",
             "topology",
@@ -452,7 +453,7 @@ class MariaDBReplicationNodeForm(NetBoxModelForm):
     )
 
     class Meta:
-        model = MariaDBReplicationNode
+        model: type[Model] = MariaDBReplicationNode
         fields = ("replication", "server", "mariadb_server_id", "role", "read_only", "tags")
 
 
