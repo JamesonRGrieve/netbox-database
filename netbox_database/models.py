@@ -88,6 +88,7 @@ class DatabaseServer(NetBoxModel):
         blank=True,
         related_name="database_servers",
     )
+    service_instance_id: int | None
     service_instance: models.ForeignKey[Any | None] = models.ForeignKey(
         "netbox_services.ServiceInstance",
         on_delete=models.SET_NULL,
@@ -405,6 +406,7 @@ class DatabaseGrant(NetBoxModel):
     """A privilege grant of one user on one database. ``privileges`` is the engine-native grant
     string (e.g. ``ALL``, ``SELECT,INSERT``, ``ALL PRIVILEGES``)."""
 
+    user_id: int
     user: models.ForeignKey[DatabaseUser] = models.ForeignKey(
         DatabaseUser, on_delete=models.CASCADE, related_name="grants"
     )
@@ -688,6 +690,7 @@ class GaleraNode(NetBoxModel):
     (:meth:`clean`). ``is_bootstrap`` marks the node that starts the cluster; ``segment`` groups
     nodes for WAN-optimized replication."""
 
+    cluster_id: int
     cluster: models.ForeignKey[GaleraCluster] = models.ForeignKey(
         GaleraCluster, on_delete=models.CASCADE, related_name="nodes"
     )
@@ -796,6 +799,7 @@ class PostgresClusterNode(NetBoxModel):
     (:meth:`clean`). ``role`` is the replication role; ``replication_slot`` names the slot the
     primary keeps for this standby; ``is_synchronous_standby`` marks a member of the sync set."""
 
+    cluster_id: int
     cluster: models.ForeignKey[PostgresCluster] = models.ForeignKey(
         PostgresCluster, on_delete=models.CASCADE, related_name="nodes"
     )

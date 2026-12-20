@@ -5,7 +5,7 @@ from . import views
 
 app_name = "netbox_database"
 
-router = NetBoxRouter()
+router: NetBoxRouter = NetBoxRouter()
 router.register("servers", views.DatabaseServerViewSet)
 router.register("mariadb-configs", views.MariaDBConfigViewSet)
 router.register("postgres-configs", views.PostgresConfigViewSet)

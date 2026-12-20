@@ -35,13 +35,13 @@ NO_ITEMS = (None, "", list[str]())
 
 
 class DatabaseServerTable(NetBoxTable):
-    name = tables.Column(linkify=True)
-    engine = columns.ChoiceFieldColumn()
-    device = tables.Column(linkify=True)
-    virtual_machine = tables.Column(linkify=True)
-    service_instance = tables.Column(linkify=True)
-    on_zfs = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_database:databaseserver_list")
+    name: tables.Column = tables.Column(linkify=True)
+    engine: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
+    device: tables.Column = tables.Column(linkify=True)
+    virtual_machine: tables.Column = tables.Column(linkify=True)
+    service_instance: tables.Column = tables.Column(linkify=True)
+    on_zfs: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_database:databaseserver_list")
 
     class Meta(NetBoxTable.Meta):
         model: type[Model] = DatabaseServer
@@ -66,9 +66,9 @@ class DatabaseServerTable(NetBoxTable):
 
 
 class MariaDBConfigTable(NetBoxTable):
-    server = tables.Column(linkify=True)
-    innodb_doublewrite = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_database:mariadbconfig_list")
+    server: tables.Column = tables.Column(linkify=True)
+    innodb_doublewrite: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_database:mariadbconfig_list")
 
     class Meta(NetBoxTable.Meta):
         model: type[Model] = MariaDBConfig
@@ -96,10 +96,10 @@ class MariaDBConfigTable(NetBoxTable):
 
 
 class PostgresConfigTable(NetBoxTable):
-    server = tables.Column(linkify=True)
-    wal_init_zero = columns.BooleanColumn()
-    wal_recycle = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_database:postgresconfig_list")
+    server: tables.Column = tables.Column(linkify=True)
+    wal_init_zero: columns.BooleanColumn = columns.BooleanColumn()
+    wal_recycle: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_database:postgresconfig_list")
 
     class Meta(NetBoxTable.Meta):
         model: type[Model] = PostgresConfig
@@ -129,10 +129,10 @@ class PostgresConfigTable(NetBoxTable):
 
 
 class MongoDBConfigTable(NetBoxTable):
-    server = tables.Column(linkify=True)
-    storage_engine = columns.ChoiceFieldColumn()
-    auth_enabled = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_database:mongodbconfig_list")
+    server: tables.Column = tables.Column(linkify=True)
+    storage_engine: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
+    auth_enabled: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_database:mongodbconfig_list")
 
     class Meta(NetBoxTable.Meta):
         model: type[Model] = MongoDBConfig
@@ -153,10 +153,10 @@ class MongoDBConfigTable(NetBoxTable):
 
 
 class RedisConfigTable(NetBoxTable):
-    server = tables.Column(linkify=True)
-    maxmemory_policy = columns.ChoiceFieldColumn()
-    appendonly = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_database:redisconfig_list")
+    server: tables.Column = tables.Column(linkify=True)
+    maxmemory_policy: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
+    appendonly: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_database:redisconfig_list")
 
     class Meta(NetBoxTable.Meta):
         model: type[Model] = RedisConfig
@@ -178,11 +178,11 @@ class RedisConfigTable(NetBoxTable):
 
 
 class MosquittoConfigTable(NetBoxTable):
-    server = tables.Column(linkify=True)
-    persistence = columns.ChoiceFieldColumn()
-    allow_anonymous = columns.BooleanColumn()
-    tls_enabled = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_database:mosquittoconfig_list")
+    server: tables.Column = tables.Column(linkify=True)
+    persistence: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
+    allow_anonymous: columns.BooleanColumn = columns.BooleanColumn()
+    tls_enabled: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_database:mosquittoconfig_list")
 
     class Meta(NetBoxTable.Meta):
         model: type[Model] = MosquittoConfig
@@ -203,9 +203,9 @@ class MosquittoConfigTable(NetBoxTable):
 
 
 class DatabaseTable(NetBoxTable):
-    server = tables.Column(linkify=True)
-    name = tables.Column(linkify=True)
-    tags = columns.TagColumn(url_name="plugins:netbox_database:database_list")
+    server: tables.Column = tables.Column(linkify=True)
+    name: tables.Column = tables.Column(linkify=True)
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_database:database_list")
 
     class Meta(NetBoxTable.Meta):
         model: type[Model] = Database
@@ -225,9 +225,9 @@ class DatabaseTable(NetBoxTable):
 
 
 class DatabaseUserTable(NetBoxTable):
-    server = tables.Column(linkify=True)
-    username = tables.Column(linkify=True)
-    tags = columns.TagColumn(url_name="plugins:netbox_database:databaseuser_list")
+    server: tables.Column = tables.Column(linkify=True)
+    username: tables.Column = tables.Column(linkify=True)
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_database:databaseuser_list")
 
     class Meta(NetBoxTable.Meta):
         model: type[Model] = DatabaseUser
@@ -246,9 +246,9 @@ class DatabaseUserTable(NetBoxTable):
 
 
 class DatabaseGrantTable(NetBoxTable):
-    user = tables.Column(linkify=True)
-    database = tables.Column(linkify=True)
-    tags = columns.TagColumn(url_name="plugins:netbox_database:databasegrant_list")
+    user: tables.Column = tables.Column(linkify=True)
+    database: tables.Column = tables.Column(linkify=True)
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_database:databasegrant_list")
 
     class Meta(NetBoxTable.Meta):
         model: type[Model] = DatabaseGrant
@@ -266,11 +266,11 @@ class DatabaseGrantTable(NetBoxTable):
 
 
 class PostgresPublicationTable(NetBoxTable):
-    database = tables.Column(linkify=True)
-    name = tables.Column(linkify=True)
-    all_tables = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_database:postgrespublication_list")
-    tables = columns.ArrayColumn(empty_values=NO_ITEMS)
+    database: tables.Column = tables.Column(linkify=True)
+    name: tables.Column = tables.Column(linkify=True)
+    all_tables: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_database:postgrespublication_list")
+    tables: columns.ArrayColumn = columns.ArrayColumn(empty_values=NO_ITEMS)
 
     class Meta(NetBoxTable.Meta):
         model: type[Model] = PostgresPublication
@@ -293,11 +293,11 @@ class PostgresPublicationTable(NetBoxTable):
 
 
 class PostgresSubscriptionTable(NetBoxTable):
-    database = tables.Column(linkify=True)
-    name = tables.Column(linkify=True)
-    enabled = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_database:postgressubscription_list")
-    publications = columns.ArrayColumn(empty_values=NO_ITEMS)
+    database: tables.Column = tables.Column(linkify=True)
+    name: tables.Column = tables.Column(linkify=True)
+    enabled: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_database:postgressubscription_list")
+    publications: columns.ArrayColumn = columns.ArrayColumn(empty_values=NO_ITEMS)
 
     class Meta(NetBoxTable.Meta):
         model: type[Model] = PostgresSubscription
@@ -319,9 +319,9 @@ class PostgresSubscriptionTable(NetBoxTable):
 
 
 class PostgresTablespaceTable(NetBoxTable):
-    server = tables.Column(linkify=True)
-    name = tables.Column(linkify=True)
-    tags = columns.TagColumn(url_name="plugins:netbox_database:postgrestablespace_list")
+    server: tables.Column = tables.Column(linkify=True)
+    name: tables.Column = tables.Column(linkify=True)
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_database:postgrestablespace_list")
 
     class Meta(NetBoxTable.Meta):
         model: type[Model] = PostgresTablespace
@@ -340,9 +340,9 @@ class PostgresTablespaceTable(NetBoxTable):
 
 
 class PostgresExtensionTable(NetBoxTable):
-    database = tables.Column(linkify=True)
-    name = tables.Column(linkify=True)
-    tags = columns.TagColumn(url_name="plugins:netbox_database:postgresextension_list")
+    database: tables.Column = tables.Column(linkify=True)
+    name: tables.Column = tables.Column(linkify=True)
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_database:postgresextension_list")
 
     class Meta(NetBoxTable.Meta):
         model: type[Model] = PostgresExtension
@@ -361,11 +361,11 @@ class PostgresExtensionTable(NetBoxTable):
 
 
 class PostgresReplicationSlotTable(NetBoxTable):
-    server = tables.Column(linkify=True)
-    name = tables.Column(linkify=True)
-    slot_type = columns.ChoiceFieldColumn()
-    temporary = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_database:postgresreplicationslot_list")
+    server: tables.Column = tables.Column(linkify=True)
+    name: tables.Column = tables.Column(linkify=True)
+    slot_type: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
+    temporary: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_database:postgresreplicationslot_list")
 
     class Meta(NetBoxTable.Meta):
         model: type[Model] = PostgresReplicationSlot
@@ -385,13 +385,13 @@ class PostgresReplicationSlotTable(NetBoxTable):
 
 
 class RedisAclUserTable(NetBoxTable):
-    server = tables.Column(linkify=True)
-    username = tables.Column(linkify=True)
-    enabled = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_database:redisacluser_list")
-    key_patterns = columns.ArrayColumn(empty_values=NO_ITEMS)
-    channel_patterns = columns.ArrayColumn(empty_values=NO_ITEMS)
-    commands = columns.ArrayColumn(empty_values=NO_ITEMS)
+    server: tables.Column = tables.Column(linkify=True)
+    username: tables.Column = tables.Column(linkify=True)
+    enabled: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_database:redisacluser_list")
+    key_patterns: columns.ArrayColumn = columns.ArrayColumn(empty_values=NO_ITEMS)
+    channel_patterns: columns.ArrayColumn = columns.ArrayColumn(empty_values=NO_ITEMS)
+    commands: columns.ArrayColumn = columns.ArrayColumn(empty_values=NO_ITEMS)
 
     class Meta(NetBoxTable.Meta):
         model: type[Model] = RedisAclUser
@@ -413,9 +413,9 @@ class RedisAclUserTable(NetBoxTable):
 
 
 class GaleraClusterTable(NetBoxTable):
-    name = tables.Column(linkify=True)
-    sst_method = columns.ChoiceFieldColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_database:galeracluster_list")
+    name: tables.Column = tables.Column(linkify=True)
+    sst_method: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_database:galeracluster_list")
 
     class Meta(NetBoxTable.Meta):
         model: type[Model] = GaleraCluster
@@ -433,10 +433,10 @@ class GaleraClusterTable(NetBoxTable):
 
 
 class GaleraNodeTable(NetBoxTable):
-    cluster = tables.Column(linkify=True)
-    server = tables.Column(linkify=True)
-    is_bootstrap = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_database:galeranode_list")
+    cluster: tables.Column = tables.Column(linkify=True)
+    server: tables.Column = tables.Column(linkify=True)
+    is_bootstrap: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_database:galeranode_list")
 
     class Meta(NetBoxTable.Meta):
         model: type[Model] = GaleraNode
@@ -456,9 +456,9 @@ class GaleraNodeTable(NetBoxTable):
 
 
 class WsrepTuningTable(NetBoxTable):
-    node = tables.Column(linkify=True)
-    gcache_recover = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_database:wsreptuning_list")
+    node: tables.Column = tables.Column(linkify=True)
+    gcache_recover: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_database:wsreptuning_list")
 
     class Meta(NetBoxTable.Meta):
         model: type[Model] = WsrepTuning
@@ -489,10 +489,10 @@ class WsrepTuningTable(NetBoxTable):
 
 
 class PostgresClusterTable(NetBoxTable):
-    name = tables.Column(linkify=True)
-    ha_mode = columns.ChoiceFieldColumn()
-    synchronous = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_database:postgrescluster_list")
+    name: tables.Column = tables.Column(linkify=True)
+    ha_mode: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
+    synchronous: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_database:postgrescluster_list")
 
     class Meta(NetBoxTable.Meta):
         model: type[Model] = PostgresCluster
@@ -511,11 +511,11 @@ class PostgresClusterTable(NetBoxTable):
 
 
 class PostgresClusterNodeTable(NetBoxTable):
-    cluster = tables.Column(linkify=True)
-    server = tables.Column(linkify=True)
-    role = columns.ChoiceFieldColumn()
-    is_synchronous_standby = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_database:postgresclusternode_list")
+    cluster: tables.Column = tables.Column(linkify=True)
+    server: tables.Column = tables.Column(linkify=True)
+    role: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
+    is_synchronous_standby: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_database:postgresclusternode_list")
 
     class Meta(NetBoxTable.Meta):
         model: type[Model] = PostgresClusterNode
@@ -535,14 +535,14 @@ class PostgresClusterNodeTable(NetBoxTable):
 
 
 class MariaDBReplicationTable(NetBoxTable):
-    name = tables.Column(linkify=True)
-    topology = columns.ChoiceFieldColumn()
-    sync_mode = columns.ChoiceFieldColumn()
-    gtid = columns.BooleanColumn()
-    ssl = columns.BooleanColumn()
-    seeded = columns.BooleanColumn()
-    fleet_managed = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_database:mariadbreplication_list")
+    name: tables.Column = tables.Column(linkify=True)
+    topology: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
+    sync_mode: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
+    gtid: columns.BooleanColumn = columns.BooleanColumn()
+    ssl: columns.BooleanColumn = columns.BooleanColumn()
+    seeded: columns.BooleanColumn = columns.BooleanColumn()
+    fleet_managed: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_database:mariadbreplication_list")
 
     class Meta(NetBoxTable.Meta):
         model: type[Model] = MariaDBReplication
@@ -574,11 +574,11 @@ class MariaDBReplicationTable(NetBoxTable):
 
 
 class MariaDBReplicationNodeTable(NetBoxTable):
-    replication = tables.Column(linkify=True)
-    server = tables.Column(linkify=True)
-    role = columns.ChoiceFieldColumn()
-    read_only = columns.BooleanColumn()
-    tags = columns.TagColumn(url_name="plugins:netbox_database:mariadbreplicationnode_list")
+    replication: tables.Column = tables.Column(linkify=True)
+    server: tables.Column = tables.Column(linkify=True)
+    role: columns.ChoiceFieldColumn = columns.ChoiceFieldColumn()
+    read_only: columns.BooleanColumn = columns.BooleanColumn()
+    tags: columns.TagColumn = columns.TagColumn(url_name="plugins:netbox_database:mariadbreplicationnode_list")
 
     class Meta(NetBoxTable.Meta):
         model: type[Model] = MariaDBReplicationNode

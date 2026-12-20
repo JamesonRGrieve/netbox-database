@@ -50,10 +50,10 @@ from .models import (
 
 
 class _ServerFilterMixin(NetBoxModelFilterSet):
-    server_id = django_filters.ModelMultipleChoiceFilter(
+    server_id: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="server", queryset=DatabaseServer.objects.all(), label="Server (ID)"
     )
-    server = django_filters.ModelMultipleChoiceFilter(
+    server: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="server__name",
         to_field_name="name",
         queryset=DatabaseServer.objects.all(),
@@ -65,7 +65,7 @@ class _ServerFilterMixin(NetBoxModelFilterSet):
 
 
 class _DatabaseFilterMixin(NetBoxModelFilterSet):
-    database_id = django_filters.ModelMultipleChoiceFilter(
+    database_id: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="database", queryset=Database.objects.all(), label="Database (ID)"
     )
 
@@ -74,11 +74,11 @@ class _DatabaseFilterMixin(NetBoxModelFilterSet):
 
 
 class DatabaseServerFilterSet(NetBoxModelFilterSet):
-    engine = django_filters.MultipleChoiceFilter(choices=DatabaseEngineChoices)
-    device_id = django_filters.ModelMultipleChoiceFilter(
+    engine: django_filters.MultipleChoiceFilter = django_filters.MultipleChoiceFilter(choices=DatabaseEngineChoices)
+    device_id: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="device", queryset=Device.objects.all(), label="Device (ID)"
     )
-    virtual_machine_id = django_filters.ModelMultipleChoiceFilter(
+    virtual_machine_id: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="virtual_machine", queryset=VirtualMachine.objects.all(), label="VM (ID)"
     )
 
@@ -143,7 +143,9 @@ class PostgresConfigFilterSet(_ServerFilterMixin):
 
 
 class MongoDBConfigFilterSet(_ServerFilterMixin):
-    storage_engine = django_filters.MultipleChoiceFilter(choices=MongoStorageEngineChoices)
+    storage_engine: django_filters.MultipleChoiceFilter = django_filters.MultipleChoiceFilter(
+        choices=MongoStorageEngineChoices
+    )
 
     class Meta(_ServerFilterMixin.Meta):
         model: type[Model] = MongoDBConfig
@@ -154,7 +156,9 @@ class MongoDBConfigFilterSet(_ServerFilterMixin):
 
 
 class RedisConfigFilterSet(_ServerFilterMixin):
-    maxmemory_policy = django_filters.MultipleChoiceFilter(choices=RedisMaxmemoryPolicyChoices)
+    maxmemory_policy: django_filters.MultipleChoiceFilter = django_filters.MultipleChoiceFilter(
+        choices=RedisMaxmemoryPolicyChoices
+    )
 
     class Meta(_ServerFilterMixin.Meta):
         model: type[Model] = RedisConfig
@@ -172,7 +176,9 @@ class RedisConfigFilterSet(_ServerFilterMixin):
 
 
 class MosquittoConfigFilterSet(_ServerFilterMixin):
-    persistence = django_filters.MultipleChoiceFilter(choices=MosquittoPersistenceChoices)
+    persistence: django_filters.MultipleChoiceFilter = django_filters.MultipleChoiceFilter(
+        choices=MosquittoPersistenceChoices
+    )
 
     class Meta(_ServerFilterMixin.Meta):
         model: type[Model] = MosquittoConfig
@@ -209,10 +215,10 @@ class DatabaseUserFilterSet(_ServerFilterMixin):
 
 
 class DatabaseGrantFilterSet(NetBoxModelFilterSet):
-    user_id = django_filters.ModelMultipleChoiceFilter(
+    user_id: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="user", queryset=DatabaseUser.objects.all(), label="User (ID)"
     )
-    database_id = django_filters.ModelMultipleChoiceFilter(
+    database_id: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="database", queryset=Database.objects.all(), label="Database (ID)"
     )
 
@@ -265,7 +271,9 @@ class PostgresExtensionFilterSet(_DatabaseFilterMixin):
 
 
 class PostgresReplicationSlotFilterSet(_ServerFilterMixin):
-    slot_type = django_filters.MultipleChoiceFilter(choices=PostgresSlotTypeChoices)
+    slot_type: django_filters.MultipleChoiceFilter = django_filters.MultipleChoiceFilter(
+        choices=PostgresSlotTypeChoices
+    )
 
     class Meta(_ServerFilterMixin.Meta):
         model: type[Model] = PostgresReplicationSlot
@@ -285,7 +293,9 @@ class RedisAclUserFilterSet(_ServerFilterMixin):
 
 
 class GaleraClusterFilterSet(NetBoxModelFilterSet):
-    sst_method = django_filters.MultipleChoiceFilter(choices=GaleraSSTMethodChoices)
+    sst_method: django_filters.MultipleChoiceFilter = django_filters.MultipleChoiceFilter(
+        choices=GaleraSSTMethodChoices
+    )
 
     class Meta:
         model: type[Model] = GaleraCluster
@@ -296,7 +306,7 @@ class GaleraClusterFilterSet(NetBoxModelFilterSet):
 
 
 class GaleraNodeFilterSet(_ServerFilterMixin):
-    cluster_id = django_filters.ModelMultipleChoiceFilter(
+    cluster_id: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="cluster", queryset=GaleraCluster.objects.all(), label="Cluster (ID)"
     )
 
@@ -311,7 +321,7 @@ class GaleraNodeFilterSet(_ServerFilterMixin):
 
 
 class WsrepTuningFilterSet(NetBoxModelFilterSet):
-    node_id = django_filters.ModelMultipleChoiceFilter(
+    node_id: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="node", queryset=GaleraNode.objects.all(), label="Galera Node (ID)"
     )
 
@@ -324,7 +334,7 @@ class WsrepTuningFilterSet(NetBoxModelFilterSet):
 
 
 class PostgresClusterFilterSet(NetBoxModelFilterSet):
-    ha_mode = django_filters.MultipleChoiceFilter(choices=PostgresHAModeChoices)
+    ha_mode: django_filters.MultipleChoiceFilter = django_filters.MultipleChoiceFilter(choices=PostgresHAModeChoices)
 
     class Meta:
         model: type[Model] = PostgresCluster
@@ -335,10 +345,10 @@ class PostgresClusterFilterSet(NetBoxModelFilterSet):
 
 
 class PostgresClusterNodeFilterSet(_ServerFilterMixin):
-    cluster_id = django_filters.ModelMultipleChoiceFilter(
+    cluster_id: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="cluster", queryset=PostgresCluster.objects.all(), label="Cluster (ID)"
     )
-    role = django_filters.MultipleChoiceFilter(choices=PostgresRoleChoices)
+    role: django_filters.MultipleChoiceFilter = django_filters.MultipleChoiceFilter(choices=PostgresRoleChoices)
 
     class Meta(_ServerFilterMixin.Meta):
         model: type[Model] = PostgresClusterNode
@@ -351,8 +361,12 @@ class PostgresClusterNodeFilterSet(_ServerFilterMixin):
 
 
 class MariaDBReplicationFilterSet(NetBoxModelFilterSet):
-    topology = django_filters.MultipleChoiceFilter(choices=MariaDBReplicationTopologyChoices)
-    sync_mode = django_filters.MultipleChoiceFilter(choices=MariaDBReplicationSyncChoices)
+    topology: django_filters.MultipleChoiceFilter = django_filters.MultipleChoiceFilter(
+        choices=MariaDBReplicationTopologyChoices
+    )
+    sync_mode: django_filters.MultipleChoiceFilter = django_filters.MultipleChoiceFilter(
+        choices=MariaDBReplicationSyncChoices
+    )
 
     class Meta:
         model: type[Model] = MariaDBReplication
@@ -372,12 +386,14 @@ class MariaDBReplicationFilterSet(NetBoxModelFilterSet):
 
 
 class MariaDBReplicationNodeFilterSet(_ServerFilterMixin):
-    replication_id = django_filters.ModelMultipleChoiceFilter(
+    replication_id: django_filters.ModelMultipleChoiceFilter = django_filters.ModelMultipleChoiceFilter(
         field_name="replication",
         queryset=MariaDBReplication.objects.all(),
         label="Replication (ID)",
     )
-    role = django_filters.MultipleChoiceFilter(choices=MariaDBReplicationRoleChoices)
+    role: django_filters.MultipleChoiceFilter = django_filters.MultipleChoiceFilter(
+        choices=MariaDBReplicationRoleChoices
+    )
 
     class Meta(_ServerFilterMixin.Meta):
         model: type[Model] = MariaDBReplicationNode
