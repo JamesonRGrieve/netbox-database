@@ -61,6 +61,7 @@ class DatabaseServer(NetBoxModel):
     listen_address = models.CharField(max_length=255, default="0.0.0.0", help_text="Bind address / listen_addresses.")
     data_dir = models.CharField(max_length=255, blank=True, help_text="On-disk data directory.")
     on_zfs = models.BooleanField(default=False, help_text="Data dir is ZFS-backed (drives the COW-aware config knobs).")
+    device_id: int | None
     device = models.ForeignKey(
         "dcim.Device",
         on_delete=models.CASCADE,
@@ -68,6 +69,7 @@ class DatabaseServer(NetBoxModel):
         blank=True,
         related_name="database_servers",
     )
+    virtual_machine_id: int | None
     virtual_machine = models.ForeignKey(
         "virtualization.VirtualMachine",
         on_delete=models.CASCADE,
@@ -114,6 +116,7 @@ class MariaDBConfig(NetBoxModel):
     nullable: NULL = let the engine default apply, a value = explicit override. The ZFS-only knobs
     (``innodb_doublewrite``, ``innodb_flush_method``) are emitted only when the server is on ZFS."""
 
+    server_id: int
     server = models.OneToOneField(DatabaseServer, on_delete=models.CASCADE, related_name="mariadb_config")
     innodb_buffer_pool_size = models.CharField(
         max_length=32, null=True, blank=True, help_text="e.g. 128M, 4G (NULL = engine default)."
@@ -151,6 +154,7 @@ class PostgresConfig(NetBoxModel):
     off) are emitted only when the server is on ZFS; ``password_encryption`` defaults to
     ``scram-sha-256`` to match the pg_hba policy."""
 
+    server_id: int
     server = models.OneToOneField(DatabaseServer, on_delete=models.CASCADE, related_name="postgres_config")
     shared_buffers = models.CharField(max_length=32, null=True, blank=True)
     effective_cache_size = models.CharField(max_length=32, null=True, blank=True)
@@ -182,6 +186,7 @@ class MongoDBConfig(NetBoxModel):
     "let the engine default apply" when NULL. ``clean()`` gates the server to the ``mongodb`` engine.
     ``repl_set_name`` names the replica set (blank = standalone)."""
 
+    server_id: int
     server = models.OneToOneField(DatabaseServer, on_delete=models.CASCADE, related_name="mongodb_config")
     storage_engine = models.CharField(
         max_length=16,
@@ -223,6 +228,7 @@ class RedisConfig(NetBoxModel):
     server to the ``redis``/``valkey`` engines. ``requirepass_ref`` is an OpenBao PATH — never the
     password value (the netbox-services secret-ref convention)."""
 
+    server_id: int
     server = models.OneToOneField(DatabaseServer, on_delete=models.CASCADE, related_name="redis_config")
     maxmemory = models.CharField(max_length=32, blank=True, help_text="maxmemory cap (e.g. 512mb); blank = no limit.")
     maxmemory_policy = models.CharField(
@@ -262,6 +268,7 @@ class MosquittoConfig(NetBoxModel):
     PATH — never the password-file contents. ``max_connections`` of ``-1`` = unlimited (broker
     default)."""
 
+    server_id: int
     server = models.OneToOneField(DatabaseServer, on_delete=models.CASCADE, related_name="mosquitto_config")
     persistence = models.CharField(
         max_length=16, choices=MosquittoPersistenceChoices, default=MosquittoPersistenceChoices.FILE
@@ -299,6 +306,7 @@ class Database(NetBoxModel):
     composed cyrilgdn/postgresql or petoju/mysql community provider); table schema is NOT modeled
     here — apps own that."""
 
+    server_id: int
     server = models.ForeignKey(DatabaseServer, on_delete=models.CASCADE, related_name="databases")
     name = models.CharField(max_length=100)
     owner = models.CharField(max_length=100, blank=True, help_text="Owning role/user (blank = default).")
@@ -323,6 +331,7 @@ class DatabaseUser(NetBoxModel):
     """A login role on a server. ``host_scope`` is the MySQL host part (``%`` = any); Postgres
     ignores it. ``credential_ref`` is an OpenBao PATH — never the password value."""
 
+    server_id: int
     server = models.ForeignKey(DatabaseServer, on_delete=models.CASCADE, related_name="users")
     username = models.CharField(max_length=100)
     host_scope = models.CharField(
@@ -354,6 +363,7 @@ class DatabaseGrant(NetBoxModel):
     string (e.g. ``ALL``, ``SELECT,INSERT``, ``ALL PRIVILEGES``)."""
 
     user = models.ForeignKey(DatabaseUser, on_delete=models.CASCADE, related_name="grants")
+    database_id: int
     database = models.ForeignKey(Database, on_delete=models.CASCADE, related_name="grants")
     privileges = models.CharField(max_length=255, help_text="Engine-native grant string (e.g. ALL).")
 
@@ -390,6 +400,7 @@ def _validate_openbao_ref(value: str, field_name: str) -> None:
 class PostgresPublication(NetBoxModel):
     """A logical-replication publication in one PostgreSQL database."""
 
+    database_id: int
     database = models.ForeignKey(Database, on_delete=models.CASCADE, related_name="publications")
     name = models.CharField(max_length=100)
     all_tables = models.BooleanField(default=False)
@@ -425,6 +436,7 @@ class PostgresPublication(NetBoxModel):
 class PostgresSubscription(NetBoxModel):
     """A logical-replication subscription. The connection string stays in OpenBao."""
 
+    database_id: int
     database = models.ForeignKey(Database, on_delete=models.CASCADE, related_name="subscriptions")
     name = models.CharField(max_length=100)
     connection_ref = models.CharField(max_length=255, help_text="OpenBao path for the publisher conninfo.")
@@ -458,6 +470,7 @@ class PostgresSubscription(NetBoxModel):
 class PostgresTablespace(NetBoxModel):
     """A PostgreSQL tablespace owned by one server."""
 
+    server_id: int
     server = models.ForeignKey(DatabaseServer, on_delete=models.CASCADE, related_name="tablespaces")
     name = models.CharField(max_length=100)
     location = models.CharField(max_length=255)
@@ -484,6 +497,7 @@ class PostgresTablespace(NetBoxModel):
 class PostgresExtension(NetBoxModel):
     """An extension installed in one PostgreSQL database."""
 
+    database_id: int
     database = models.ForeignKey(Database, on_delete=models.CASCADE, related_name="postgres_extensions")
     name = models.CharField(max_length=100)
     schema = models.CharField(max_length=100, blank=True)
@@ -512,6 +526,7 @@ class PostgresExtension(NetBoxModel):
 class PostgresReplicationSlot(NetBoxModel):
     """A standalone physical or logical PostgreSQL replication slot."""
 
+    server_id: int
     server = models.ForeignKey(DatabaseServer, on_delete=models.CASCADE, related_name="replication_slots")
     name = models.CharField(max_length=100)
     slot_type = models.CharField(max_length=16, choices=PostgresSlotTypeChoices)
@@ -546,6 +561,7 @@ class PostgresReplicationSlot(NetBoxModel):
 class RedisAclUser(NetBoxModel):
     """A Redis/Valkey ACL user. Credential material stays in OpenBao."""
 
+    server_id: int
     server = models.ForeignKey(DatabaseServer, on_delete=models.CASCADE, related_name="redis_acl_users")
     username = models.CharField(max_length=100)
     enabled = models.BooleanField(default=True)
@@ -610,6 +626,7 @@ class GaleraNode(NetBoxModel):
     nodes for WAN-optimized replication."""
 
     cluster = models.ForeignKey(GaleraCluster, on_delete=models.CASCADE, related_name="nodes")
+    server_id: int
     server = models.OneToOneField(DatabaseServer, on_delete=models.CASCADE, related_name="galera_node")
     node_address = models.CharField(max_length=255, help_text="wsrep_node_address for this member.")
     is_bootstrap = models.BooleanField(default=False)
@@ -686,6 +703,7 @@ class PostgresClusterNode(NetBoxModel):
     primary keeps for this standby; ``is_synchronous_standby`` marks a member of the sync set."""
 
     cluster = models.ForeignKey(PostgresCluster, on_delete=models.CASCADE, related_name="nodes")
+    server_id: int
     server = models.OneToOneField(DatabaseServer, on_delete=models.CASCADE, related_name="postgres_cluster_node")
     role = models.CharField(max_length=16, choices=PostgresRoleChoices)
     replication_slot = models.CharField(max_length=100, blank=True)
@@ -776,6 +794,7 @@ class MariaDBReplicationNode(NetBoxModel):
     master-master node); ``read_only`` marks a replica that rejects direct client writes."""
 
     replication = models.ForeignKey(MariaDBReplication, on_delete=models.CASCADE, related_name="nodes")
+    server_id: int
     server = models.OneToOneField(DatabaseServer, on_delete=models.CASCADE, related_name="mariadb_replication_node")
     mariadb_server_id = models.PositiveIntegerField(help_text="MariaDB server_id (unique within the group).")
     role = models.CharField(max_length=16, choices=MariaDBReplicationRoleChoices)

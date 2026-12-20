@@ -105,7 +105,7 @@ class DatabaseServerFilterSet(NetBoxModelFilterSet):
 
 
 class MariaDBConfigFilterSet(_ServerFilterMixin):
-    class Meta:
+    class Meta(_ServerFilterMixin.Meta):
         model = MariaDBConfig
         fields = (
             "id",
@@ -123,7 +123,7 @@ class MariaDBConfigFilterSet(_ServerFilterMixin):
 
 
 class PostgresConfigFilterSet(_ServerFilterMixin):
-    class Meta:
+    class Meta(_ServerFilterMixin.Meta):
         model = PostgresConfig
         fields = (
             "id",
@@ -145,7 +145,7 @@ class PostgresConfigFilterSet(_ServerFilterMixin):
 class MongoDBConfigFilterSet(_ServerFilterMixin):
     storage_engine = django_filters.MultipleChoiceFilter(choices=MongoStorageEngineChoices)
 
-    class Meta:
+    class Meta(_ServerFilterMixin.Meta):
         model = MongoDBConfig
         fields = ("id", "cache_size_gb", "repl_set_name", "bind_ip", "auth_enabled")
 
@@ -156,7 +156,7 @@ class MongoDBConfigFilterSet(_ServerFilterMixin):
 class RedisConfigFilterSet(_ServerFilterMixin):
     maxmemory_policy = django_filters.MultipleChoiceFilter(choices=RedisMaxmemoryPolicyChoices)
 
-    class Meta:
+    class Meta(_ServerFilterMixin.Meta):
         model = RedisConfig
         fields = ("id", "maxmemory", "appendonly", "save_rule", "databases", "requirepass_ref")
 
@@ -167,7 +167,7 @@ class RedisConfigFilterSet(_ServerFilterMixin):
 class MosquittoConfigFilterSet(_ServerFilterMixin):
     persistence = django_filters.MultipleChoiceFilter(choices=MosquittoPersistenceChoices)
 
-    class Meta:
+    class Meta(_ServerFilterMixin.Meta):
         model = MosquittoConfig
         fields = ("id", "allow_anonymous", "max_connections", "password_file_ref", "tls_enabled")
 
@@ -176,7 +176,7 @@ class MosquittoConfigFilterSet(_ServerFilterMixin):
 
 
 class DatabaseFilterSet(_ServerFilterMixin):
-    class Meta:
+    class Meta(_ServerFilterMixin.Meta):
         model = Database
         fields = ("id", "name", "owner", "charset", "collation")
 
@@ -185,7 +185,7 @@ class DatabaseFilterSet(_ServerFilterMixin):
 
 
 class DatabaseUserFilterSet(_ServerFilterMixin):
-    class Meta:
+    class Meta(_ServerFilterMixin.Meta):
         model = DatabaseUser
         fields = ("id", "username", "host_scope", "credential_ref")
 
@@ -214,7 +214,7 @@ class DatabaseGrantFilterSet(NetBoxModelFilterSet):
 
 
 class PostgresPublicationFilterSet(_DatabaseFilterMixin):
-    class Meta:
+    class Meta(_DatabaseFilterMixin.Meta):
         model = PostgresPublication
         fields = ("id", "name", "all_tables")
 
@@ -223,7 +223,7 @@ class PostgresPublicationFilterSet(_DatabaseFilterMixin):
 
 
 class PostgresSubscriptionFilterSet(_DatabaseFilterMixin):
-    class Meta:
+    class Meta(_DatabaseFilterMixin.Meta):
         model = PostgresSubscription
         fields = ("id", "name", "slot_name", "enabled", "create_slot")
 
@@ -234,7 +234,7 @@ class PostgresSubscriptionFilterSet(_DatabaseFilterMixin):
 
 
 class PostgresTablespaceFilterSet(_ServerFilterMixin):
-    class Meta:
+    class Meta(_ServerFilterMixin.Meta):
         model = PostgresTablespace
         fields = ("id", "name", "location", "owner")
 
@@ -243,7 +243,7 @@ class PostgresTablespaceFilterSet(_ServerFilterMixin):
 
 
 class PostgresExtensionFilterSet(_DatabaseFilterMixin):
-    class Meta:
+    class Meta(_DatabaseFilterMixin.Meta):
         model = PostgresExtension
         fields = ("id", "name", "schema", "version")
 
@@ -254,7 +254,7 @@ class PostgresExtensionFilterSet(_DatabaseFilterMixin):
 class PostgresReplicationSlotFilterSet(_ServerFilterMixin):
     slot_type = django_filters.MultipleChoiceFilter(choices=PostgresSlotTypeChoices)
 
-    class Meta:
+    class Meta(_ServerFilterMixin.Meta):
         model = PostgresReplicationSlot
         fields = ("id", "name", "plugin", "temporary")
 
@@ -263,7 +263,7 @@ class PostgresReplicationSlotFilterSet(_ServerFilterMixin):
 
 
 class RedisAclUserFilterSet(_ServerFilterMixin):
-    class Meta:
+    class Meta(_ServerFilterMixin.Meta):
         model = RedisAclUser
         fields = ("id", "username", "enabled")
 
@@ -287,7 +287,7 @@ class GaleraNodeFilterSet(_ServerFilterMixin):
         field_name="cluster", queryset=GaleraCluster.objects.all(), label="Cluster (ID)"
     )
 
-    class Meta:
+    class Meta(_ServerFilterMixin.Meta):
         model = GaleraNode
         fields = ("id", "node_address", "is_bootstrap", "segment")
 
@@ -327,7 +327,7 @@ class PostgresClusterNodeFilterSet(_ServerFilterMixin):
     )
     role = django_filters.MultipleChoiceFilter(choices=PostgresRoleChoices)
 
-    class Meta:
+    class Meta(_ServerFilterMixin.Meta):
         model = PostgresClusterNode
         fields = ("id", "replication_slot", "is_synchronous_standby")
 
@@ -366,7 +366,7 @@ class MariaDBReplicationNodeFilterSet(_ServerFilterMixin):
     )
     role = django_filters.MultipleChoiceFilter(choices=MariaDBReplicationRoleChoices)
 
-    class Meta:
+    class Meta(_ServerFilterMixin.Meta):
         model = MariaDBReplicationNode
         fields = ("id", "mariadb_server_id", "read_only")
 
