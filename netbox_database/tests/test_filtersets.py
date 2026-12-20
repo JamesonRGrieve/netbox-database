@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """FilterSet tests against a real DB (no mocks): FK-id scoping, choice filters, and search()."""
 
+from django.db.models import QuerySet
 from django.test import TestCase
 from utilities.testing import create_test_device
 
@@ -76,7 +77,10 @@ def _server(
 
 
 class DatabaseServerFilterSetTest(TestCase):
-    queryset = DatabaseServer.objects.all()
+    s1: DatabaseServer
+    s2: DatabaseServer
+
+    queryset: QuerySet[DatabaseServer] = DatabaseServer.objects.all()
 
     @classmethod
     def setUpTestData(cls) -> None:
@@ -94,6 +98,9 @@ class DatabaseServerFilterSetTest(TestCase):
 
 
 class DatabaseObjectsFilterSetTest(TestCase):
+    s1: DatabaseServer
+    s2: DatabaseServer
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.s1 = _server("f1")
@@ -139,6 +146,13 @@ class DatabaseObjectsFilterSetTest(TestCase):
 
 
 class NonSqlConfigFilterSetTest(TestCase):
+    mo1: DatabaseServer
+    mo2: DatabaseServer
+    re1: DatabaseServer
+    re2: DatabaseServer
+    mq1: DatabaseServer
+    mq2: DatabaseServer
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.mo1 = _server("mo1", DatabaseEngineChoices.MONGODB, "7.0", 27017)
@@ -203,6 +217,11 @@ class NonSqlConfigFilterSetTest(TestCase):
 
 
 class StructuredDatabaseObjectsFilterSetTest(TestCase):
+    server: DatabaseServer
+    db1: Database
+    db2: Database
+    valkey: DatabaseServer
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.server = _server("structured-pg", DatabaseEngineChoices.POSTGRESQL, "16", 5432)
@@ -283,6 +302,12 @@ class StructuredDatabaseObjectsFilterSetTest(TestCase):
 
 
 class GaleraFilterSetTest(TestCase):
+    c1: GaleraCluster
+    c2: GaleraCluster
+    s1: DatabaseServer
+    s2: DatabaseServer
+    tuning: WsrepTuning
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.c1 = GaleraCluster.objects.create(name="gcl-a", sst_method=GaleraSSTMethodChoices.MARIABACKUP)
@@ -323,6 +348,9 @@ class GaleraFilterSetTest(TestCase):
 
 
 class ServerConfigSearchFilterSetTest(TestCase):
+    maria: DatabaseServer
+    pg: DatabaseServer
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.maria = _server("cfg-maria", DatabaseEngineChoices.MARIADB)
@@ -342,6 +370,11 @@ class ServerConfigSearchFilterSetTest(TestCase):
 
 
 class PostgresClusterFilterSetTest(TestCase):
+    c1: PostgresCluster
+    c2: PostgresCluster
+    s1: DatabaseServer
+    s2: DatabaseServer
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.c1 = PostgresCluster.objects.create(name="pcl-a", ha_mode=PostgresHAModeChoices.PATRONI)
@@ -378,6 +411,11 @@ class PostgresClusterFilterSetTest(TestCase):
 
 
 class MariaDBReplicationFilterSetTest(TestCase):
+    r1: MariaDBReplication
+    r2: MariaDBReplication
+    s1: DatabaseServer
+    s2: DatabaseServer
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.r1 = MariaDBReplication.objects.create(

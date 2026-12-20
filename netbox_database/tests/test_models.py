@@ -203,6 +203,8 @@ class NonSqlConfigModelTest(TestCase):
 
 
 class DatabaseObjectsModelTest(TestCase):
+    server: DatabaseServer
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.server = make_server("obj")
@@ -251,6 +253,9 @@ class DatabaseObjectsModelTest(TestCase):
 
 
 class StructuredDatabaseObjectsModelTest(TestCase):
+    pg: DatabaseServer
+    db: Database
+
     @classmethod
     def setUpTestData(cls) -> None:
         cls.pg = make_server("pg-objects", DatabaseEngineChoices.POSTGRESQL, "16", 5432)
