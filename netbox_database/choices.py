@@ -2,6 +2,9 @@
 """Choice sets for the database server + HA models. Values match the on-host tokens verbatim
 (engine package family, Galera SST method, Postgres HA orchestrator, Postgres replication role)."""
 
+from collections.abc import Sequence
+from typing import Any, ClassVar
+
 from utilities.choices import ChoiceSet
 
 
@@ -18,7 +21,7 @@ class DatabaseEngineChoices(ChoiceSet):
     REDIS = "redis"
     VALKEY = "valkey"
     MOSQUITTO = "mosquitto"
-    CHOICES = (
+    CHOICES: ClassVar[Sequence[tuple[Any, ...]]] = (
         (MARIADB, "MariaDB", "blue"),
         (MYSQL, "MySQL", "orange"),
         (POSTGRESQL, "PostgreSQL", "indigo"),
@@ -34,7 +37,7 @@ class MongoStorageEngineChoices(ChoiceSet):
 
     WIREDTIGER = "wiredTiger"
     INMEMORY = "inMemory"
-    CHOICES = (
+    CHOICES: ClassVar[Sequence[tuple[Any, ...]]] = (
         (WIREDTIGER, "WiredTiger", "green"),
         (INMEMORY, "In-Memory", "orange"),
     )
@@ -48,7 +51,7 @@ class RedisMaxmemoryPolicyChoices(ChoiceSet):
     ALLKEYS_LFU = "allkeys-lfu"
     VOLATILE_LRU = "volatile-lru"
     VOLATILE_TTL = "volatile-ttl"
-    CHOICES = (
+    CHOICES: ClassVar[Sequence[tuple[Any, ...]]] = (
         (NOEVICTION, "noeviction", "gray"),
         (ALLKEYS_LRU, "allkeys-lru", "blue"),
         (ALLKEYS_LFU, "allkeys-lfu", "cyan"),
@@ -62,7 +65,7 @@ class MosquittoPersistenceChoices(ChoiceSet):
 
     FILE = "file"
     MEMORY = "memory"
-    CHOICES = (
+    CHOICES: ClassVar[Sequence[tuple[Any, ...]]] = (
         (FILE, "File", "green"),
         (MEMORY, "Memory", "orange"),
     )
@@ -74,7 +77,7 @@ class GaleraSSTMethodChoices(ChoiceSet):
     MARIABACKUP = "mariabackup"
     RSYNC = "rsync"
     MYSQLDUMP = "mysqldump"
-    CHOICES = (
+    CHOICES: ClassVar[Sequence[tuple[Any, ...]]] = (
         (MARIABACKUP, "mariabackup", "green"),
         (RSYNC, "rsync", "blue"),
         (MYSQLDUMP, "mysqldump", "orange"),
@@ -87,7 +90,7 @@ class PostgresHAModeChoices(ChoiceSet):
     PATRONI = "patroni"
     REPMGR = "repmgr"
     STREAMING = "streaming"
-    CHOICES = (
+    CHOICES: ClassVar[Sequence[tuple[Any, ...]]] = (
         (PATRONI, "Patroni", "green"),
         (REPMGR, "repmgr", "blue"),
         (STREAMING, "Streaming replication", "gray"),
@@ -100,7 +103,7 @@ class PostgresRoleChoices(ChoiceSet):
     PRIMARY = "primary"
     REPLICA = "replica"
     WITNESS = "witness"
-    CHOICES = (
+    CHOICES: ClassVar[Sequence[tuple[Any, ...]]] = (
         (PRIMARY, "Primary", "green"),
         (REPLICA, "Replica", "blue"),
         (WITNESS, "Witness", "gray"),
@@ -112,7 +115,7 @@ class PostgresSlotTypeChoices(ChoiceSet):
 
     PHYSICAL = "physical"
     LOGICAL = "logical"
-    CHOICES = (
+    CHOICES: ClassVar[Sequence[tuple[Any, ...]]] = (
         (PHYSICAL, "Physical", "blue"),
         (LOGICAL, "Logical", "purple"),
     )
@@ -125,7 +128,7 @@ class MariaDBReplicationTopologyChoices(ChoiceSet):
 
     MASTER_SLAVE = "master-slave"
     MASTER_MASTER = "master-master"
-    CHOICES = (
+    CHOICES: ClassVar[Sequence[tuple[Any, ...]]] = (
         (MASTER_SLAVE, "Master-Slave", "blue"),
         (MASTER_MASTER, "Master-Master", "green"),
     )
@@ -137,7 +140,7 @@ class MariaDBReplicationSyncChoices(ChoiceSet):
 
     ASYNC = "async"
     SEMI_SYNC = "semi-sync"
-    CHOICES = (
+    CHOICES: ClassVar[Sequence[tuple[Any, ...]]] = (
         (ASYNC, "Asynchronous", "gray"),
         (SEMI_SYNC, "Semi-synchronous", "green"),
     )
@@ -151,7 +154,7 @@ class MariaDBReplicationRoleChoices(ChoiceSet):
     SOURCE = "source"
     REPLICA = "replica"
     CO_PRIMARY = "co-primary"
-    CHOICES = (
+    CHOICES: ClassVar[Sequence[tuple[Any, ...]]] = (
         (SOURCE, "Source", "green"),
         (REPLICA, "Replica", "blue"),
         (CO_PRIMARY, "Co-primary", "purple"),

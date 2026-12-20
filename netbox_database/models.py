@@ -17,7 +17,10 @@ engine default apply" when NULL — a set value overrides. This mirrors the netb
 precedent (NULL = inherited/default, a real value = explicit).
 """
 
-from typing import ClassVar
+from __future__ import annotations
+
+from decimal import Decimal
+from typing import Any, ClassVar
 
 from django.contrib.postgres.fields import ArrayField
 from django.core.exceptions import ValidationError
@@ -54,15 +57,23 @@ class DatabaseServer(NetBoxModel):
     the ``netbox_services.ServiceInstance`` it was deployed as. ``version`` is the apt/pkg target
     (e.g. ``10.11`` for MariaDB, ``16`` for PostgreSQL)."""
 
-    name = models.CharField(max_length=100, unique=True)
-    engine = models.CharField(max_length=16, choices=DatabaseEngineChoices)
-    version = models.CharField(max_length=32, help_text="Engine version target (e.g. 10.11, 16).")
-    port = models.PositiveIntegerField(help_text="TCP listen port (3306 MySQL family, 5432 Postgres).")
-    listen_address = models.CharField(max_length=255, default="0.0.0.0", help_text="Bind address / listen_addresses.")
-    data_dir = models.CharField(max_length=255, blank=True, help_text="On-disk data directory.")
-    on_zfs = models.BooleanField(default=False, help_text="Data dir is ZFS-backed (drives the COW-aware config knobs).")
+    name: models.CharField[str] = models.CharField(max_length=100, unique=True)
+    engine: models.CharField[str] = models.CharField(max_length=16, choices=DatabaseEngineChoices)
+    version: models.CharField[str] = models.CharField(
+        max_length=32, help_text="Engine version target (e.g. 10.11, 16)."
+    )
+    port: models.PositiveIntegerField[int] = models.PositiveIntegerField(
+        help_text="TCP listen port (3306 MySQL family, 5432 Postgres)."
+    )
+    listen_address: models.CharField[str] = models.CharField(
+        max_length=255, default="0.0.0.0", help_text="Bind address / listen_addresses."
+    )
+    data_dir: models.CharField[str] = models.CharField(max_length=255, blank=True, help_text="On-disk data directory.")
+    on_zfs: models.BooleanField[bool] = models.BooleanField(
+        default=False, help_text="Data dir is ZFS-backed (drives the COW-aware config knobs)."
+    )
     device_id: int | None
-    device = models.ForeignKey(
+    device: models.ForeignKey[Any | None] = models.ForeignKey(
         "dcim.Device",
         on_delete=models.CASCADE,
         null=True,
@@ -70,14 +81,14 @@ class DatabaseServer(NetBoxModel):
         related_name="database_servers",
     )
     virtual_machine_id: int | None
-    virtual_machine = models.ForeignKey(
+    virtual_machine: models.ForeignKey[Any | None] = models.ForeignKey(
         "virtualization.VirtualMachine",
         on_delete=models.CASCADE,
         null=True,
         blank=True,
         related_name="database_servers",
     )
-    service_instance = models.ForeignKey(
+    service_instance: models.ForeignKey[Any | None] = models.ForeignKey(
         "netbox_services.ServiceInstance",
         on_delete=models.SET_NULL,
         null=True,
@@ -117,20 +128,22 @@ class MariaDBConfig(NetBoxModel):
     (``innodb_doublewrite``, ``innodb_flush_method``) are emitted only when the server is on ZFS."""
 
     server_id: int
-    server = models.OneToOneField(DatabaseServer, on_delete=models.CASCADE, related_name="mariadb_config")
-    innodb_buffer_pool_size = models.CharField(
+    server: models.OneToOneField[DatabaseServer] = models.OneToOneField(
+        DatabaseServer, on_delete=models.CASCADE, related_name="mariadb_config"
+    )
+    innodb_buffer_pool_size: models.CharField[str | None] = models.CharField(
         max_length=32, null=True, blank=True, help_text="e.g. 128M, 4G (NULL = engine default)."
     )
-    max_connections = models.PositiveIntegerField(null=True, blank=True)
-    character_set_server = models.CharField(max_length=64, default="utf8mb4")
-    collation_server = models.CharField(max_length=64, default="utf8mb4_unicode_ci")
-    innodb_doublewrite = models.BooleanField(
+    max_connections: models.PositiveIntegerField[int | None] = models.PositiveIntegerField(null=True, blank=True)
+    character_set_server: models.CharField[str] = models.CharField(max_length=64, default="utf8mb4")
+    collation_server: models.CharField[str] = models.CharField(max_length=64, default="utf8mb4_unicode_ci")
+    innodb_doublewrite: models.BooleanField[bool | None] = models.BooleanField(
         null=True, blank=True, help_text="ZFS COW: set 0 to skip the redundant doublewrite buffer."
     )
-    innodb_flush_method = models.CharField(
+    innodb_flush_method: models.CharField[str | None] = models.CharField(
         max_length=32, null=True, blank=True, help_text="ZFS COW: fsync (avoid O_DIRECT vs ARC)."
     )
-    bind_address = models.CharField(
+    bind_address: models.CharField[str | None] = models.CharField(
         max_length=255,
         null=True,
         blank=True,
@@ -155,20 +168,22 @@ class PostgresConfig(NetBoxModel):
     ``scram-sha-256`` to match the pg_hba policy."""
 
     server_id: int
-    server = models.OneToOneField(DatabaseServer, on_delete=models.CASCADE, related_name="postgres_config")
-    shared_buffers = models.CharField(max_length=32, null=True, blank=True)
-    effective_cache_size = models.CharField(max_length=32, null=True, blank=True)
-    work_mem = models.CharField(max_length=32, null=True, blank=True)
-    maintenance_work_mem = models.CharField(max_length=32, null=True, blank=True)
-    max_connections = models.PositiveIntegerField(null=True, blank=True)
-    wal_init_zero = models.BooleanField(
+    server: models.OneToOneField[DatabaseServer] = models.OneToOneField(
+        DatabaseServer, on_delete=models.CASCADE, related_name="postgres_config"
+    )
+    shared_buffers: models.CharField[str | None] = models.CharField(max_length=32, null=True, blank=True)
+    effective_cache_size: models.CharField[str | None] = models.CharField(max_length=32, null=True, blank=True)
+    work_mem: models.CharField[str | None] = models.CharField(max_length=32, null=True, blank=True)
+    maintenance_work_mem: models.CharField[str | None] = models.CharField(max_length=32, null=True, blank=True)
+    max_connections: models.PositiveIntegerField[int | None] = models.PositiveIntegerField(null=True, blank=True)
+    wal_init_zero: models.BooleanField[bool | None] = models.BooleanField(
         null=True, blank=True, help_text="ZFS COW: set off to skip WAL pre-allocation zeroing."
     )
-    wal_recycle = models.BooleanField(
+    wal_recycle: models.BooleanField[bool | None] = models.BooleanField(
         null=True, blank=True, help_text="ZFS COW: set off to skip WAL segment recycling."
     )
-    password_encryption = models.CharField(max_length=32, default="scram-sha-256")
-    listen_addresses = models.CharField(max_length=255, default="*")
+    password_encryption: models.CharField[str] = models.CharField(max_length=32, default="scram-sha-256")
+    listen_addresses: models.CharField[str] = models.CharField(max_length=255, default="*")
 
     class Meta:
         ordering: ClassVar[list[str]] = ["server"]
@@ -187,22 +202,30 @@ class MongoDBConfig(NetBoxModel):
     ``repl_set_name`` names the replica set (blank = standalone)."""
 
     server_id: int
-    server = models.OneToOneField(DatabaseServer, on_delete=models.CASCADE, related_name="mongodb_config")
-    storage_engine = models.CharField(
+    server: models.OneToOneField[DatabaseServer] = models.OneToOneField(
+        DatabaseServer, on_delete=models.CASCADE, related_name="mongodb_config"
+    )
+    storage_engine: models.CharField[str] = models.CharField(
         max_length=16,
         choices=MongoStorageEngineChoices,
         default=MongoStorageEngineChoices.WIREDTIGER,
     )
-    cache_size_gb = models.DecimalField(
+    cache_size_gb: models.DecimalField[Decimal | None] = models.DecimalField(
         max_digits=6,
         decimal_places=2,
         null=True,
         blank=True,
         help_text="WiredTiger cache size in GB (NULL = engine default).",
     )
-    repl_set_name = models.CharField(max_length=100, blank=True, help_text="Replica set name (blank = standalone).")
-    bind_ip = models.CharField(max_length=255, default="0.0.0.0", help_text="net.bindIp bind address.")
-    auth_enabled = models.BooleanField(default=True, help_text="security.authorization enabled (SCRAM auth).")
+    repl_set_name: models.CharField[str] = models.CharField(
+        max_length=100, blank=True, help_text="Replica set name (blank = standalone)."
+    )
+    bind_ip: models.CharField[str] = models.CharField(
+        max_length=255, default="0.0.0.0", help_text="net.bindIp bind address."
+    )
+    auth_enabled: models.BooleanField[bool] = models.BooleanField(
+        default=True, help_text="security.authorization enabled (SCRAM auth)."
+    )
 
     class Meta:
         ordering: ClassVar[list[str]] = ["server"]
@@ -229,17 +252,25 @@ class RedisConfig(NetBoxModel):
     password value (the netbox-services secret-ref convention)."""
 
     server_id: int
-    server = models.OneToOneField(DatabaseServer, on_delete=models.CASCADE, related_name="redis_config")
-    maxmemory = models.CharField(max_length=32, blank=True, help_text="maxmemory cap (e.g. 512mb); blank = no limit.")
-    maxmemory_policy = models.CharField(
+    server: models.OneToOneField[DatabaseServer] = models.OneToOneField(
+        DatabaseServer, on_delete=models.CASCADE, related_name="redis_config"
+    )
+    maxmemory: models.CharField[str] = models.CharField(
+        max_length=32, blank=True, help_text="maxmemory cap (e.g. 512mb); blank = no limit."
+    )
+    maxmemory_policy: models.CharField[str] = models.CharField(
         max_length=16,
         choices=RedisMaxmemoryPolicyChoices,
         default=RedisMaxmemoryPolicyChoices.NOEVICTION,
     )
-    appendonly = models.BooleanField(default=False, help_text="AOF persistence enabled.")
-    save_rule = models.CharField(max_length=255, blank=True, help_text="RDB save points (e.g. '900 1 300 10').")
-    databases = models.PositiveIntegerField(default=16, help_text="Number of logical DBs.")
-    requirepass_ref = models.CharField(
+    appendonly: models.BooleanField[bool] = models.BooleanField(default=False, help_text="AOF persistence enabled.")
+    save_rule: models.CharField[str] = models.CharField(
+        max_length=255, blank=True, help_text="RDB save points (e.g. '900 1 300 10')."
+    )
+    databases: models.PositiveIntegerField[int] = models.PositiveIntegerField(
+        default=16, help_text="Number of logical DBs."
+    )
+    requirepass_ref: models.CharField[str] = models.CharField(
         max_length=255, blank=True, help_text="OpenBao path for requirepass — NEVER the secret."
     )
 
@@ -269,18 +300,24 @@ class MosquittoConfig(NetBoxModel):
     default)."""
 
     server_id: int
-    server = models.OneToOneField(DatabaseServer, on_delete=models.CASCADE, related_name="mosquitto_config")
-    persistence = models.CharField(
+    server: models.OneToOneField[DatabaseServer] = models.OneToOneField(
+        DatabaseServer, on_delete=models.CASCADE, related_name="mosquitto_config"
+    )
+    persistence: models.CharField[str] = models.CharField(
         max_length=16, choices=MosquittoPersistenceChoices, default=MosquittoPersistenceChoices.FILE
     )
-    allow_anonymous = models.BooleanField(default=False, help_text="Accept unauthenticated clients.")
-    max_connections = models.IntegerField(default=-1, help_text="Concurrent client cap (-1 = unlimited).")
-    password_file_ref = models.CharField(
+    allow_anonymous: models.BooleanField[bool] = models.BooleanField(
+        default=False, help_text="Accept unauthenticated clients."
+    )
+    max_connections: models.IntegerField[int] = models.IntegerField(
+        default=-1, help_text="Concurrent client cap (-1 = unlimited)."
+    )
+    password_file_ref: models.CharField[str] = models.CharField(
         max_length=255,
         blank=True,
         help_text="OpenBao path for the password file — NEVER the secret.",
     )
-    tls_enabled = models.BooleanField(default=False, help_text="TLS listener enabled.")
+    tls_enabled: models.BooleanField[bool] = models.BooleanField(default=False, help_text="TLS listener enabled.")
 
     class Meta:
         ordering: ClassVar[list[str]] = ["server"]
@@ -307,16 +344,20 @@ class Database(NetBoxModel):
     here — apps own that."""
 
     server_id: int
-    server = models.ForeignKey(DatabaseServer, on_delete=models.CASCADE, related_name="databases")
-    name = models.CharField(max_length=100)
-    owner = models.CharField(max_length=100, blank=True, help_text="Owning role/user (blank = default).")
-    charset = models.CharField(max_length=64, blank=True)
-    collation = models.CharField(max_length=64, blank=True)
+    server: models.ForeignKey[DatabaseServer] = models.ForeignKey(
+        DatabaseServer, on_delete=models.CASCADE, related_name="databases"
+    )
+    name: models.CharField[str] = models.CharField(max_length=100)
+    owner: models.CharField[str] = models.CharField(
+        max_length=100, blank=True, help_text="Owning role/user (blank = default)."
+    )
+    charset: models.CharField[str] = models.CharField(max_length=64, blank=True)
+    collation: models.CharField[str] = models.CharField(max_length=64, blank=True)
 
     class Meta:
         ordering: ClassVar[list[str]] = ["server", "name"]
         verbose_name = "Database"
-        constraints = (
+        constraints: ClassVar[tuple[models.BaseConstraint, ...]] = (
             models.UniqueConstraint(fields=["server", "name"], name="netbox_database_database_unique_server_name"),
         )
 
@@ -332,19 +373,21 @@ class DatabaseUser(NetBoxModel):
     ignores it. ``credential_ref`` is an OpenBao PATH — never the password value."""
 
     server_id: int
-    server = models.ForeignKey(DatabaseServer, on_delete=models.CASCADE, related_name="users")
-    username = models.CharField(max_length=100)
-    host_scope = models.CharField(
+    server: models.ForeignKey[DatabaseServer] = models.ForeignKey(
+        DatabaseServer, on_delete=models.CASCADE, related_name="users"
+    )
+    username: models.CharField[str] = models.CharField(max_length=100)
+    host_scope: models.CharField[str] = models.CharField(
         max_length=255, default="%", help_text="MySQL host part ('%' = any); ignored for Postgres."
     )
-    credential_ref = models.CharField(
+    credential_ref: models.CharField[str] = models.CharField(
         max_length=255, blank=True, help_text="OpenBao path for the password — NEVER the secret."
     )
 
     class Meta:
         ordering: ClassVar[list[str]] = ["server", "username", "host_scope"]
         verbose_name = "Database User"
-        constraints = (
+        constraints: ClassVar[tuple[models.BaseConstraint, ...]] = (
             models.UniqueConstraint(
                 fields=["server", "username", "host_scope"],
                 name="netbox_database_databaseuser_unique_server_username_host",
@@ -362,15 +405,19 @@ class DatabaseGrant(NetBoxModel):
     """A privilege grant of one user on one database. ``privileges`` is the engine-native grant
     string (e.g. ``ALL``, ``SELECT,INSERT``, ``ALL PRIVILEGES``)."""
 
-    user = models.ForeignKey(DatabaseUser, on_delete=models.CASCADE, related_name="grants")
+    user: models.ForeignKey[DatabaseUser] = models.ForeignKey(
+        DatabaseUser, on_delete=models.CASCADE, related_name="grants"
+    )
     database_id: int
-    database = models.ForeignKey(Database, on_delete=models.CASCADE, related_name="grants")
-    privileges = models.CharField(max_length=255, help_text="Engine-native grant string (e.g. ALL).")
+    database: models.ForeignKey[Database] = models.ForeignKey(Database, on_delete=models.CASCADE, related_name="grants")
+    privileges: models.CharField[str] = models.CharField(
+        max_length=255, help_text="Engine-native grant string (e.g. ALL)."
+    )
 
     class Meta:
         ordering: ClassVar[list[str]] = ["user", "database"]
         verbose_name = "Database Grant"
-        constraints = (
+        constraints: ClassVar[tuple[models.BaseConstraint, ...]] = (
             models.UniqueConstraint(
                 fields=["user", "database"],
                 name="netbox_database_databasegrant_unique_user_database",
@@ -401,19 +448,21 @@ class PostgresPublication(NetBoxModel):
     """A logical-replication publication in one PostgreSQL database."""
 
     database_id: int
-    database = models.ForeignKey(Database, on_delete=models.CASCADE, related_name="publications")
-    name = models.CharField(max_length=100)
-    all_tables = models.BooleanField(default=False)
-    tables = ArrayField(models.CharField(max_length=255), blank=True, default=list)
-    publish_insert = models.BooleanField(default=True)
-    publish_update = models.BooleanField(default=True)
-    publish_delete = models.BooleanField(default=True)
-    publish_truncate = models.BooleanField(default=True)
+    database: models.ForeignKey[Database] = models.ForeignKey(
+        Database, on_delete=models.CASCADE, related_name="publications"
+    )
+    name: models.CharField[str] = models.CharField(max_length=100)
+    all_tables: models.BooleanField[bool] = models.BooleanField(default=False)
+    tables: ArrayField[list[str]] = ArrayField(models.CharField(max_length=255), blank=True, default=list)
+    publish_insert: models.BooleanField[bool] = models.BooleanField(default=True)
+    publish_update: models.BooleanField[bool] = models.BooleanField(default=True)
+    publish_delete: models.BooleanField[bool] = models.BooleanField(default=True)
+    publish_truncate: models.BooleanField[bool] = models.BooleanField(default=True)
 
     class Meta:
         ordering: ClassVar[list[str]] = ["database", "name"]
         verbose_name = "Postgres Publication"
-        constraints = (
+        constraints: ClassVar[tuple[models.BaseConstraint, ...]] = (
             models.UniqueConstraint(
                 fields=["database", "name"],
                 name="netbox_database_pgpublication_unique_database_name",
@@ -437,18 +486,22 @@ class PostgresSubscription(NetBoxModel):
     """A logical-replication subscription. The connection string stays in OpenBao."""
 
     database_id: int
-    database = models.ForeignKey(Database, on_delete=models.CASCADE, related_name="subscriptions")
-    name = models.CharField(max_length=100)
-    connection_ref = models.CharField(max_length=255, help_text="OpenBao path for the publisher conninfo.")
-    publications = ArrayField(models.CharField(max_length=100), blank=True, default=list)
-    slot_name = models.CharField(max_length=100, blank=True)
-    enabled = models.BooleanField(default=True)
-    create_slot = models.BooleanField(default=True)
+    database: models.ForeignKey[Database] = models.ForeignKey(
+        Database, on_delete=models.CASCADE, related_name="subscriptions"
+    )
+    name: models.CharField[str] = models.CharField(max_length=100)
+    connection_ref: models.CharField[str] = models.CharField(
+        max_length=255, help_text="OpenBao path for the publisher conninfo."
+    )
+    publications: ArrayField[list[str]] = ArrayField(models.CharField(max_length=100), blank=True, default=list)
+    slot_name: models.CharField[str] = models.CharField(max_length=100, blank=True)
+    enabled: models.BooleanField[bool] = models.BooleanField(default=True)
+    create_slot: models.BooleanField[bool] = models.BooleanField(default=True)
 
     class Meta:
         ordering: ClassVar[list[str]] = ["database", "name"]
         verbose_name = "Postgres Subscription"
-        constraints = (
+        constraints: ClassVar[tuple[models.BaseConstraint, ...]] = (
             models.UniqueConstraint(
                 fields=["database", "name"],
                 name="netbox_database_pgsubscription_unique_database_name",
@@ -471,15 +524,17 @@ class PostgresTablespace(NetBoxModel):
     """A PostgreSQL tablespace owned by one server."""
 
     server_id: int
-    server = models.ForeignKey(DatabaseServer, on_delete=models.CASCADE, related_name="tablespaces")
-    name = models.CharField(max_length=100)
-    location = models.CharField(max_length=255)
-    owner = models.CharField(max_length=100, blank=True)
+    server: models.ForeignKey[DatabaseServer] = models.ForeignKey(
+        DatabaseServer, on_delete=models.CASCADE, related_name="tablespaces"
+    )
+    name: models.CharField[str] = models.CharField(max_length=100)
+    location: models.CharField[str] = models.CharField(max_length=255)
+    owner: models.CharField[str] = models.CharField(max_length=100, blank=True)
 
     class Meta:
         ordering: ClassVar[list[str]] = ["server", "name"]
         verbose_name = "Postgres Tablespace"
-        constraints = (
+        constraints: ClassVar[tuple[models.BaseConstraint, ...]] = (
             models.UniqueConstraint(fields=["server", "name"], name="netbox_database_pgtablespace_unique_server_name"),
         )
 
@@ -498,15 +553,17 @@ class PostgresExtension(NetBoxModel):
     """An extension installed in one PostgreSQL database."""
 
     database_id: int
-    database = models.ForeignKey(Database, on_delete=models.CASCADE, related_name="postgres_extensions")
-    name = models.CharField(max_length=100)
-    schema = models.CharField(max_length=100, blank=True)
-    version = models.CharField(max_length=64, blank=True)
+    database: models.ForeignKey[Database] = models.ForeignKey(
+        Database, on_delete=models.CASCADE, related_name="postgres_extensions"
+    )
+    name: models.CharField[str] = models.CharField(max_length=100)
+    schema: models.CharField[str] = models.CharField(max_length=100, blank=True)
+    version: models.CharField[str] = models.CharField(max_length=64, blank=True)
 
     class Meta:
         ordering: ClassVar[list[str]] = ["database", "name"]
         verbose_name = "Postgres Extension"
-        constraints = (
+        constraints: ClassVar[tuple[models.BaseConstraint, ...]] = (
             models.UniqueConstraint(
                 fields=["database", "name"], name="netbox_database_pgextension_unique_database_name"
             ),
@@ -527,18 +584,20 @@ class PostgresReplicationSlot(NetBoxModel):
     """A standalone physical or logical PostgreSQL replication slot."""
 
     server_id: int
-    server = models.ForeignKey(DatabaseServer, on_delete=models.CASCADE, related_name="replication_slots")
-    name = models.CharField(max_length=100)
-    slot_type = models.CharField(max_length=16, choices=PostgresSlotTypeChoices)
-    plugin = models.CharField(
+    server: models.ForeignKey[DatabaseServer] = models.ForeignKey(
+        DatabaseServer, on_delete=models.CASCADE, related_name="replication_slots"
+    )
+    name: models.CharField[str] = models.CharField(max_length=100)
+    slot_type: models.CharField[str] = models.CharField(max_length=16, choices=PostgresSlotTypeChoices)
+    plugin: models.CharField[str] = models.CharField(
         max_length=100, blank=True, help_text="Logical decoding plugin; blank for physical slots."
     )
-    temporary = models.BooleanField(default=False)
+    temporary: models.BooleanField[bool] = models.BooleanField(default=False)
 
     class Meta:
         ordering: ClassVar[list[str]] = ["server", "name"]
         verbose_name = "Postgres Replication Slot"
-        constraints = (
+        constraints: ClassVar[tuple[models.BaseConstraint, ...]] = (
             models.UniqueConstraint(fields=["server", "name"], name="netbox_database_pgslot_unique_server_name"),
         )
 
@@ -562,18 +621,22 @@ class RedisAclUser(NetBoxModel):
     """A Redis/Valkey ACL user. Credential material stays in OpenBao."""
 
     server_id: int
-    server = models.ForeignKey(DatabaseServer, on_delete=models.CASCADE, related_name="redis_acl_users")
-    username = models.CharField(max_length=100)
-    enabled = models.BooleanField(default=True)
-    credential_ref = models.CharField(max_length=255, blank=True, help_text="OpenBao path for the ACL password.")
-    key_patterns = ArrayField(models.CharField(max_length=255), blank=True, default=list)
-    channel_patterns = ArrayField(models.CharField(max_length=255), blank=True, default=list)
-    commands = ArrayField(models.CharField(max_length=100), blank=True, default=list)
+    server: models.ForeignKey[DatabaseServer] = models.ForeignKey(
+        DatabaseServer, on_delete=models.CASCADE, related_name="redis_acl_users"
+    )
+    username: models.CharField[str] = models.CharField(max_length=100)
+    enabled: models.BooleanField[bool] = models.BooleanField(default=True)
+    credential_ref: models.CharField[str] = models.CharField(
+        max_length=255, blank=True, help_text="OpenBao path for the ACL password."
+    )
+    key_patterns: ArrayField[list[str]] = ArrayField(models.CharField(max_length=255), blank=True, default=list)
+    channel_patterns: ArrayField[list[str]] = ArrayField(models.CharField(max_length=255), blank=True, default=list)
+    commands: ArrayField[list[str]] = ArrayField(models.CharField(max_length=100), blank=True, default=list)
 
     class Meta:
         ordering: ClassVar[list[str]] = ["server", "username"]
         verbose_name = "Redis ACL User"
-        constraints = (
+        constraints: ClassVar[tuple[models.BaseConstraint, ...]] = (
             models.UniqueConstraint(
                 fields=["server", "username"],
                 name="netbox_database_redisacluser_unique_server_username",
@@ -598,11 +661,11 @@ class GaleraCluster(NetBoxModel):
     multi-primary replication that ``netbox_services.HAMirror`` (async fail-over pairing) cannot
     express — the two are complementary, not duplicates."""
 
-    name = models.CharField(max_length=100, unique=True)
-    sst_method = models.CharField(
+    name: models.CharField[str] = models.CharField(max_length=100, unique=True)
+    sst_method: models.CharField[str] = models.CharField(
         max_length=16, choices=GaleraSSTMethodChoices, default=GaleraSSTMethodChoices.MARIABACKUP
     )
-    cluster_address = models.CharField(
+    cluster_address: models.CharField[str] = models.CharField(
         max_length=255, blank=True, help_text="gcomm:// cluster address (blank on the bootstrap)."
     )
 
@@ -625,12 +688,20 @@ class GaleraNode(NetBoxModel):
     (:meth:`clean`). ``is_bootstrap`` marks the node that starts the cluster; ``segment`` groups
     nodes for WAN-optimized replication."""
 
-    cluster = models.ForeignKey(GaleraCluster, on_delete=models.CASCADE, related_name="nodes")
+    cluster: models.ForeignKey[GaleraCluster] = models.ForeignKey(
+        GaleraCluster, on_delete=models.CASCADE, related_name="nodes"
+    )
     server_id: int
-    server = models.OneToOneField(DatabaseServer, on_delete=models.CASCADE, related_name="galera_node")
-    node_address = models.CharField(max_length=255, help_text="wsrep_node_address for this member.")
-    is_bootstrap = models.BooleanField(default=False)
-    segment = models.PositiveIntegerField(default=0, help_text="gmcast.segment for WAN grouping.")
+    server: models.OneToOneField[DatabaseServer] = models.OneToOneField(
+        DatabaseServer, on_delete=models.CASCADE, related_name="galera_node"
+    )
+    node_address: models.CharField[str] = models.CharField(
+        max_length=255, help_text="wsrep_node_address for this member."
+    )
+    is_bootstrap: models.BooleanField[bool] = models.BooleanField(default=False)
+    segment: models.PositiveIntegerField[int] = models.PositiveIntegerField(
+        default=0, help_text="gmcast.segment for WAN grouping."
+    )
 
     class Meta:
         ordering: ClassVar[list[str]] = ["cluster", "node_address"]
@@ -652,16 +723,36 @@ class WsrepTuning(NetBoxModel):
     """Typed, per-node Galera provider tuning. NULL leaves each wsrep/gcache default untouched."""
 
     node_id: int
-    node = models.OneToOneField(GaleraNode, on_delete=models.CASCADE, related_name="wsrep_tuning")
-    slave_threads = models.PositiveIntegerField(null=True, blank=True, help_text="wsrep_slave_threads")
-    fc_limit = models.PositiveIntegerField(null=True, blank=True, help_text="gcs.fc_limit")
-    fc_factor = models.DecimalField(max_digits=5, decimal_places=4, null=True, blank=True, help_text="gcs.fc_factor")
-    gcache_size = models.CharField(max_length=32, null=True, blank=True, help_text="gcache.size")
-    gcache_page_size = models.CharField(max_length=32, null=True, blank=True, help_text="gcache.page_size")
-    gcache_recover = models.BooleanField(null=True, blank=True, help_text="gcache.recover")
-    evs_keepalive_period = models.CharField(max_length=32, null=True, blank=True, help_text="evs.keepalive_period")
-    evs_suspect_timeout = models.CharField(max_length=32, null=True, blank=True, help_text="evs.suspect_timeout")
-    evs_inactive_timeout = models.CharField(max_length=32, null=True, blank=True, help_text="evs.inactive_timeout")
+    node: models.OneToOneField[GaleraNode] = models.OneToOneField(
+        GaleraNode, on_delete=models.CASCADE, related_name="wsrep_tuning"
+    )
+    slave_threads: models.PositiveIntegerField[int | None] = models.PositiveIntegerField(
+        null=True, blank=True, help_text="wsrep_slave_threads"
+    )
+    fc_limit: models.PositiveIntegerField[int | None] = models.PositiveIntegerField(
+        null=True, blank=True, help_text="gcs.fc_limit"
+    )
+    fc_factor: models.DecimalField[Decimal | None] = models.DecimalField(
+        max_digits=5, decimal_places=4, null=True, blank=True, help_text="gcs.fc_factor"
+    )
+    gcache_size: models.CharField[str | None] = models.CharField(
+        max_length=32, null=True, blank=True, help_text="gcache.size"
+    )
+    gcache_page_size: models.CharField[str | None] = models.CharField(
+        max_length=32, null=True, blank=True, help_text="gcache.page_size"
+    )
+    gcache_recover: models.BooleanField[bool | None] = models.BooleanField(
+        null=True, blank=True, help_text="gcache.recover"
+    )
+    evs_keepalive_period: models.CharField[str | None] = models.CharField(
+        max_length=32, null=True, blank=True, help_text="evs.keepalive_period"
+    )
+    evs_suspect_timeout: models.CharField[str | None] = models.CharField(
+        max_length=32, null=True, blank=True, help_text="evs.suspect_timeout"
+    )
+    evs_inactive_timeout: models.CharField[str | None] = models.CharField(
+        max_length=32, null=True, blank=True, help_text="evs.inactive_timeout"
+    )
 
     class Meta:
         ordering: ClassVar[list[str]] = ["node"]
@@ -679,10 +770,12 @@ class PostgresCluster(NetBoxModel):
     repmgr / bare streaming); ``dcs_reference`` names the distributed config store (etcd/consul)
     for Patroni; ``synchronous`` toggles synchronous_commit-backed standbys."""
 
-    name = models.CharField(max_length=100, unique=True)
-    ha_mode = models.CharField(max_length=16, choices=PostgresHAModeChoices)
-    dcs_reference = models.CharField(max_length=255, blank=True, help_text="DCS name/endpoint (etcd/consul) — Patroni.")
-    synchronous = models.BooleanField(default=False, help_text="Use synchronous standbys.")
+    name: models.CharField[str] = models.CharField(max_length=100, unique=True)
+    ha_mode: models.CharField[str] = models.CharField(max_length=16, choices=PostgresHAModeChoices)
+    dcs_reference: models.CharField[str] = models.CharField(
+        max_length=255, blank=True, help_text="DCS name/endpoint (etcd/consul) — Patroni."
+    )
+    synchronous: models.BooleanField[bool] = models.BooleanField(default=False, help_text="Use synchronous standbys.")
 
     class Meta:
         ordering: ClassVar[list[str]] = ["name"]
@@ -703,12 +796,16 @@ class PostgresClusterNode(NetBoxModel):
     (:meth:`clean`). ``role`` is the replication role; ``replication_slot`` names the slot the
     primary keeps for this standby; ``is_synchronous_standby`` marks a member of the sync set."""
 
-    cluster = models.ForeignKey(PostgresCluster, on_delete=models.CASCADE, related_name="nodes")
+    cluster: models.ForeignKey[PostgresCluster] = models.ForeignKey(
+        PostgresCluster, on_delete=models.CASCADE, related_name="nodes"
+    )
     server_id: int
-    server = models.OneToOneField(DatabaseServer, on_delete=models.CASCADE, related_name="postgres_cluster_node")
-    role = models.CharField(max_length=16, choices=PostgresRoleChoices)
-    replication_slot = models.CharField(max_length=100, blank=True)
-    is_synchronous_standby = models.BooleanField(default=False)
+    server: models.OneToOneField[DatabaseServer] = models.OneToOneField(
+        DatabaseServer, on_delete=models.CASCADE, related_name="postgres_cluster_node"
+    )
+    role: models.CharField[str] = models.CharField(max_length=16, choices=PostgresRoleChoices)
+    replication_slot: models.CharField[str] = models.CharField(max_length=100, blank=True)
+    is_synchronous_standby: models.BooleanField[bool] = models.BooleanField(default=False)
 
     class Meta:
         ordering: ClassVar[list[str]] = ["cluster", "role", "server"]
@@ -736,35 +833,39 @@ class MariaDBReplication(NetBoxModel):
     (master-master); ``sync_mode`` selects async vs semi-synchronous durability; ``gtid`` toggles
     GTID-based positioning; ``ssl`` requires TLS on the replication channel."""
 
-    name = models.CharField(max_length=100, unique=True)
-    topology = models.CharField(max_length=16, choices=MariaDBReplicationTopologyChoices)
-    sync_mode = models.CharField(
+    name: models.CharField[str] = models.CharField(max_length=100, unique=True)
+    topology: models.CharField[str] = models.CharField(max_length=16, choices=MariaDBReplicationTopologyChoices)
+    sync_mode: models.CharField[str] = models.CharField(
         max_length=16,
         choices=MariaDBReplicationSyncChoices,
         default=MariaDBReplicationSyncChoices.ASYNC,
     )
-    gtid = models.BooleanField(default=True, help_text="GTID-based replication (vs binlog file/position).")
-    ssl = models.BooleanField(default=False, help_text="Require TLS on the replication channel.")
-    seeded = models.BooleanField(
+    gtid: models.BooleanField[bool] = models.BooleanField(
+        default=True, help_text="GTID-based replication (vs binlog file/position)."
+    )
+    ssl: models.BooleanField[bool] = models.BooleanField(
+        default=False, help_text="Require TLS on the replication channel."
+    )
+    seeded: models.BooleanField[bool] = models.BooleanField(
         default=False,
         help_text="Every node holds the primary's data (seed restore done), so replication may be started.",
     )
-    fleet_managed = models.BooleanField(
+    fleet_managed: models.BooleanField[bool] = models.BooleanField(
         default=True,
         help_text="Realized by the shared WordPress replication fleet; false for a group with its own dedicated config.",
     )
-    pair_label = models.CharField(
+    pair_label: models.CharField[str] = models.CharField(
         max_length=64,
         blank=True,
         default="",
         help_text="Label the realizer gives the group; it names the replication account (repl_<label>). Empty: derived from the name.",
     )
-    bind_address = models.GenericIPAddressField(
+    bind_address: models.GenericIPAddressField[str | None] = models.GenericIPAddressField(
         null=True,
         blank=True,
         help_text="Listen address written into each node's replication config. NULL: the line is omitted (bind managed elsewhere).",
     )
-    binlog_expire_days = models.PositiveSmallIntegerField(
+    binlog_expire_days: models.PositiveSmallIntegerField[int | None] = models.PositiveSmallIntegerField(
         null=True,
         blank=True,
         validators=[MinValueValidator(1)],
@@ -794,17 +895,25 @@ class MariaDBReplicationNode(NetBoxModel):
     (unique within the group); ``role`` is the node's position (``co-primary`` for a writable
     master-master node); ``read_only`` marks a replica that rejects direct client writes."""
 
-    replication = models.ForeignKey(MariaDBReplication, on_delete=models.CASCADE, related_name="nodes")
+    replication: models.ForeignKey[MariaDBReplication] = models.ForeignKey(
+        MariaDBReplication, on_delete=models.CASCADE, related_name="nodes"
+    )
     server_id: int
-    server = models.OneToOneField(DatabaseServer, on_delete=models.CASCADE, related_name="mariadb_replication_node")
-    mariadb_server_id = models.PositiveIntegerField(help_text="MariaDB server_id (unique within the group).")
-    role = models.CharField(max_length=16, choices=MariaDBReplicationRoleChoices)
-    read_only = models.BooleanField(default=False, help_text="Replica rejects direct client writes.")
+    server: models.OneToOneField[DatabaseServer] = models.OneToOneField(
+        DatabaseServer, on_delete=models.CASCADE, related_name="mariadb_replication_node"
+    )
+    mariadb_server_id: models.PositiveIntegerField[int] = models.PositiveIntegerField(
+        help_text="MariaDB server_id (unique within the group)."
+    )
+    role: models.CharField[str] = models.CharField(max_length=16, choices=MariaDBReplicationRoleChoices)
+    read_only: models.BooleanField[bool] = models.BooleanField(
+        default=False, help_text="Replica rejects direct client writes."
+    )
 
     class Meta:
         ordering: ClassVar[list[str]] = ["replication", "role", "server"]
         verbose_name = "MariaDB Replication Node"
-        constraints = (
+        constraints: ClassVar[tuple[models.BaseConstraint, ...]] = (
             models.UniqueConstraint(
                 fields=["replication", "mariadb_server_id"],
                 name="unique_replication_mariadb_server_id",

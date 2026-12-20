@@ -1,4 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+from collections.abc import Sequence
+
 import django_tables2 as tables
 from netbox.tables import NetBoxTable, columns
 
@@ -42,7 +44,7 @@ class DatabaseServerTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = DatabaseServer
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "name",
@@ -59,7 +61,7 @@ class DatabaseServerTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("name", "engine", "version", "port", "device", "virtual_machine")
+        default_columns: Sequence[str] = ("name", "engine", "version", "port", "device", "virtual_machine")
 
 
 class MariaDBConfigTable(NetBoxTable):
@@ -69,7 +71,7 @@ class MariaDBConfigTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = MariaDBConfig
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "server",
@@ -84,7 +86,7 @@ class MariaDBConfigTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = (
+        default_columns: Sequence[str] = (
             "server",
             "innodb_buffer_pool_size",
             "max_connections",
@@ -100,7 +102,7 @@ class PostgresConfigTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = PostgresConfig
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "server",
@@ -117,7 +119,12 @@ class PostgresConfigTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("server", "shared_buffers", "effective_cache_size", "max_connections")
+        default_columns: Sequence[str] = (
+            "server",
+            "shared_buffers",
+            "effective_cache_size",
+            "max_connections",
+        )
 
 
 class MongoDBConfigTable(NetBoxTable):
@@ -128,7 +135,7 @@ class MongoDBConfigTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = MongoDBConfig
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "server",
@@ -141,7 +148,7 @@ class MongoDBConfigTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("server", "storage_engine", "cache_size_gb", "repl_set_name")
+        default_columns: Sequence[str] = ("server", "storage_engine", "cache_size_gb", "repl_set_name")
 
 
 class RedisConfigTable(NetBoxTable):
@@ -152,7 +159,7 @@ class RedisConfigTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = RedisConfig
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "server",
@@ -166,7 +173,7 @@ class RedisConfigTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("server", "maxmemory", "maxmemory_policy", "appendonly")
+        default_columns: Sequence[str] = ("server", "maxmemory", "maxmemory_policy", "appendonly")
 
 
 class MosquittoConfigTable(NetBoxTable):
@@ -178,7 +185,7 @@ class MosquittoConfigTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = MosquittoConfig
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "server",
@@ -191,7 +198,7 @@ class MosquittoConfigTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("server", "persistence", "allow_anonymous", "tls_enabled")
+        default_columns: Sequence[str] = ("server", "persistence", "allow_anonymous", "tls_enabled")
 
 
 class DatabaseTable(NetBoxTable):
@@ -201,7 +208,7 @@ class DatabaseTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = Database
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "server",
@@ -213,7 +220,7 @@ class DatabaseTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("server", "name", "owner", "charset")
+        default_columns: Sequence[str] = ("server", "name", "owner", "charset")
 
 
 class DatabaseUserTable(NetBoxTable):
@@ -223,7 +230,7 @@ class DatabaseUserTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = DatabaseUser
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "server",
@@ -234,7 +241,7 @@ class DatabaseUserTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("server", "username", "host_scope", "credential_ref")
+        default_columns: Sequence[str] = ("server", "username", "host_scope", "credential_ref")
 
 
 class DatabaseGrantTable(NetBoxTable):
@@ -244,8 +251,17 @@ class DatabaseGrantTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = DatabaseGrant
-        fields = ("pk", "id", "user", "database", "privileges", "tags", "created", "last_updated")
-        default_columns = ("user", "database", "privileges")
+        fields: Sequence[str] = (
+            "pk",
+            "id",
+            "user",
+            "database",
+            "privileges",
+            "tags",
+            "created",
+            "last_updated",
+        )
+        default_columns: Sequence[str] = ("user", "database", "privileges")
 
 
 class PostgresPublicationTable(NetBoxTable):
@@ -257,7 +273,7 @@ class PostgresPublicationTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = PostgresPublication
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "database",
@@ -272,7 +288,7 @@ class PostgresPublicationTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("database", "name", "all_tables", "tables")
+        default_columns: Sequence[str] = ("database", "name", "all_tables", "tables")
 
 
 class PostgresSubscriptionTable(NetBoxTable):
@@ -284,7 +300,7 @@ class PostgresSubscriptionTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = PostgresSubscription
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "database",
@@ -298,7 +314,7 @@ class PostgresSubscriptionTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("database", "name", "publications", "slot_name", "enabled")
+        default_columns: Sequence[str] = ("database", "name", "publications", "slot_name", "enabled")
 
 
 class PostgresTablespaceTable(NetBoxTable):
@@ -308,7 +324,7 @@ class PostgresTablespaceTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = PostgresTablespace
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "server",
@@ -319,7 +335,7 @@ class PostgresTablespaceTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("server", "name", "location", "owner")
+        default_columns: Sequence[str] = ("server", "name", "location", "owner")
 
 
 class PostgresExtensionTable(NetBoxTable):
@@ -329,7 +345,7 @@ class PostgresExtensionTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = PostgresExtension
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "database",
@@ -340,7 +356,7 @@ class PostgresExtensionTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("database", "name", "schema", "version")
+        default_columns: Sequence[str] = ("database", "name", "schema", "version")
 
 
 class PostgresReplicationSlotTable(NetBoxTable):
@@ -352,7 +368,7 @@ class PostgresReplicationSlotTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = PostgresReplicationSlot
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "server",
@@ -364,7 +380,7 @@ class PostgresReplicationSlotTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("server", "name", "slot_type", "plugin", "temporary")
+        default_columns: Sequence[str] = ("server", "name", "slot_type", "plugin", "temporary")
 
 
 class RedisAclUserTable(NetBoxTable):
@@ -378,7 +394,7 @@ class RedisAclUserTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = RedisAclUser
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "server",
@@ -392,7 +408,7 @@ class RedisAclUserTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("server", "username", "enabled", "key_patterns", "commands")
+        default_columns: Sequence[str] = ("server", "username", "enabled", "key_patterns", "commands")
 
 
 class GaleraClusterTable(NetBoxTable):
@@ -402,7 +418,7 @@ class GaleraClusterTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = GaleraCluster
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "name",
@@ -412,7 +428,7 @@ class GaleraClusterTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("name", "sst_method", "cluster_address")
+        default_columns: Sequence[str] = ("name", "sst_method", "cluster_address")
 
 
 class GaleraNodeTable(NetBoxTable):
@@ -423,7 +439,7 @@ class GaleraNodeTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = GaleraNode
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "cluster",
@@ -435,7 +451,7 @@ class GaleraNodeTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("cluster", "server", "node_address", "is_bootstrap")
+        default_columns: Sequence[str] = ("cluster", "server", "node_address", "is_bootstrap")
 
 
 class WsrepTuningTable(NetBoxTable):
@@ -445,7 +461,7 @@ class WsrepTuningTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = WsrepTuning
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "node",
@@ -462,7 +478,13 @@ class WsrepTuningTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("node", "slave_threads", "fc_limit", "gcache_size", "gcache_recover")
+        default_columns: Sequence[str] = (
+            "node",
+            "slave_threads",
+            "fc_limit",
+            "gcache_size",
+            "gcache_recover",
+        )
 
 
 class PostgresClusterTable(NetBoxTable):
@@ -473,7 +495,7 @@ class PostgresClusterTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = PostgresCluster
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "name",
@@ -484,7 +506,7 @@ class PostgresClusterTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("name", "ha_mode", "dcs_reference", "synchronous")
+        default_columns: Sequence[str] = ("name", "ha_mode", "dcs_reference", "synchronous")
 
 
 class PostgresClusterNodeTable(NetBoxTable):
@@ -496,7 +518,7 @@ class PostgresClusterNodeTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = PostgresClusterNode
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "cluster",
@@ -508,7 +530,7 @@ class PostgresClusterNodeTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("cluster", "server", "role", "is_synchronous_standby")
+        default_columns: Sequence[str] = ("cluster", "server", "role", "is_synchronous_standby")
 
 
 class MariaDBReplicationTable(NetBoxTable):
@@ -523,7 +545,7 @@ class MariaDBReplicationTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = MariaDBReplication
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "name",
@@ -540,7 +562,14 @@ class MariaDBReplicationTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("name", "topology", "sync_mode", "gtid", "seeded", "fleet_managed")
+        default_columns: Sequence[str] = (
+            "name",
+            "topology",
+            "sync_mode",
+            "gtid",
+            "seeded",
+            "fleet_managed",
+        )
 
 
 class MariaDBReplicationNodeTable(NetBoxTable):
@@ -552,7 +581,7 @@ class MariaDBReplicationNodeTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = MariaDBReplicationNode
-        fields = (
+        fields: Sequence[str] = (
             "pk",
             "id",
             "replication",
@@ -564,4 +593,4 @@ class MariaDBReplicationNodeTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns = ("replication", "server", "mariadb_server_id", "role", "read_only")
+        default_columns: Sequence[str] = ("replication", "server", "mariadb_server_id", "role", "read_only")
