@@ -6,6 +6,8 @@ one host (device XOR VM), so each create row supplies a device pk. The per-serve
 (configs, cluster nodes) need a fresh server per created object.
 """
 
+from __future__ import annotations
+
 import unittest
 from decimal import Decimal
 from typing import Any, ClassVar
@@ -53,7 +55,7 @@ class _CRUD(
     # Plugin API views register under the `plugins-api:<app_label>-api` namespace;
     # without this override the test base reverses `<app_label>-api:…` (no
     # `plugins-api` prefix) → NoReverseMatch. See utilities/testing/api.py.
-    view_namespace = "plugins-api:netbox_database"
+    view_namespace: ClassVar[str] = "plugins-api:netbox_database"
 
     @classmethod
     def setUpClass(cls) -> None:

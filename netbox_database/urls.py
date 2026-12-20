@@ -1,4 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+from __future__ import annotations
+
 from django.db.models import Model
 from django.urls import URLPattern, path
 from django.views import View
@@ -39,7 +41,7 @@ def _routes(
     ]
 
 
-urlpatterns = [
+urlpatterns: list[URLPattern] = [
     *_routes(
         "servers",
         "databaseserver",
