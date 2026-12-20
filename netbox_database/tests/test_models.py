@@ -286,6 +286,7 @@ class StructuredDatabaseObjectsModelTest(TestCase):
         ):
             obj.full_clean()
             self.assertIn(f"/plugins/database/{route}/", obj.get_absolute_url())
+        self.assertEqual(slot.get_slot_type_color(), "purple")
         with self.assertRaises(IntegrityError), transaction.atomic():
             manager(PostgresExtension).create(database=self.db, name="pg_stat_statements")
 

@@ -24,12 +24,14 @@ from netbox_database.filtersets import (
     DatabaseUserFilterSet,
     GaleraClusterFilterSet,
     GaleraNodeFilterSet,
+    MariaDBConfigFilterSet,
     MariaDBReplicationFilterSet,
     MariaDBReplicationNodeFilterSet,
     MongoDBConfigFilterSet,
     MosquittoConfigFilterSet,
     PostgresClusterFilterSet,
     PostgresClusterNodeFilterSet,
+    PostgresConfigFilterSet,
     PostgresExtensionFilterSet,
     PostgresPublicationFilterSet,
     PostgresReplicationSlotFilterSet,
@@ -46,12 +48,14 @@ from netbox_database.models import (
     DatabaseUser,
     GaleraCluster,
     GaleraNode,
+    MariaDBConfig,
     MariaDBReplication,
     MariaDBReplicationNode,
     MongoDBConfig,
     MosquittoConfig,
     PostgresCluster,
     PostgresClusterNode,
+    PostgresConfig,
     PostgresExtension,
     PostgresPublication,
     PostgresReplicationSlot,
@@ -256,6 +260,22 @@ class StructuredDatabaseObjectsFilterSetTest(TestCase):
             1,
         )
 
+    def test_postgres_object_searches(self) -> None:
+        self.assertEqual(PostgresPublicationFilterSet({"q": "orders"}, PostgresPublication.objects.all()).qs.count(), 1)
+        self.assertEqual(PostgresPublicationFilterSet({"q": "one"}, PostgresPublication.objects.all()).qs.count(), 1)
+        self.assertEqual(
+            PostgresSubscriptionFilterSet({"q": "upstream"}, PostgresSubscription.objects.all()).qs.count(), 1
+        )
+        self.assertEqual(
+            PostgresTablespaceFilterSet({"q": "/srv/fast"}, PostgresTablespace.objects.all()).qs.count(), 1
+        )
+        self.assertEqual(
+            PostgresReplicationSlotFilterSet({"q": "pgoutput"}, PostgresReplicationSlot.objects.all()).qs.count(), 1
+        )
+        self.assertEqual(
+            PostgresReplicationSlotFilterSet({"q": "nomatch"}, PostgresReplicationSlot.objects.all()).qs.count(), 0
+        )
+
     def test_redis_acl_scope_and_search(self) -> None:
         qs = RedisAclUser.objects.all()
         self.assertEqual(RedisAclUserFilterSet({"server_id": [self.valkey.pk]}, qs).qs.count(), 1)
@@ -302,6 +322,25 @@ class GaleraFilterSetTest(TestCase):
         self.assertEqual(WsrepTuningFilterSet({"q": "gn1"}, qs).qs.count(), 1)
 
 
+class ServerConfigSearchFilterSetTest(TestCase):
+    @classmethod
+    def setUpTestData(cls) -> None:
+        cls.maria = _server("cfg-maria", DatabaseEngineChoices.MARIADB)
+        cls.pg = _server("cfg-pg", DatabaseEngineChoices.POSTGRESQL, "16", 5432)
+        MariaDBConfig.objects.create(server=cls.maria)
+        PostgresConfig.objects.create(server=cls.pg)
+
+    def test_mariadb_config_search_matches_the_server_name(self) -> None:
+        qs = MariaDBConfig.objects.all()
+        self.assertEqual(MariaDBConfigFilterSet({"q": "cfg-maria"}, qs).qs.count(), 1)
+        self.assertEqual(MariaDBConfigFilterSet({"q": "cfg-pg"}, qs).qs.count(), 0)
+
+    def test_postgres_config_search_matches_the_server_name(self) -> None:
+        qs = PostgresConfig.objects.all()
+        self.assertEqual(PostgresConfigFilterSet({"q": "cfg-pg"}, qs).qs.count(), 1)
+        self.assertEqual(PostgresConfigFilterSet({"q": "cfg-maria"}, qs).qs.count(), 0)
+
+
 class PostgresClusterFilterSetTest(TestCase):
     @classmethod
     def setUpTestData(cls) -> None:
@@ -326,6 +365,11 @@ class PostgresClusterFilterSetTest(TestCase):
 
     def test_cluster_search(self) -> None:
         self.assertEqual(PostgresClusterFilterSet({"q": "pcl-b"}, PostgresCluster.objects.all()).qs.count(), 1)
+
+    def test_node_search_matches_cluster_and_server(self) -> None:
+        qs = PostgresClusterNode.objects.all()
+        self.assertEqual(PostgresClusterNodeFilterSet({"q": "pcl-a"}, qs).qs.count(), 2)
+        self.assertEqual(PostgresClusterNodeFilterSet({"q": "pn1"}, qs).qs.count(), 1)
 
     def test_node_cluster_scope_and_role(self) -> None:
         qs = PostgresClusterNode.objects.all()
