@@ -101,13 +101,13 @@ class DatabaseServer(NetBoxModel):
         ordering: ClassVar[list[str]] = ["name"]
         verbose_name = "Database Server"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.name} ({self.engine} {self.version})"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_database:databaseserver", args=[self.pk])
 
-    def get_engine_color(self):
+    def get_engine_color(self) -> str | None:
         return DatabaseEngineChoices.colors.get(self.engine)
 
     @property
@@ -154,10 +154,10 @@ class MariaDBConfig(NetBoxModel):
         ordering: ClassVar[list[str]] = ["server"]
         verbose_name = "MariaDB Config"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"MariaDB config: {self.server}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_database:mariadbconfig", args=[self.pk])
 
 
@@ -189,10 +189,10 @@ class PostgresConfig(NetBoxModel):
         ordering: ClassVar[list[str]] = ["server"]
         verbose_name = "Postgres Config"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"Postgres config: {self.server}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_database:postgresconfig", args=[self.pk])
 
 
@@ -231,16 +231,16 @@ class MongoDBConfig(NetBoxModel):
         ordering: ClassVar[list[str]] = ["server"]
         verbose_name = "MongoDB Config"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"MongoDB config: {self.server}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_database:mongodbconfig", args=[self.pk])
 
-    def get_storage_engine_color(self):
+    def get_storage_engine_color(self) -> str | None:
         return MongoStorageEngineChoices.colors.get(self.storage_engine)
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         if self.server_id and self.server.engine != DatabaseEngineChoices.MONGODB:
             raise ValidationError("A MongoDB config requires a MongoDB server engine.")
@@ -278,16 +278,16 @@ class RedisConfig(NetBoxModel):
         ordering: ClassVar[list[str]] = ["server"]
         verbose_name = "Redis Config"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"Redis config: {self.server}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_database:redisconfig", args=[self.pk])
 
-    def get_maxmemory_policy_color(self):
+    def get_maxmemory_policy_color(self) -> str | None:
         return RedisMaxmemoryPolicyChoices.colors.get(self.maxmemory_policy)
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         if self.server_id and self.server.engine not in REDIS_FAMILY_ENGINES:
             raise ValidationError("A Redis config requires a Redis or Valkey server engine.")
@@ -323,16 +323,16 @@ class MosquittoConfig(NetBoxModel):
         ordering: ClassVar[list[str]] = ["server"]
         verbose_name = "Mosquitto Config"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"Mosquitto config: {self.server}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_database:mosquittoconfig", args=[self.pk])
 
-    def get_persistence_color(self):
+    def get_persistence_color(self) -> str | None:
         return MosquittoPersistenceChoices.colors.get(self.persistence)
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         if self.server_id and self.server.engine != DatabaseEngineChoices.MOSQUITTO:
             raise ValidationError("A Mosquitto config requires a Mosquitto server engine.")
@@ -361,10 +361,10 @@ class Database(NetBoxModel):
             models.UniqueConstraint(fields=["server", "name"], name="netbox_database_database_unique_server_name"),
         )
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.server.name}: {self.name}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_database:database", args=[self.pk])
 
 
@@ -394,10 +394,10 @@ class DatabaseUser(NetBoxModel):
             ),
         )
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.server.name}: {self.username}@{self.host_scope}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_database:databaseuser", args=[self.pk])
 
 
@@ -424,10 +424,10 @@ class DatabaseGrant(NetBoxModel):
             ),
         )
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.user.username}@{self.database.name}: {self.privileges}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_database:databasegrant", args=[self.pk])
 
 
@@ -469,13 +469,13 @@ class PostgresPublication(NetBoxModel):
             ),
         )
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.database}: {self.name}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_database:postgrespublication", args=[self.pk])
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         _validate_postgres_server(self.database.server if self.database_id else None)
         if self.all_tables and self.tables:
@@ -508,13 +508,13 @@ class PostgresSubscription(NetBoxModel):
             ),
         )
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.database}: {self.name}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_database:postgressubscription", args=[self.pk])
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         _validate_postgres_server(self.database.server if self.database_id else None)
         _validate_openbao_ref(self.connection_ref, "connection_ref")
@@ -538,13 +538,13 @@ class PostgresTablespace(NetBoxModel):
             models.UniqueConstraint(fields=["server", "name"], name="netbox_database_pgtablespace_unique_server_name"),
         )
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.server.name}: {self.name}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_database:postgrestablespace", args=[self.pk])
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         _validate_postgres_server(self.server if self.server_id else None)
 
@@ -569,13 +569,13 @@ class PostgresExtension(NetBoxModel):
             ),
         )
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.database}: {self.name}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_database:postgresextension", args=[self.pk])
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         _validate_postgres_server(self.database.server if self.database_id else None)
 
@@ -601,16 +601,16 @@ class PostgresReplicationSlot(NetBoxModel):
             models.UniqueConstraint(fields=["server", "name"], name="netbox_database_pgslot_unique_server_name"),
         )
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.server.name}: {self.name}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_database:postgresreplicationslot", args=[self.pk])
 
-    def get_slot_type_color(self):
+    def get_slot_type_color(self) -> str | None:
         return PostgresSlotTypeChoices.colors.get(self.slot_type)
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         _validate_postgres_server(self.server if self.server_id else None)
         if self.slot_type == PostgresSlotTypeChoices.PHYSICAL and self.plugin:
@@ -643,13 +643,13 @@ class RedisAclUser(NetBoxModel):
             ),
         )
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.server.name}: {self.username}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_database:redisacluser", args=[self.pk])
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         if self.server_id and self.server.engine not in REDIS_FAMILY_ENGINES:
             raise ValidationError("A Redis ACL user requires a Redis or Valkey server engine.")
@@ -673,13 +673,13 @@ class GaleraCluster(NetBoxModel):
         ordering: ClassVar[list[str]] = ["name"]
         verbose_name = "Galera Cluster"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_database:galeracluster", args=[self.pk])
 
-    def get_sst_method_color(self):
+    def get_sst_method_color(self) -> str | None:
         return GaleraSSTMethodChoices.colors.get(self.sst_method)
 
 
@@ -707,13 +707,13 @@ class GaleraNode(NetBoxModel):
         ordering: ClassVar[list[str]] = ["cluster", "node_address"]
         verbose_name = "Galera Node"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.cluster.name}: {self.server.name}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_database:galeranode", args=[self.pk])
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         if self.server_id and self.server.engine not in MYSQL_FAMILY_ENGINES:
             raise ValidationError("A Galera node requires a MariaDB or MySQL server engine.")
@@ -758,10 +758,10 @@ class WsrepTuning(NetBoxModel):
         ordering: ClassVar[list[str]] = ["node"]
         verbose_name = "wsrep Tuning"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"wsrep tuning: {self.node}"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_database:wsreptuning", args=[self.pk])
 
 
@@ -781,13 +781,13 @@ class PostgresCluster(NetBoxModel):
         ordering: ClassVar[list[str]] = ["name"]
         verbose_name = "Postgres Cluster"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_database:postgrescluster", args=[self.pk])
 
-    def get_ha_mode_color(self):
+    def get_ha_mode_color(self) -> str | None:
         return PostgresHAModeChoices.colors.get(self.ha_mode)
 
 
@@ -811,16 +811,16 @@ class PostgresClusterNode(NetBoxModel):
         ordering: ClassVar[list[str]] = ["cluster", "role", "server"]
         verbose_name = "Postgres Cluster Node"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.cluster.name}: {self.server.name} ({self.role})"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_database:postgresclusternode", args=[self.pk])
 
-    def get_role_color(self):
+    def get_role_color(self) -> str | None:
         return PostgresRoleChoices.colors.get(self.role)
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         if self.server_id and self.server.engine != DatabaseEngineChoices.POSTGRESQL:
             raise ValidationError("A Postgres cluster node requires a PostgreSQL server engine.")
@@ -876,16 +876,16 @@ class MariaDBReplication(NetBoxModel):
         ordering: ClassVar[list[str]] = ["name"]
         verbose_name = "MariaDB Replication"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.name
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_database:mariadbreplication", args=[self.pk])
 
-    def get_topology_color(self):
+    def get_topology_color(self) -> str | None:
         return MariaDBReplicationTopologyChoices.colors.get(self.topology)
 
-    def get_sync_mode_color(self):
+    def get_sync_mode_color(self) -> str | None:
         return MariaDBReplicationSyncChoices.colors.get(self.sync_mode)
 
 
@@ -920,16 +920,16 @@ class MariaDBReplicationNode(NetBoxModel):
             ),
         )
 
-    def __str__(self):
+    def __str__(self) -> str:
         return f"{self.replication.name}: {self.server.name} ({self.role})"
 
-    def get_absolute_url(self):
+    def get_absolute_url(self) -> str:
         return reverse("plugins:netbox_database:mariadbreplicationnode", args=[self.pk])
 
-    def get_role_color(self):
+    def get_role_color(self) -> str | None:
         return MariaDBReplicationRoleChoices.colors.get(self.role)
 
-    def clean(self):
+    def clean(self) -> None:
         super().clean()
         if self.server_id and self.server.engine not in MYSQL_FAMILY_ENGINES:
             raise ValidationError("A MariaDB replication node requires a MariaDB or MySQL server engine.")
