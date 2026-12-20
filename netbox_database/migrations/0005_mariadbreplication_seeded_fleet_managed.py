@@ -1,12 +1,19 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import django.core.validators
 from django.db import migrations, models
 
+if TYPE_CHECKING:
+    from django.db.migrations.operations.base import Operation
+
 
 class Migration(migrations.Migration):
-    dependencies = [("netbox_database", "0004_structured_database_objects")]
+    dependencies: list[tuple[str, str]] = [("netbox_database", "0004_structured_database_objects")]
 
-    operations = [
+    operations: list[Operation] = [
         migrations.AddField(
             model_name="mariadbreplication",
             name="seeded",

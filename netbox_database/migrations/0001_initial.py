@@ -3,10 +3,17 @@
 #   python manage.py makemigrations netbox_database --check --dry-run   (on a dev/ephemeral NetBox)
 # Re-confirm against the pinned NetBox 4.6: the DatabaseServer FK targets (dcim.device,
 # virtualization.virtualmachine, netbox_services.serviceinstance) and the OneToOne config/node rows.
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import django.db.models.deletion
 import taggit.managers
 import utilities.json
 from django.db import migrations, models
+
+if TYPE_CHECKING:
+    from django.db.migrations.operations.base import Operation
 
 _BASE = [
     ("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False)),
@@ -21,15 +28,15 @@ _TAGS = ("tags", taggit.managers.TaggableManager(through="extras.TaggedItem", to
 
 
 class Migration(migrations.Migration):
-    initial = True
-    dependencies = [
+    initial: bool = True
+    dependencies: list[tuple[str, str]] = [
         ("dcim", "0001_initial"),
         ("extras", "0001_initial"),
         ("virtualization", "0001_virtualization"),
         # DatabaseServer.service_instance FKs netbox_services.ServiceInstance — its table must exist.
         ("netbox_services", "0001_initial"),
     ]
-    operations = [
+    operations: list[Operation] = [
         migrations.CreateModel(
             name="DatabaseServer",
             fields=[

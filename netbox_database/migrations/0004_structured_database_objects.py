@@ -1,11 +1,18 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Hand-authored additive migration (NetBox disables makemigrations in production). Verify with:
 #   python manage.py makemigrations netbox_database --check --dry-run
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import django.contrib.postgres.fields
 import django.db.models.deletion
 import taggit.managers
 import utilities.json
 from django.db import migrations, models
+
+if TYPE_CHECKING:
+    from django.db.migrations.operations.base import Operation
 
 _BASE = [
     ("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False)),
@@ -20,9 +27,9 @@ _TAGS = ("tags", taggit.managers.TaggableManager(through="extras.TaggedItem", to
 
 
 class Migration(migrations.Migration):
-    dependencies = [("extras", "__first__"), ("netbox_database", "0003_mariadb_replication")]
+    dependencies: list[tuple[str, str]] = [("extras", "__first__"), ("netbox_database", "0003_mariadb_replication")]
 
-    operations = [
+    operations: list[Operation] = [
         migrations.CreateModel(
             name="PostgresPublication",
             fields=[

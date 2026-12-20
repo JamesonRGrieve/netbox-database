@@ -4,10 +4,17 @@
 # Adds the three non-SQL server-config models (MongoDBConfig / RedisConfig / MosquittoConfig), each a
 # per-server 1:1 to netbox_database.DatabaseServer (0001_initial). The DatabaseEngineChoices additions
 # (mongodb/redis/valkey/mosquitto) need no migration — choices are not DB-enforced.
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 import django.db.models.deletion
 import taggit.managers
 import utilities.json
 from django.db import migrations, models
+
+if TYPE_CHECKING:
+    from django.db.migrations.operations.base import Operation
 
 _BASE = [
     ("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False)),
@@ -22,10 +29,10 @@ _TAGS = ("tags", taggit.managers.TaggableManager(through="extras.TaggedItem", to
 
 
 class Migration(migrations.Migration):
-    dependencies = [
+    dependencies: list[tuple[str, str]] = [
         ("netbox_database", "0001_initial"),
     ]
-    operations = [
+    operations: list[Operation] = [
         migrations.CreateModel(
             name="MongoDBConfig",
             fields=[
