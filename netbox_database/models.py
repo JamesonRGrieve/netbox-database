@@ -22,6 +22,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import Any, ClassVar
 
+from dcim.models import Device
 from django.contrib.postgres.fields import ArrayField
 from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator
@@ -30,6 +31,7 @@ from django.urls import reverse
 from netbox.models import NetBoxModel
 from netbox_services.hostscope import check_service_host
 from netbox_services.validators import validate_openbao_ref
+from virtualization.models import VirtualMachine
 
 from .choices import (
     DatabaseEngineChoices,
@@ -112,7 +114,7 @@ class DatabaseServer(NetBoxModel):
         return DatabaseEngineChoices.colors.get(self.engine)
 
     @property
-    def host(self):
+    def host(self) -> Device | VirtualMachine | None:
         """The install target — the device or the VM, whichever is set."""
         return self.device or self.virtual_machine
 
