@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
 # netbox-database
 
-A NetBox 4.6 plugin: the **native source of truth for database server instances** — which engine
+A NetBox 4.6 and 4.7 plugin: the **native source of truth for database server instances** — which engine
 (MariaDB / MySQL / PostgreSQL) at which version listens on which host and port, the server's tuned
 `my.cnf` / `postgresql.conf` surface (including the ZFS-aware knobs), the logical databases /
 users / grants living on it, and the HA topology (Galera for MariaDB; Patroni / repmgr / streaming
