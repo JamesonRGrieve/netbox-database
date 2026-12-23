@@ -7,6 +7,7 @@ from django.views import View
 from netbox.views.generic import ObjectChangeLogView, ObjectJournalView
 
 from . import models, views
+from .bulk import bulk_for_lists
 
 
 def _routes(
@@ -263,3 +264,4 @@ urlpatterns: list[URLPattern] = [
         views.MariaDBReplicationNodeBulkDeleteView,
     ),
 ]
+urlpatterns += bulk_for_lists(urlpatterns)
