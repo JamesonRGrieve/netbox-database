@@ -88,6 +88,7 @@ class MariaDBConfigTable(NetBoxTable):
             "last_updated",
         )
         default_columns: Sequence[str] = (
+            "id",
             "server",
             "innodb_buffer_pool_size",
             "max_connections",
@@ -121,6 +122,7 @@ class PostgresConfigTable(NetBoxTable):
             "last_updated",
         )
         default_columns: Sequence[str] = (
+            "id",
             "server",
             "shared_buffers",
             "effective_cache_size",
@@ -149,7 +151,7 @@ class MongoDBConfigTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns: Sequence[str] = ("server", "storage_engine", "cache_size_gb", "repl_set_name")
+        default_columns: Sequence[str] = ("id", "server", "storage_engine", "cache_size_gb", "repl_set_name")
 
 
 class RedisConfigTable(NetBoxTable):
@@ -174,7 +176,7 @@ class RedisConfigTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns: Sequence[str] = ("server", "maxmemory", "maxmemory_policy", "appendonly")
+        default_columns: Sequence[str] = ("id", "server", "maxmemory", "maxmemory_policy", "appendonly")
 
 
 class MosquittoConfigTable(NetBoxTable):
@@ -199,7 +201,7 @@ class MosquittoConfigTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns: Sequence[str] = ("server", "persistence", "allow_anonymous", "tls_enabled")
+        default_columns: Sequence[str] = ("id", "server", "persistence", "allow_anonymous", "tls_enabled")
 
 
 class DatabaseTable(NetBoxTable):
@@ -262,7 +264,7 @@ class DatabaseGrantTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns: Sequence[str] = ("user", "database", "privileges")
+        default_columns: Sequence[str] = ("id", "user", "database", "privileges")
 
 
 class PostgresPublicationTable(NetBoxTable):
@@ -452,7 +454,7 @@ class GaleraNodeTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns: Sequence[str] = ("cluster", "server", "node_address", "is_bootstrap")
+        default_columns: Sequence[str] = ("id", "cluster", "server", "node_address", "is_bootstrap")
 
 
 class WsrepTuningTable(NetBoxTable):
@@ -480,6 +482,7 @@ class WsrepTuningTable(NetBoxTable):
             "last_updated",
         )
         default_columns: Sequence[str] = (
+            "id",
             "node",
             "slave_threads",
             "fc_limit",
@@ -531,7 +534,7 @@ class PostgresClusterNodeTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns: Sequence[str] = ("cluster", "server", "role", "is_synchronous_standby")
+        default_columns: Sequence[str] = ("id", "cluster", "server", "role", "is_synchronous_standby")
 
 
 class MariaDBReplicationTable(NetBoxTable):
@@ -594,4 +597,4 @@ class MariaDBReplicationNodeTable(NetBoxTable):
             "created",
             "last_updated",
         )
-        default_columns: Sequence[str] = ("replication", "server", "mariadb_server_id", "role", "read_only")
+        default_columns: Sequence[str] = ("id", "replication", "server", "mariadb_server_id", "role", "read_only")
